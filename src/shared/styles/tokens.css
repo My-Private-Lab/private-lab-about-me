@@ -1,0 +1,198 @@
+/* ===========================================================
+   Swiss Studio — Design Tokens (scoped to .portal)
+   Source of truth: DESIGN.md
+   Theme switching uses the existing <html data-theme="light|dark">.
+   =========================================================== */
+
+.portal {
+  /* ---------------------------------------------------------
+     Palette primitives
+     --------------------------------------------------------- */
+  --raw-white: #ffffff;
+  --raw-gray-50: #f4f5f7;
+  --raw-gray-100: #eceef0;
+  --raw-gray-200: #e4e7ec;
+  --raw-gray-300: #d8dcdf;
+
+  --raw-slate-100: #e0e3e5;
+  --raw-slate-300: #c0c8cb;
+  --raw-slate-400: #8a9295;
+  --raw-slate-500: #6b7280;
+  --raw-slate-600: #525866;
+
+  --raw-ink-900: #111315;
+
+  --raw-charcoal-500: #40484b;
+  --raw-charcoal-600: #363a3b;
+  --raw-charcoal-650: #323537;
+  --raw-charcoal-700: #2e3338;
+  --raw-charcoal-750: #272a2c;
+  --raw-charcoal-800: #1d2022;
+  --raw-charcoal-850: #191c1e;
+  --raw-charcoal-900: #101415;
+  --raw-charcoal-950: #0b0f10;
+
+  --raw-teal-200: #9ee3dc;
+  --raw-teal-300: #8ed3cc;
+  --raw-teal-650: #1f6964;
+  --raw-teal-700: #1d6762;
+  --raw-teal-900: #004e4a;
+  --raw-teal-950: #003734;
+
+  --raw-red-100: #ffdad6;
+  --raw-red-300: #ffb4ab;
+  --raw-red-600: #ba1a1a;
+  --raw-red-900: #93000a;
+  --raw-red-950: #690005;
+
+  /* ---------------------------------------------------------
+     Semantic colors — Light theme (default)
+     --------------------------------------------------------- */
+  --color-primary: var(--raw-teal-900);
+  --color-on-primary: var(--raw-white);
+  --color-primary-container: var(--raw-teal-700);
+  --color-on-primary-container: var(--raw-teal-200);
+
+  --color-secondary: var(--raw-ink-900);
+  --color-on-secondary: var(--raw-white);
+  --color-secondary-container: var(--raw-gray-50);
+  --color-on-secondary-container: var(--raw-ink-900);
+
+  --color-error: var(--raw-red-600);
+  --color-on-error: var(--raw-white);
+  --color-error-container: var(--raw-red-100);
+  --color-on-error-container: var(--raw-red-900);
+
+  --color-background: var(--raw-white);
+  --color-on-background: var(--raw-ink-900);
+
+  --color-surface: var(--raw-white);
+  --color-surface-dim: var(--raw-gray-50);
+  --color-surface-bright: var(--raw-white);
+  --color-surface-container-lowest: var(--raw-white);
+  --color-surface-container-low: var(--raw-gray-50);
+  --color-surface-container: var(--raw-gray-100);
+  --color-surface-container-high: var(--raw-gray-200);
+  --color-surface-container-highest: var(--raw-gray-300);
+  --color-on-surface: var(--raw-ink-900);
+  --color-surface-variant: var(--raw-gray-50);
+  --color-on-surface-variant: var(--raw-slate-600);
+
+  --color-outline: var(--raw-slate-500);
+  --color-outline-variant: var(--raw-gray-200);
+
+  --color-inverse-surface: var(--raw-ink-900);
+  --color-inverse-on-surface: var(--raw-gray-50);
+  --color-inverse-primary: var(--raw-teal-300);
+
+  /* ---------------------------------------------------------
+     Font families (self-hosted via @fontsource-variable)
+     --------------------------------------------------------- */
+  --font-heading: 'Golos Text Variable', 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-code: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* ---------------------------------------------------------
+     Spacing primitives (4px base unit) & semantic gutters
+     --------------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --gutter-xs: var(--space-1);
+  --gutter-sm: var(--space-2);
+  --gutter-md: var(--space-4);
+  --gutter-lg: var(--space-6);
+  --gutter-xl: var(--space-8);
+  --section-sm: var(--space-10);
+  --section-lg: var(--space-16);
+  --page-margin-mobile: var(--space-5);
+  --page-margin-desktop: var(--space-8);
+
+  /* Responsive layout tokens */
+  --portal-max-width: 1160px;
+  --portal-page-margin: var(--page-margin-desktop);
+  --portal-grid-gap: var(--gutter-lg);
+
+  /* ---------------------------------------------------------
+     Radii
+     --------------------------------------------------------- */
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* ---------------------------------------------------------
+     Motion
+     --------------------------------------------------------- */
+  --duration-state: 120ms;
+  --duration-surface: 200ms;
+  --ease-state: ease-out;
+  --ease-surface: cubic-bezier(0.2, 0, 0, 1);
+  --transition-state: var(--duration-state) var(--ease-state);
+  --transition-surface: var(--duration-surface) var(--ease-surface);
+}
+
+/* ---------------------------------------------------------
+   Semantic colors — Dark theme via existing <html data-theme="dark">
+   --------------------------------------------------------- */
+html[data-theme='dark'] .portal {
+  --color-primary: var(--raw-teal-300);
+  --color-on-primary: var(--raw-teal-950);
+  --color-primary-container: var(--raw-teal-700);
+  --color-on-primary-container: var(--raw-teal-200);
+
+  --color-secondary: var(--raw-gray-50);
+  --color-on-secondary: var(--raw-ink-900);
+  --color-secondary-container: var(--raw-charcoal-800);
+  --color-on-secondary-container: var(--raw-slate-100);
+
+  --color-error: var(--raw-red-300);
+  --color-on-error: var(--raw-red-950);
+  --color-error-container: var(--raw-red-900);
+  --color-on-error-container: var(--raw-red-100);
+
+  --color-background: var(--raw-charcoal-900);
+  --color-on-background: var(--raw-slate-100);
+
+  --color-surface: var(--raw-charcoal-900);
+  --color-surface-dim: var(--raw-charcoal-900);
+  --color-surface-bright: var(--raw-charcoal-600);
+  --color-surface-container-lowest: var(--raw-charcoal-950);
+  --color-surface-container-low: var(--raw-charcoal-850);
+  --color-surface-container: var(--raw-charcoal-800);
+  --color-surface-container-high: var(--raw-charcoal-750);
+  --color-surface-container-highest: var(--raw-charcoal-650);
+  --color-on-surface: var(--raw-slate-100);
+  --color-surface-variant: var(--raw-charcoal-500);
+  --color-on-surface-variant: var(--raw-slate-300);
+
+  --color-outline: var(--raw-slate-400);
+  --color-outline-variant: var(--raw-charcoal-700);
+
+  --color-inverse-surface: var(--raw-slate-100);
+  --color-inverse-on-surface: var(--raw-ink-900);
+  --color-inverse-primary: var(--raw-teal-650);
+}
+
+@media (max-width: 767px) {
+  .portal {
+    --portal-page-margin: var(--page-margin-mobile);
+    --portal-grid-gap: var(--gutter-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal {
+    --duration-state: 0ms;
+    --duration-surface: 0ms;
+  }
+}

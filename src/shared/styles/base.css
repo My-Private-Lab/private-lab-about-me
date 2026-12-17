@@ -1,0 +1,85 @@
+/* ===========================================================
+   Swiss Studio — Base & Layout Primitives (scoped to .portal)
+   =========================================================== */
+
+.portal {
+  width: 100%;
+  min-height: 100dvh;
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.portal h1,
+.portal h2,
+.portal h3,
+.portal h4,
+.portal p {
+  margin: 0;
+}
+
+.portal a {
+  color: inherit;
+}
+
+.portal hr {
+  border: 0;
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.portal :focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Max 1160px content width + horizontal safe-area page gutters (32px desktop, 20px mobile). */
+.portal .portal-container {
+  --_gutter-left: max(var(--portal-page-margin), env(safe-area-inset-left));
+  --_gutter-right: max(var(--portal-page-margin), env(safe-area-inset-right));
+  width: 100%;
+  max-width: calc(var(--portal-max-width) + var(--_gutter-left) + var(--_gutter-right));
+  margin-inline: auto;
+  padding-left: var(--_gutter-left);
+  padding-right: var(--_gutter-right);
+}
+
+/* 12-column desktop grid (24px gap) collapsing to 1 fluid column on mobile (16px gap). */
+.portal .portal-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--portal-grid-gap);
+}
+
+.portal .portal-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .portal .portal-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (pointer: coarse) {
+  .portal input,
+  .portal select,
+  .portal textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal,
+  .portal *,
+  .portal *::before,
+  .portal *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
