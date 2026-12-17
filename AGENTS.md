@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 Personal site of Igor Savin (isavin.dev): React 18 + Vite + TypeScript, styles in
 `src/index.css`, pages in `src/pages/`. See `README.md` for routes and commands.
