@@ -46,7 +46,7 @@ function writeJson(key: string, value: unknown): void {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    /* storage unavailable (private mode) — the tool still works */
+    /* storage unavailable (private mode) - the tool still works */
   }
 }
 
@@ -188,7 +188,7 @@ export default function Snowflake() {
               label="nodeId"
               value={decoded.nodeId}
               bits={layout.nodeIdBits}
-              hint={`0–${maxValue(layout.nodeIdBits).toLocaleString(lang)}`}
+              hint={`0-${maxValue(layout.nodeIdBits).toLocaleString(lang)}`}
               canGrow={tsBits > 0}
               onBits={(nodeIdBits) => setLayout((prev) => ({ ...prev, nodeIdBits }))}
             />
@@ -196,7 +196,7 @@ export default function Snowflake() {
               part="counter"
               value={decoded.counter}
               bits={layout.counterBits}
-              hint={`0–${maxValue(layout.counterBits).toLocaleString(lang)} ${t.snowflake.perSecond}`}
+              hint={`0-${maxValue(layout.counterBits).toLocaleString(lang)} ${t.snowflake.perSecond}`}
               canGrow={tsBits > 0}
               onBits={(counterBits) => setLayout((prev) => ({ ...prev, counterBits }))}
             />
@@ -258,7 +258,7 @@ export default function Snowflake() {
   );
 }
 
-/** "68 years" / "68 лет" — Intl knows the unit names and plural forms. */
+/** "68 years" / "68 лет" - Intl knows the unit names and plural forms. */
 function formatRange({ count, unit }: ReturnType<typeof timestampRange>, lang: Lang): string {
   return new Intl.NumberFormat(lang, { style: 'unit', unit, unitDisplay: 'long' }).format(count);
 }
@@ -281,7 +281,7 @@ function Part({
   value: bigint;
   bits: number;
   hint: string;
-  /** False once the timestamp is down to 0 bits — node + counter can't grow further. */
+  /** False once the timestamp is down to 0 bits - node + counter can't grow further. */
   canGrow?: boolean;
   onBits?: (bits: number) => void;
 }) {

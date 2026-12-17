@@ -1,5 +1,5 @@
 /* ===========================================================
-   Swiss Studio — Design Tokens (scoped to .portal)
+   Swiss Studio - Design Tokens (scoped to .portal)
    Source of truth: DESIGN.md
    Theme switching uses the existing <html data-theme="light|dark">.
    =========================================================== */
@@ -46,7 +46,7 @@
   --raw-red-950: #690005;
 
   /* ---------------------------------------------------------
-     Semantic colors — Light theme (default)
+     Semantic colors - Light theme (default)
      --------------------------------------------------------- */
   --color-primary: var(--raw-teal-900);
   --color-on-primary: var(--raw-white);
@@ -142,7 +142,7 @@
 }
 
 /* ---------------------------------------------------------
-   Semantic colors — Dark theme via existing <html data-theme="dark">
+   Semantic colors - Dark theme via existing <html data-theme="dark">
    --------------------------------------------------------- */
 html[data-theme='dark'] .portal {
   --color-primary: var(--raw-teal-300);

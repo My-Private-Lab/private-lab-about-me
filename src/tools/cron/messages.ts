@@ -1,7 +1,7 @@
 const en = {
   title: 'Cron Expression Tool',
   description:
-    'Paste a cron string to see what it means and when it runs next, or build one field by field. Everything happens in your browser — nothing is sent anywhere.',
+    'Paste a cron string to see what it means and when it runs next, or build one field by field. Everything happens in your browser. Nothing is sent anywhere.',
   inputLabel: 'Cron expression',
   copyExpression: 'Copy expression',
   fields: {
@@ -20,7 +20,7 @@ const en = {
   },
   fieldByField: 'Field by field',
   nextRuns: 'Next runs',
-  neverFires: 'This expression never fires — check the day-of-month and month combination.',
+  neverFires: 'This expression never fires. Check the day-of-month and month combination.',
   presetsHeading: 'Presets',
   presets: {
     everyMinute: 'Every minute',
@@ -36,9 +36,9 @@ const en = {
   syntax: {
     any: { symbol: '*', meaning: 'any value', example: '* * * * * → every minute' },
     list: { symbol: ',', meaning: 'list of values', example: '0 9,18 * * * → at 09:00 and 18:00' },
-    range: { symbol: '-', meaning: 'range of values', example: '0 9-17 * * * → hourly, 09:00–17:00' },
+    range: { symbol: '-', meaning: 'range of values', example: '0 9-17 * * * → hourly, 09:00-17:00' },
     step: { symbol: '/', meaning: 'step', example: '*/15 * * * * → every 15 minutes' },
-    names: { symbol: 'names', meaning: 'JAN–DEC, SUN–SAT', example: '0 0 * * SUN → every Sunday' },
+    names: { symbol: 'names', meaning: 'JAN-DEC, SUN-SAT', example: '0 0 * * SUN → every Sunday' },
     macros: {
       symbol: '@macros',
       meaning: '@hourly, @daily, @weekly, @monthly, @yearly',
@@ -50,7 +50,7 @@ const en = {
 const ru: typeof en = {
   title: 'Cron-выражения',
   description:
-    'Вставьте cron-строку, чтобы узнать, что она означает и когда сработает, или соберите её по полям. Всё работает в браузере — никуда ничего не отправляется.',
+    'Вставьте cron-строку, чтобы узнать, что она означает и когда сработает, или соберите её по полям. Всё работает в браузере. Данные никуда не отправляются.',
   inputLabel: 'Cron-выражение',
   copyExpression: 'Скопировать выражение',
   fields: {
@@ -68,7 +68,7 @@ const ru: typeof en = {
   },
   fieldByField: 'По полям',
   nextRuns: 'Ближайшие запуски',
-  neverFires: 'Это выражение никогда не сработает — проверьте сочетание дня месяца и месяца.',
+  neverFires: 'Это выражение никогда не сработает. Проверьте сочетание дня месяца и месяца.',
   presetsHeading: 'Шаблоны',
   presets: {
     everyMinute: 'Каждую минуту',
@@ -84,9 +84,9 @@ const ru: typeof en = {
   syntax: {
     any: { symbol: '*', meaning: 'любое значение', example: '* * * * * → каждую минуту' },
     list: { symbol: ',', meaning: 'список значений', example: '0 9,18 * * * → в 09:00 и 18:00' },
-    range: { symbol: '-', meaning: 'диапазон значений', example: '0 9-17 * * * → каждый час, 09:00–17:00' },
+    range: { symbol: '-', meaning: 'диапазон значений', example: '0 9-17 * * * → каждый час, 09:00-17:00' },
     step: { symbol: '/', meaning: 'шаг', example: '*/15 * * * * → каждые 15 минут' },
-    names: { symbol: 'names', meaning: 'JAN–DEC, SUN–SAT', example: '0 0 * * SUN → каждое воскресенье' },
+    names: { symbol: 'names', meaning: 'JAN-DEC, SUN-SAT', example: '0 0 * * SUN → каждое воскресенье' },
     macros: {
       symbol: '@macros',
       meaning: '@hourly, @daily, @weekly, @monthly, @yearly',

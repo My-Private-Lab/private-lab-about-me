@@ -5,8 +5,12 @@ Personal site of Igor Savin (isavin.dev): React 18 + Vite + TypeScript, styles i
 
 ## Working rules
 
+- No en or em dashes (U+2013, U+2014) in project text, including RU/EN copy,
+  metadata, comments and docs. Rephrase or use ASCII hyphens for ranges.
+  `npm run lint` enforces this rule locally and in CI.
+
 - **Communicate in Russian.**
-- **Merge straight into `master`** once a change is finished and verified — no
+- **Merge straight into `master`** once a change is finished and verified. No
   separate approval or pull request needed.
   - Commit on the working branch, then push the same commit to `master`
     (fast-forward: `git push origin HEAD:master`).
@@ -16,8 +20,9 @@ Personal site of Igor Savin (isavin.dev): React 18 + Vite + TypeScript, styles i
   - `npm run build` passes (it also type-checks).
   - The change is checked in a real browser (Playwright/Chromium) at desktop
     width and on a phone (iPhone emulation): screenshots, no horizontal scroll,
-    the home page fits the screen without scrolling.
-- **Visual changes: agree on a mockup first.** For new UI elements, show 2–3
+    the first screen shows the portrait, name, both roles and contact links
+    at 390x844 and 1280x800. Projects and tools follow below the fold.
+- **Visual changes: agree on a mockup first.** For new UI elements, show 2-3
   variants as screenshots of the real page and wait for a choice before
   implementing.
 
@@ -31,7 +36,7 @@ Personal site of Igor Savin (isavin.dev): React 18 + Vite + TypeScript, styles i
   Keyboard focus is shown with `:focus-visible`; touch feedback with `:active`.
 - Respect safe areas (`--gutter` + `env(safe-area-inset-*)`), `100dvh`, and
   `prefers-reduced-motion`.
-- Fonts are self-hosted via `@fontsource-variable` — don't add Google Fonts or
+- Fonts are self-hosted via `@fontsource-variable` - don't add Google Fonts or
   other third-party requests.
 - Navigation back: the inline arrow in the page heading (`BackLink`), not links
   at the bottom of the page.

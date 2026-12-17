@@ -9,6 +9,10 @@ stitch_design_system: "assets/canvas_node_node_11313574310301012171"
 
 **isavin.dev Swiss Studio** is a calm, architectural indie-studio design system. It uses generous whitespace, thin hairline dividers, and a single deep teal-green accent (`#004E4A`) on crisp white (`#FFFFFF`) and cool gray (`#F4F5F7`) surfaces. Bordered wrapper cards are avoided in favor of typographic hierarchy and clean horizontal rules. Monospace typography is reserved strictly for specialized code and utility contexts.
 
+## Copy
+
+Do not use en or em dashes (U+2013 or U+2014) in either language. Prefer short sentences, commas or colons. Use ASCII hyphens for ranges.
+
 ## Wordmark
 
 The header brand link is a pure typographic wordmark: `isavin.dev` (no icon or badge).
@@ -232,7 +236,7 @@ motion:
 
 ## Voice & Content Strategy
 
-- **Tone:** Direct, calm, and human. Explain technical roles clearly enough for a non-engineer without losing credibility with engineering peers. Never mix the fintech Tech Lead role with the CourtCount CTO role—present them as distinct pillars connected by software engineering.
+- **Tone:** Direct, calm, and human. Explain technical roles clearly enough for a non-engineer without losing credibility with engineering peers. Never mix the fintech Tech Lead role with the CourtCount CTO role-present them as distinct pillars connected by software engineering.
 - **Capitalisation:** Sentence case for headings, navigation items, and buttons in both Russian and English.
 - **Contacts:** Always pair icons with explicit text labels (Email, Telegram, LinkedIn, GitHub) so no visitor has to guess what an icon means.
 - **Navigation:** Keep top-level navigation strictly to active sections (`Главная`, `Проекты`, `Утилиты`, `Контакты`); never display empty or unreleased sections like `Лаборатория`.

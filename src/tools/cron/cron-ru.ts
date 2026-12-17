@@ -39,7 +39,7 @@ interface Unit {
   one: string;
   few: string;
   many: string;
-  /** "каждую" / "каждый" — agrees with the noun's gender. */
+  /** "каждую" / "каждый" - agrees with the noun's gender. */
   each: string;
   /** Nominative used as a prefix in the breakdown: "минута 5", "минуты 0 и 30". */
   nomOne: string;
@@ -227,8 +227,8 @@ export function describeCronErrorRu(error: CronError): string {
     case 'outOfRange':
       return `${label}: «${error.token}» вне допустимого диапазона ${allowed}.`;
     case 'badRange':
-      return `${label}: «${error.token}» — некорректный диапазон.`;
+      return `${label}: «${error.token}»: некорректный диапазон.`;
     case 'badValue':
-      return `${label}: «${error.token}» здесь не подходит — ожидается ${allowed}.`;
+      return `${label}: «${error.token}» здесь не подходит: ожидается ${allowed}.`;
   }
 }

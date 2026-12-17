@@ -1,5 +1,5 @@
 // JWT decoding and HMAC verification with no runtime dependencies.
-// Everything runs in the browser — tokens never leave the page.
+// Everything runs in the browser - tokens never leave the page.
 
 export interface DecodedJwt {
   header: Record<string, unknown>;

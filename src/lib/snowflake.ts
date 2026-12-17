@@ -7,7 +7,7 @@
 
 export const ID_BITS = 64;
 export const MAX_FIELD_BITS = 63;
-/** Long.MAX_VALUE — the largest ID the generator can produce. */
+/** Long.MAX_VALUE - the largest ID the generator can produce. */
 export const MAX_ID = 9223372036854775807n;
 export const MAX_ID_DIGITS = MAX_ID.toString().length;
 

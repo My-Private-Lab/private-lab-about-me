@@ -195,7 +195,7 @@ export function MoonIcon() {
   );
 }
 
-/** Half-filled circle — "follow the system theme". */
+/** Half-filled circle - "follow the system theme". */
 export function AutoThemeIcon() {
   return (
     <svg

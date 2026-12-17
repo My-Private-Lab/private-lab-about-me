@@ -3,7 +3,7 @@ import { ChevronLeftIcon } from '../icons';
 
 interface BackLinkProps {
   to: string;
-  /** Accessible name — the link itself shows only an arrow. */
+  /** Accessible name - the link itself shows only an arrow. */
   label: string;
 }
 

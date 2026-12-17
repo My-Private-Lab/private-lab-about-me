@@ -3,12 +3,12 @@
   "private": true,
   "version": "2.0.0",
   "type": "module",
-  "description": "Igor Savin — personal landing page. Software Engineer & Tech Lead.",
+  "description": "Igor Savin: engineering portal, projects and developer tools.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "lint": "tsc --noEmit",
+    "lint": "tsc --noEmit && node scripts/check-copy.mjs",
     "test": "vitest run"
   },
   "dependencies": {

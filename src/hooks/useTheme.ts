@@ -15,7 +15,7 @@ function readMode(): ThemeMode {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
   } catch {
-    /* storage unavailable — fall back to the OS setting */
+    /* storage unavailable - fall back to the OS setting */
   }
   return 'auto';
 }
@@ -25,7 +25,7 @@ function writeMode(mode: ThemeMode): void {
     if (mode === 'auto') localStorage.removeItem(STORAGE_KEY);
     else localStorage.setItem(STORAGE_KEY, mode);
   } catch {
-    /* storage unavailable — the choice lasts until reload */
+    /* storage unavailable - the choice lasts until reload */
   }
 }
 

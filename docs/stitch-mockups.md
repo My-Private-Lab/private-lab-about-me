@@ -1,7 +1,7 @@
-# Stitch Mockups — isavin.dev rework
+# Stitch Mockups - isavin.dev rework
 
 - **Stitch Project:** `projects/1342336662624864108` (`isavin.dev rework`)
-- **Design System:** `assets/canvas_node_node_11313574310301012171` (`isavin.dev — Design System` / `isavin.dev Swiss Studio`, см. `DESIGN.md`)
+- **Design System:** `assets/canvas_node_node_11313574310301012171` (`isavin.dev - Design System` / `isavin.dev Swiss Studio`, см. `DESIGN.md`)
 
 ## Экраны (26 макетов)
 

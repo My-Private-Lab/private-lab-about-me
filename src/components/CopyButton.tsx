@@ -9,7 +9,7 @@ interface CopyButtonProps {
   className?: string;
 }
 
-/** "Copy" button for the tools — flips to "Copied" until the text changes. */
+/** "Copy" button for the tools - flips to "Copied" until the text changes. */
 export function CopyButton({ text, label, className = '' }: CopyButtonProps) {
   const { t } = useLang();
   const [copied, setCopied] = useState(false);

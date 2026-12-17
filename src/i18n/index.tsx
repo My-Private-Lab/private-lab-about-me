@@ -16,7 +16,7 @@ function readLang(): Lang {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === 'en' || saved === 'ru') return saved;
   } catch {
-    /* storage unavailable — fall back to the browser language */
+    /* storage unavailable - fall back to the browser language */
   }
   for (const tag of navigator.languages ?? [navigator.language]) {
     const base = tag.toLowerCase().split('-')[0];
@@ -29,7 +29,7 @@ function writeLang(lang: Lang): void {
   try {
     localStorage.setItem(STORAGE_KEY, lang);
   } catch {
-    /* storage unavailable — the choice lasts until reload */
+    /* storage unavailable - the choice lasts until reload */
   }
 }
 

@@ -31,7 +31,7 @@ export interface FieldDef {
   name: (value: number) => string;
 }
 
-/** Part of a field as it was written — kept so descriptions can stay faithful. */
+/** Part of a field as it was written - kept so descriptions can stay faithful. */
 export type FieldPart =
   | { kind: 'all'; step: number }
   | { kind: 'single'; value: number }
@@ -344,7 +344,7 @@ export function describeField(field: ParsedField): string {
     return part.step > 1 ? `every ${part.step} from ${range}` : range;
   });
 
-  // Month and weekday values are names already — they read fine without a noun.
+  // Month and weekday values are names already - they read fine without a noun.
   if (def.key === 'month' || def.key === 'dayOfWeek') return joinList(phrases);
 
   return `${values.length === 1 ? def.unit : def.unitPlural} ${joinList(phrases)}`;
@@ -454,7 +454,7 @@ export function describeCronError(error: CronError): string {
     case 'badRange':
       return `${def.label}: "${error.token}" is not a valid range.`;
     case 'badValue':
-      return `${def.label}: "${error.token}" is not valid here — expected ${describeAllowed(def)}.`;
+      return `${def.label}: "${error.token}" is not valid here: expected ${describeAllowed(def)}.`;
   }
 }
 
@@ -476,7 +476,7 @@ function matchesDay(cron: ParsedCron, date: Date): boolean {
 /**
  * The next `count` times the expression fires after `from`, in local time.
  * Returns fewer entries (possibly none) for expressions that can never match,
- * such as `0 0 30 2 *` — February never has a 30th.
+ * such as `0 0 30 2 *` - February never has a 30th.
  */
 export function nextRuns(cron: ParsedCron, from: Date, count: number): Date[] {
   const runs: Date[] = [];

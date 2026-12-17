@@ -2,21 +2,27 @@ import { useEffect } from 'react';
 
 interface PageMeta {
   title: string;
-  /** Toggles the `home` class on <body> (drives the no-scroll mobile layout). */
-  home?: boolean;
+  description?: string;
 }
 
-/**
- * Keeps the document title and the body's `home` class in sync with the
- * active route — the original site shipped these per static HTML page.
- */
-export function usePageMeta({ title, home = false }: PageMeta): void {
+/** Keeps the document title and optional meta description in sync with the active route. */
+export function usePageMeta({ title, description }: PageMeta): void {
   useEffect(() => {
     document.title = title;
   }, [title]);
 
   useEffect(() => {
-    document.body.classList.toggle('home', home);
-    return () => document.body.classList.remove('home');
-  }, [home]);
+    if (!description) return;
+    const meta = document.querySelector('meta[name="description"]');
+    if (!meta) return;
+    const previous = meta.getAttribute('content');
+    meta.setAttribute('content', description);
+    return () => {
+      if (previous === null) {
+        meta.removeAttribute('content');
+      } else {
+        meta.setAttribute('content', previous);
+      }
+    };
+  }, [description]);
 }

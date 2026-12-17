@@ -10,10 +10,13 @@ export default function App() {
   return (
     <Routes>
       <Route element={<AppShell />}>
-        {/* Legacy pages keep existing card content & styles outside `.portal`. */}
+        {/* Swiss Studio portal routes */}
+        <Route path="/" element={<Home />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/utils" element={<Utils />} />
+
+        {/* Legacy tool pages keep existing card content and styles outside `.portal`. */}
         <Route element={<LegacyLayout />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects />} />
           {tools.map(({ href, Page }) => (
             <Route
               key={href}
@@ -26,9 +29,6 @@ export default function App() {
             />
           ))}
         </Route>
-
-        {/* Swiss Studio portal routes */}
-        <Route path="/utils" element={<Utils />} />
       </Route>
 
       {/* Preserve the original static URLs (and any unknown path). */}

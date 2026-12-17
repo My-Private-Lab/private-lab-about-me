@@ -1,12 +1,12 @@
 // UI strings. `ru.ts` mirrors this shape (the `Messages` type keeps them in sync).
-// Established tech terms (JWT, cron, Snowflake ID, claims, payload…) and the
-// roles in the home-page ticker stay in English in both languages.
+// Established tech terms (JWT, cron, Snowflake ID, claims, payload) stay in
+// English in both languages.
 
 import type { PluralForms } from './plural';
 
 export const en = {
   siteName: 'Igor Savin',
-  pageTitle: (page: string) => `${page} — Igor Savin`,
+  pageTitle: (page: string) => `${page} | Igor Savin`,
 
   language: 'Language',
   languageNames: { en: 'English', ru: 'Русский' },
@@ -18,15 +18,32 @@ export const en = {
   clear: 'Clear',
   backToHome: 'Back to Home',
   backToUtils: 'Back to Utils',
-  logoAlt: (title: string) => `${title} logo`,
 
   home: {
-    title: 'Igor Savin — Software Engineer & Tech Lead',
+    title: 'Igor Savin | Tech Lead & CTO',
+    metaDescription:
+      'Igor Savin: Tech Lead in fintech and CTO at CourtCount. Engineering projects and browser developer tools.',
     avatarAlt: 'Portrait of Igor Savin',
-    description: 'Experience in IT since 2009. To be continued …',
-    socialLinks: 'Social links',
+    name: 'Igor Savin',
+    subtitle: 'Engineering Portal',
+    identityLabel: 'Profile',
+    aboutLabel: 'About',
+    introLead:
+      'I work as a Tech Lead in fintech. At CourtCount, I serve as CTO and lead the technology behind a platform for tennis tournaments.',
+    introBody:
+      'Software engineering connects both roles. Here I share the products I build and small tools for everyday development.',
+    roles: {
+      primaryLabel: 'Main role',
+      primaryValue: 'Tech Lead in fintech',
+      productLabel: 'Separate product',
+      productValue: 'CTO at CourtCount',
+    },
+    contactsHeading: 'Contacts',
     email: 'Email',
-    sections: 'Site sections',
+    allProjects: 'All projects',
+    openCase: 'Open case',
+    howItWorks: 'How it works',
+    allUtils: 'All utils',
   },
 
   nav: {
@@ -53,15 +70,60 @@ export const en = {
   },
 
   projects: {
-    title: 'Pet-projects',
-    description:
-      "In my free time, I enjoy working on side projects with my friends to explore new technologies and solve interesting problems. Here are a couple of projects I've been working on:",
+    title: 'Projects',
+    lead: 'Independent products built outside my main work in fintech: from a tennis tournament platform to a personal reading tracker.',
+    facts: {
+      role: 'Role',
+      audience: 'Built for',
+      scope: 'Core workflows',
+      website: 'Website',
+    },
+    courtcount: {
+      subtitle: 'Tennis tournament operations platform',
+      summary:
+        'A platform for running tennis tournaments: draws, match scheduling, and live scoring for organizers, referees, and players.',
+      facts: {
+        role: 'CTO: product architecture and engineering',
+        audience: 'Organizers, referees, and players',
+        scope: 'Draws, match scheduling, and scoring',
+      },
+      overviewLead:
+        'CourtCount brings everything that happens on tournament day into one workspace. Organizers build draws, assign matches to courts, and keep the schedule up to date without scattered spreadsheets or manual edits.',
+      overviewBody:
+        'Referees can record live scores quickly and accurately right on court, while players always see their next match time, assigned court, and progress through the draw. As CTO, I lead the technical direction of the product and keep the system simple and predictable during live competitions.',
+      howTitle: 'How it works',
+      stages: {
+        brackets: {
+          title: 'Draws',
+          description:
+            'Player registration, tournament draw setup, and smooth progression across rounds without rebuilding spreadsheets by hand.',
+        },
+        schedule: {
+          title: 'Schedule',
+          description:
+            'Time and court allocation so organizers and players always see the current order of play.',
+        },
+        scoring: {
+          title: 'Scoring',
+          description:
+            'Live match scoring by referees on court, with results immediately reflected in the draw and schedule.',
+        },
+      },
+    },
+    shelfly: {
+      subtitle: 'Personal reading tracker',
+      summary:
+        'A personal bookshelf service for tracking reading progress and staying motivated to finish what you start.',
+      description:
+        'A compact service for regular readers: keep a shelf of your books, log reading progress, and finish what you start at your own pace.',
+      openLink: 'Open shelfly.ru',
+    },
   },
 
   jwt: {
     title: 'JWT Decoder',
     description:
-      'Paste a JSON Web Token to see its header, payload and claims, and verify an HMAC signature. Everything happens in your browser — nothing is sent anywhere.',
+      'Paste a JSON Web Token to see its header, payload and claims, and verify an HMAC signature. Everything happens in your browser: nothing is sent anywhere.',
     inputLabel: 'Encoded token',
     sampleToken: 'Sample token',
     expiry: {
@@ -95,17 +157,17 @@ export const en = {
       notJson: (part: string) => `${part} is not valid JSON`,
       unknown: 'Failed to decode the token',
     },
-    // Rendered as: before <code>alg</code> middle (<code>HS256</code>, …)after.
+    // Rendered as: before <code>alg</code> middle (<code>HS256</code>, ...)after.
     unsupportedAlg: {
       before: 'Verifying',
-      middle: 'needs a public key and isn’t supported yet — only HMAC signatures',
+      middle: 'needs a public key and is not supported yet. Only HMAC signatures',
       after: ' can be checked here.',
     },
     secretLabel: 'HMAC secret',
     secretPlaceholder: (alg: string) => `${alg} secret`,
     verify: 'Verify',
     verified: 'Signature verified ✓',
-    mismatch: 'Signature doesn’t match this secret',
+    mismatch: 'Signature does not match this secret',
     malformed: 'Token is malformed',
     verifyFailed: 'Verification failed',
   },
@@ -118,7 +180,7 @@ export const en = {
     save: 'Save',
     saveToHistory: 'Save to history',
     sampleId: 'Sample ID',
-    invalid: 'Not a valid ID — enter a whole number up to 9223372036854775807 (Long.MAX_VALUE).',
+    invalid: 'Not a valid ID. Enter a whole number up to 9223372036854775807 (Long.MAX_VALUE).',
     components: 'Components',
     timestampHint: (range: string) => `seconds · wraps after ~${range}`,
     perSecond: 'per second',
@@ -140,31 +202,18 @@ export const en = {
   },
 
   data: {
-    tennis: {
-      title: 'Tennis platform',
-      description: 'Simplifying tennis tournament scoring for professional referees',
-    },
-    shelfly: {
-      description:
-        'Track your reading progress, keep a shelf of your books, and stay motivated to finish what you start',
-    },
-    cobee: {
-      description:
-        'An app that brings small businesses and their customers together in one convenient place',
-    },
     jwt: {
       title: 'JWT Decoder',
-      description: 'Decode & verify JSON Web Tokens right in your browser — nothing leaves the page',
+      description: 'Decode & verify JSON Web Tokens right in your browser: nothing leaves the page.',
     },
     cron: {
       title: 'Cron Expression Tool',
       description:
-        'Explain any cron string in plain English, see its next runs, and build your own field by field',
+        'Explain any cron string in plain English, see its next runs, and build your own field by field.',
     },
     snowflake: {
       title: 'Snowflake ID Decoder',
-      description:
-        'Split a Snowflake ID into timestamp, node and counter — with an adjustable bit layout',
+      description: 'Split a Snowflake ID into timestamp, node and counter with an adjustable bit layout.',
     },
   },
 };
