@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { BackLink } from '../components/BackLink';
-import { usePageMeta } from '../hooks/usePageMeta';
+import { BackLink } from '../../components/BackLink';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import {
   FIELD_DEFS,
   describeCron,
@@ -11,16 +11,16 @@ import {
   nextRuns,
   parseCron,
   splitFields,
-} from '../lib/cron';
-import { describeCronErrorRu, describeCronRu, describeFieldRu } from '../lib/cron-ru';
-import { CopyButton } from '../components/CopyButton';
-import { useLang, type Lang } from '../i18n';
-import type { Messages } from '../i18n/en';
+} from './cron';
+import { describeCronErrorRu, describeCronRu, describeFieldRu } from './cron-ru';
+import { CopyButton } from '../../components/CopyButton';
+import { useLang, type Lang } from '../../i18n';
+import { messages } from './messages';
 
 const DEFAULT_EXPRESSION = '*/5 9-17 * * MON-FRI';
 const NEXT_RUNS_COUNT = 5;
 
-const PRESETS: { key: keyof Messages['cron']['presets']; expression: string }[] = [
+const PRESETS: { key: keyof typeof messages.en.presets; expression: string }[] = [
   { key: 'everyMinute', expression: '* * * * *' },
   { key: 'every5Minutes', expression: '*/5 * * * *' },
   { key: 'hourly', expression: '0 * * * *' },
@@ -53,7 +53,8 @@ const localTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 export default function Cron() {
   const { lang, t } = useLang();
-  usePageMeta({ title: t.pageTitle(t.cron.title) });
+  const labels = messages[lang];
+  usePageMeta({ title: t.pageTitle(labels.title) });
   const text = CRON_TEXT[lang];
   const formatRun = useMemo(() => runFormatter(lang), [lang]);
 
@@ -94,9 +95,9 @@ export default function Cron() {
     <main className="card card-projects card-tool">
       <h1>
         <BackLink to="/utils" label={t.backToUtils} />
-        {t.cron.title}
+        {labels.title}
       </h1>
-      <p className="description">{t.cron.description}</p>
+      <p className="description">{labels.description}</p>
 
       <div className="tool-input-row">
         <input
@@ -108,17 +109,17 @@ export default function Cron() {
           autoCorrect="off"
           autoComplete="off"
           enterKeyHint="done"
-          aria-label={t.cron.inputLabel}
+          aria-label={labels.inputLabel}
           aria-invalid={!result.ok}
           placeholder="* * * * *"
         />
-        <CopyButton text={expression.trim()} label={t.cron.copyExpression} />
+        <CopyButton text={expression.trim()} label={labels.copyExpression} />
       </div>
 
       <div className="cron-fields">
         {FIELD_DEFS.map((def, index) => (
           <label className="cron-field" key={def.key}>
-            <span className="cron-field-label">{t.cron.fields[def.key]}</span>
+            <span className="cron-field-label">{labels.fields[def.key]}</span>
             <input
               className={`cron-field-input${errorField === def.key ? ' tool-invalid' : ''}`}
               value={tokens[index]}
@@ -128,7 +129,7 @@ export default function Cron() {
               autoCorrect="off"
               autoComplete="off"
               enterKeyHint="done"
-              aria-label={t.cron.fields[def.key]}
+              aria-label={labels.fields[def.key]}
             />
             <span className="cron-field-hint">
               {def.min}-{def.max}
@@ -142,23 +143,23 @@ export default function Cron() {
           <p className="tool-summary">{text.describeCron(result.cron)}</p>
           {result.cron.macro && (
             <p className="tool-note">
-              <code>{result.cron.macro}</code> {t.cron.expandsTo} <code>{result.cron.expression}</code>
+              <code>{result.cron.macro}</code> {labels.expandsTo} <code>{result.cron.expression}</code>
             </p>
           )}
           {result.cron.dayOr && (
             <p className="tool-note">
-              {t.cron.dayOr.before} <em>{t.cron.dayOr.either}</em> {t.cron.dayOr.after}
+              {labels.dayOr.before} <em>{labels.dayOr.either}</em> {labels.dayOr.after}
             </p>
           )}
 
-          <h2 className="tool-heading">{t.cron.fieldByField}</h2>
+          <h2 className="tool-heading">{labels.fieldByField}</h2>
           <ul className="tool-rows cron-breakdown">
             {FIELD_DEFS.map((def) => {
               const field = result.cron.fields[def.key];
               return (
                 <li key={def.key}>
                   <code>{field.raw}</code>
-                  <span className="cron-breakdown-label">{t.cron.fields[def.key]}</span>
+                  <span className="cron-breakdown-label">{labels.fields[def.key]}</span>
                   <span className="cron-breakdown-value">{text.describeField(field)}</span>
                 </li>
               );
@@ -166,7 +167,7 @@ export default function Cron() {
           </ul>
 
           <h2 className="tool-heading">
-            {t.cron.nextRuns} <span className="tool-heading-aside">{localTimeZone}</span>
+            {labels.nextRuns} <span className="tool-heading-aside">{localTimeZone}</span>
           </h2>
           {runs.length > 0 ? (
             <ol className="tool-rows cron-runs">
@@ -175,7 +176,7 @@ export default function Cron() {
               ))}
             </ol>
           ) : (
-            <p className="tool-note">{t.cron.neverFires}</p>
+            <p className="tool-note">{labels.neverFires}</p>
           )}
         </>
       ) : (
@@ -184,7 +185,7 @@ export default function Cron() {
         </p>
       )}
 
-      <h2 className="tool-heading">{t.cron.presetsHeading}</h2>
+      <h2 className="tool-heading">{labels.presetsHeading}</h2>
       <div className="tool-chips">
         {PRESETS.map((preset) => (
           <button
@@ -193,14 +194,14 @@ export default function Cron() {
             className="tool-chip"
             onClick={() => update(preset.expression)}
           >
-            {t.cron.presets[preset.key]}
+            {labels.presets[preset.key]}
           </button>
         ))}
       </div>
 
-      <h2 className="tool-heading">{t.cron.syntaxHeading}</h2>
+      <h2 className="tool-heading">{labels.syntaxHeading}</h2>
       <dl className="cron-syntax">
-        {Object.values(t.cron.syntax).map((entry) => (
+        {Object.values(labels.syntax).map((entry) => (
           <div className="cron-syntax-row" key={entry.symbol}>
             <dt>
               <code>{entry.symbol}</code>

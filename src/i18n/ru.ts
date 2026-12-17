@@ -36,54 +36,6 @@ export const ru: Messages = {
       'В свободное время я с друзьями делаю сторонние проекты — чтобы разобраться в новых технологиях и решить интересные задачи. Вот над чем я работаю:',
   },
 
-  cron: {
-    title: 'Cron-выражения',
-    description:
-      'Вставьте cron-строку, чтобы узнать, что она означает и когда сработает, или соберите её по полям. Всё работает в браузере — никуда ничего не отправляется.',
-    inputLabel: 'Cron-выражение',
-    copyExpression: 'Скопировать выражение',
-    fields: {
-      minute: 'Минута',
-      hour: 'Час',
-      dayOfMonth: 'День месяца',
-      month: 'Месяц',
-      dayOfWeek: 'День недели',
-    },
-    expandsTo: 'раскрывается в',
-    dayOr: {
-      before: 'Заданы оба поля дней, поэтому cron срабатывает, когда совпадает',
-      either: 'любое',
-      after: 'из них.',
-    },
-    fieldByField: 'По полям',
-    nextRuns: 'Ближайшие запуски',
-    neverFires: 'Это выражение никогда не сработает — проверьте сочетание дня месяца и месяца.',
-    presetsHeading: 'Шаблоны',
-    presets: {
-      everyMinute: 'Каждую минуту',
-      every5Minutes: 'Каждые 5 минут',
-      hourly: 'Каждый час',
-      dailyMidnight: 'Каждый день в полночь',
-      weekdays9: 'По будням в 09:00',
-      everyMonday: 'Каждый понедельник',
-      firstOfMonth: '1-го числа месяца',
-      everyQuarter: 'Раз в квартал',
-    },
-    syntaxHeading: 'Синтаксис',
-    syntax: {
-      any: { symbol: '*', meaning: 'любое значение', example: '* * * * * → каждую минуту' },
-      list: { symbol: ',', meaning: 'список значений', example: '0 9,18 * * * → в 09:00 и 18:00' },
-      range: { symbol: '-', meaning: 'диапазон значений', example: '0 9-17 * * * → каждый час, 09:00–17:00' },
-      step: { symbol: '/', meaning: 'шаг', example: '*/15 * * * * → каждые 15 минут' },
-      names: { symbol: 'names', meaning: 'JAN–DEC, SUN–SAT', example: '0 0 * * SUN → каждое воскресенье' },
-      macros: {
-        symbol: '@macros',
-        meaning: '@hourly, @daily, @weekly, @monthly, @yearly',
-        example: '@daily → 0 0 * * *',
-      },
-    },
-  },
-
   jwt: {
     title: 'Декодер JWT',
     description:

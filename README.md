@@ -29,7 +29,7 @@ plain English, breaks it down field by field, lists the next runs in the
 visitor's time zone, and lets you build a string from per-field inputs or
 presets. The current expression lives in the `?expr=` query parameter, so a
 link can be shared. Parsing, describing and scheduling live in
-`src/lib/cron.ts` with no runtime dependencies.
+`src/tools/cron/cron.ts` with no runtime dependencies.
 
 `/utils/jwt` decodes a JSON Web Token — header, payload, registered claims
 with local dates and expiry state — and verifies HS256/384/512 signatures via
@@ -64,7 +64,7 @@ an explicit choice is kept in `localStorage` (`lang`). UI strings live in
 type); components read them with `useLang()`. Established tech terms (JWT, cron,
 Snowflake ID, payload, claims…) and the roles in the home-page ticker stay in
 English in both languages. Cron descriptions in Russian live in
-`src/lib/cron-ru.ts`; the libs return error codes rather than English text, so
+`src/tools/cron/cron-ru.ts`; the libs return error codes rather than English text, so
 each language words them itself.
 
 The old `*.html` URLs redirect to their clean equivalents, so existing links
@@ -78,6 +78,7 @@ npm run dev      # start the dev server
 npm run build    # type-check + production build into dist/
 npm run preview  # preview the production build
 npm run lint     # type-check only
+npm test         # run Vitest (Node 22 in CI)
 ```
 
 ## Project structure
@@ -86,22 +87,27 @@ npm run lint     # type-check only
 public/            # static assets copied as-is (avatar, favicon, CNAME, 404.html)
 src/
   components/      # shared UI (ProjectCard, BackLink, CopyButton, ThemeToggle, LangToggle)
-  data/            # content for the Projects & Utils lists
+  data/            # project catalog
   i18n/            # useLang (en / ru), UI strings per language
   hooks/           # useTypedRole (terminal typing), usePageMeta (title/body class),
                    # useTheme (system / light / dark)
-  lib/             # cron.ts (cron parser & scheduler), cron-ru.ts (Russian wording), jwt.ts (JWT decode & HMAC verify),
+  tools/           # registry.ts drives catalog and lazy routes; cron/ owns UI, logic and translations
+  lib/             # jwt.ts (JWT decode & HMAC verify),
                    # snowflake.ts (Snowflake ID decode)
-  pages/           # Home, Projects, Utils, Cron, Jwt, Snowflake
+  pages/           # Home, Projects, Utils, Jwt, Snowflake
   icons.tsx        # inline SVG icons
   index.css        # design tokens + all styling (ported 1:1)
   App.tsx          # routes
   main.tsx         # entry point
 ```
 
+To add a tool, put its default page export under `src/tools/<slug>/`, add short
+`data.<slug>` entries to both catalogs in `src/i18n/`, then register its dynamic
+import in `src/tools/registry.ts`. Keep page-specific messages inside the module.
+
 ## Deployment
 
-Pushing to `master` triggers `.github/workflows/deploy.yml`, which builds the
-site and publishes `dist/` to GitHub Pages. The custom domain is set via
-`public/CNAME`, and `public/404.html` provides a single-page-app fallback so
-deep links (e.g. `/projects`) resolve correctly on GitHub Pages.
+`.github/workflows/ci.yml` checks types, tests and the production build on
+pushes and pull requests. It does not publish the site. Serve `dist/` with
+support for direct entry to client-side routes, including `/utils/cron?expr=...`.
+The legacy Pages fallback files remain in `public/` pending hosting verification.

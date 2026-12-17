@@ -37,25 +37,3 @@ export const petProjects: ProjectItem[] = [
     linkLabel: 'cobee.ru',
   },
 ];
-
-// Utils — small tools for personal and team use.
-export const utils: ProjectItem[] = [
-  {
-    id: 'jwt',
-    href: '/utils/jwt',
-    linkLabel: 'isavin.dev/utils/jwt',
-    internal: true,
-  },
-  {
-    id: 'cron',
-    href: '/utils/cron',
-    linkLabel: 'isavin.dev/utils/cron',
-    internal: true,
-  },
-  {
-    id: 'snowflake',
-    href: '/utils/snowflake',
-    linkLabel: 'isavin.dev/utils/snowflake',
-    internal: true,
-  },
-];

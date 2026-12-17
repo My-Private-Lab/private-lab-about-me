@@ -2,9 +2,8 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import Home from './pages/Home';
 import Projects from './pages/Projects';
 import Utils from './pages/Utils';
-import Cron from './pages/Cron';
-import Jwt from './pages/Jwt';
-import Snowflake from './pages/Snowflake';
+import { Suspense } from 'react';
+import { tools } from './tools/registry';
 import { LangToggle } from './components/LangToggle';
 import { ThemeToggle } from './components/ThemeToggle';
 
@@ -19,9 +18,9 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/utils" element={<Utils />} />
-        <Route path="/utils/cron" element={<Cron />} />
-        <Route path="/utils/jwt" element={<Jwt />} />
-        <Route path="/utils/snowflake" element={<Snowflake />} />
+        {tools.map(({ href, Page }) => (
+          <Route key={href} path={href} element={<Suspense fallback={null}><Page /></Suspense>} />
+        ))}
 
         {/* Preserve the original static URLs (and any unknown path). */}
         <Route path="/index.html" element={<Navigate to="/" replace />} />

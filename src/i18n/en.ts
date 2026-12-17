@@ -40,55 +40,6 @@ export const en = {
       "In my free time, I enjoy working on side projects with my friends to explore new technologies and solve interesting problems. Here are a couple of projects I've been working on:",
   },
 
-  cron: {
-    title: 'Cron Expression Tool',
-    description:
-      'Paste a cron string to see what it means and when it runs next, or build one field by field. Everything happens in your browser — nothing is sent anywhere.',
-    inputLabel: 'Cron expression',
-    copyExpression: 'Copy expression',
-    fields: {
-      minute: 'Minute',
-      hour: 'Hour',
-      dayOfMonth: 'Day of month',
-      month: 'Month',
-      dayOfWeek: 'Day of week',
-    },
-    expandsTo: 'expands to',
-    // Rendered as: before <em>either</em> after.
-    dayOr: {
-      before: 'Both day fields are restricted, so cron fires when',
-      either: 'either',
-      after: 'of them matches.',
-    },
-    fieldByField: 'Field by field',
-    nextRuns: 'Next runs',
-    neverFires: 'This expression never fires — check the day-of-month and month combination.',
-    presetsHeading: 'Presets',
-    presets: {
-      everyMinute: 'Every minute',
-      every5Minutes: 'Every 5 minutes',
-      hourly: 'Hourly',
-      dailyMidnight: 'Daily at midnight',
-      weekdays9: 'Weekdays at 09:00',
-      everyMonday: 'Every Monday',
-      firstOfMonth: '1st of the month',
-      everyQuarter: 'Every quarter',
-    },
-    syntaxHeading: 'Syntax',
-    syntax: {
-      any: { symbol: '*', meaning: 'any value', example: '* * * * * → every minute' },
-      list: { symbol: ',', meaning: 'list of values', example: '0 9,18 * * * → at 09:00 and 18:00' },
-      range: { symbol: '-', meaning: 'range of values', example: '0 9-17 * * * → hourly, 09:00–17:00' },
-      step: { symbol: '/', meaning: 'step', example: '*/15 * * * * → every 15 minutes' },
-      names: { symbol: 'names', meaning: 'JAN–DEC, SUN–SAT', example: '0 0 * * SUN → every Sunday' },
-      macros: {
-        symbol: '@macros',
-        meaning: '@hourly, @daily, @weekly, @monthly, @yearly',
-        example: '@daily → 0 0 * * *',
-      },
-    },
-  },
-
   jwt: {
     title: 'JWT Decoder',
     description:
