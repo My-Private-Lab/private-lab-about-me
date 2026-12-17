@@ -61,6 +61,7 @@ colors:
     inverse-surface: "#111315"
     inverse-on-surface: "#F4F5F7"
     inverse-primary: "#8ED3CC"
+    scrim: "rgba(15, 23, 42, 0.4)"
   dark:
     primary: "#8ED3CC"
     on-primary: "#003734"
@@ -92,6 +93,7 @@ colors:
     inverse-surface: "#E0E3E5"
     inverse-on-surface: "#111315"
     inverse-primary: "#1F6964"
+    scrim: "rgba(0, 0, 0, 0.62)"
 ```
 
 ## Typography
@@ -202,7 +204,7 @@ spacing:
 
 ## Elevation & Depth
 
-Hierarchy relies on **Low-Contrast Hairline Outlines** (`1px solid outline-variant`) and subtle **Tonal Layering** (`surface` → `surface-container-lowest` for featured cards) rather than heavy drop shadows. Interactive cards gain a crisp `primary` border tint on hover.
+Hierarchy relies on **Low-Contrast Hairline Outlines** (`1px solid outline-variant`) and subtle **Tonal Layering** (`surface` → `surface-container-lowest` for featured cards) rather than heavy drop shadows. Interactive cards gain a crisp `primary` border tint on hover. Floating navigation overlays (such as the mobile menu sheet) use a restrained overlay shadow (`--shadow-overlay`) over a semantic scrim (`--color-scrim`).
 
 ## Shapes
 

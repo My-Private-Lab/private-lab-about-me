@@ -49,6 +49,7 @@ export const ru: Messages = {
     utils: 'Утилиты',
     contacts: 'Контакты',
     menu: 'Меню',
+    close: 'Закрыть',
     openMenu: 'Открыть меню навигации',
     closeMenu: 'Закрыть меню навигации',
   },

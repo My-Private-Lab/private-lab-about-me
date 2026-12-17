@@ -53,6 +53,7 @@ export const en = {
     utils: 'Utils',
     contacts: 'Contacts',
     menu: 'Menu',
+    close: 'Close',
     openMenu: 'Open navigation menu',
     closeMenu: 'Close navigation menu',
   },

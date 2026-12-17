@@ -43,6 +43,7 @@ export function Header() {
   const { t } = useLang();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   const { pathname, hash } = location;
@@ -79,6 +80,32 @@ export function Header() {
     setMenuOpen(false);
   }, [location.pathname, location.hash, location.key]);
 
+  // Lock background scroll and make non-inert header siblings inert while open.
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    document.documentElement.classList.add(styles.scrollLock);
+
+    const headerEl = headerRef.current;
+    const siblings = headerEl?.parentElement
+      ? Array.from(headerEl.parentElement.children).filter(
+          (el): el is HTMLElement =>
+            el !== headerEl && el instanceof HTMLElement && !el.inert,
+        )
+      : [];
+
+    for (const el of siblings) {
+      el.inert = true;
+    }
+
+    return () => {
+      document.documentElement.classList.remove(styles.scrollLock);
+      for (const el of siblings) {
+        el.inert = false;
+      }
+    };
+  }, [menuOpen]);
+
   // Escape closes mobile menu and restores focus to the toggle button.
   useEffect(() => {
     if (!menuOpen) return;
@@ -104,60 +131,76 @@ export function Header() {
   }, []);
 
   return (
-    <header className={`portal ${styles.header}`}>
-      <div className={`portal-container ${styles.bar}`}>
-        <Wordmark onClick={() => setMenuOpen(false)} />
+    <header ref={headerRef} className={`portal ${styles.header}`}>
+      <div className={styles.barSurface}>
+        <div className={`portal-container ${styles.bar}`}>
+          <Wordmark onClick={() => setMenuOpen(false)} />
 
-        <nav className={styles.desktopNav} aria-label={t.nav.label}>
-          {navItems.map((item) => (
-            <Link
-              key={item.key}
-              to={item.to}
-              className={item.active ? `${styles.navLink} ${styles.navLinkActive}` : styles.navLink}
-              aria-current={item.active ? 'page' : undefined}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+          <nav className={styles.desktopNav} aria-label={t.nav.label}>
+            {navItems.map((item) => (
+              <Link
+                key={item.key}
+                to={item.to}
+                className={item.active ? `${styles.navLink} ${styles.navLinkActive}` : styles.navLink}
+                aria-current={item.active ? 'page' : undefined}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
 
-        <button
-          ref={toggleRef}
-          type="button"
-          className={styles.menuToggle}
-          aria-expanded={menuOpen}
-          aria-controls="portal-mobile-nav"
-          aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          <span>{t.nav.menu}</span>
-          <MenuIcon open={menuOpen} />
-        </button>
+          <button
+            ref={toggleRef}
+            type="button"
+            className={styles.menuToggle}
+            aria-expanded={menuOpen}
+            aria-controls="portal-mobile-nav"
+            aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <span>{menuOpen ? t.nav.close : t.nav.menu}</span>
+            <MenuIcon open={menuOpen} />
+          </button>
+        </div>
       </div>
 
-      {menuOpen && (
-        <div id="portal-mobile-nav" className={styles.mobilePanel}>
-          <div className="portal-container">
-            <nav className={styles.mobileNav} aria-label={t.nav.label}>
-              {navItems.map((item) => (
-                <Link
-                  key={item.key}
-                  to={item.to}
-                  className={
-                    item.active
-                      ? `${styles.mobileNavLink} ${styles.mobileNavLinkActive}`
-                      : styles.mobileNavLink
-                  }
-                  aria-current={item.active ? 'page' : undefined}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <span className={styles.mobileNavLabel}>{item.label}</span>
-                </Link>
-              ))}
-            </nav>
-          </div>
+      <div
+        className={menuOpen ? `${styles.backdrop} ${styles.backdropOpen}` : styles.backdrop}
+        aria-hidden="true"
+        onClick={(event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          setMenuOpen(false);
+        }}
+      />
+
+      <div
+        id="portal-mobile-nav"
+        className={menuOpen ? `${styles.mobilePanel} ${styles.mobilePanelOpen}` : styles.mobilePanel}
+        aria-hidden={!menuOpen || undefined}
+      >
+        <div className="portal-container">
+          <nav className={styles.mobileNav} aria-label={t.nav.label}>
+            {navItems.map((item) => (
+              <Link
+                key={item.key}
+                to={item.to}
+                tabIndex={menuOpen ? undefined : -1}
+                className={
+                  item.active
+                    ? `${styles.mobileNavLink} ${styles.mobileNavLinkActive}`
+                    : styles.mobileNavLink
+                }
+                aria-current={item.active ? 'page' : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                <span className={styles.mobileNavLabel}>{item.label}</span>
+                {item.active && <span className={styles.activeDot} aria-hidden="true" />}
+              </Link>
+            ))}
+          </nav>
         </div>
-      )}
+      </div>
     </header>
   );
 }

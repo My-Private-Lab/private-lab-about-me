@@ -3,6 +3,12 @@
   position: relative;
   z-index: 20;
   background-color: var(--color-background);
+}
+
+.barSurface {
+  position: relative;
+  z-index: 3;
+  background-color: var(--color-background);
   border-bottom: 1px solid var(--color-outline-variant);
   padding-top: env(safe-area-inset-top);
 }
@@ -77,35 +83,92 @@
   display: block;
 }
 
+.scrollLock,
+.scrollLock body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--color-scrim);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  cursor: pointer;
+  touch-action: pinch-zoom;
+  transition:
+    opacity var(--transition-surface),
+    visibility 0ms linear var(--duration-surface);
+}
+
+.backdropOpen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity var(--transition-surface),
+    visibility 0ms linear 0ms;
+}
+
 .mobilePanel {
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
-  z-index: 30;
+  z-index: 2;
+  max-height: calc(100vh - 100% - env(safe-area-inset-bottom));
+  max-height: calc(100dvh - 100% - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   background-color: var(--color-background);
   border-bottom: 1px solid var(--color-outline-variant);
+  box-shadow: var(--shadow-overlay);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition:
+    opacity var(--transition-surface),
+    transform var(--transition-surface),
+    visibility 0ms linear var(--duration-surface);
+}
+
+.mobilePanelOpen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition:
+    opacity var(--transition-surface),
+    transform var(--transition-surface),
+    visibility 0ms linear 0ms;
 }
 
 .mobileNav {
   display: flex;
   flex-direction: column;
-  padding-block: var(--space-2);
+  padding-block: var(--space-1);
 }
 
 :global(.portal) .mobileNavLink {
   display: flex;
   align-items: center;
-  min-height: 44px;
-  padding-block: var(--space-2);
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 54px;
+  padding-block: var(--space-3);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 500;
-  line-height: 22px;
+  line-height: 24px;
   color: var(--color-on-surface-variant);
   text-decoration: none;
   border-bottom: 1px solid var(--color-outline-variant);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   transition: color var(--transition-state);
 }
 
@@ -115,11 +178,19 @@
 
 :global(.portal) .mobileNavLinkActive {
   color: var(--color-primary);
+  font-weight: 600;
 }
 
-.mobileNavLinkActive .mobileNavLabel {
-  box-shadow: inset 0 -2px 0 var(--color-primary);
-  padding-bottom: 2px;
+.mobileNavLabel {
+  min-width: 0;
+}
+
+.activeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  flex-shrink: 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -135,6 +206,13 @@
   }
 }
 
+@media (min-width: 768px) {
+  .backdrop,
+  .mobilePanel {
+    display: none;
+  }
+}
+
 @media (max-width: 767px) {
   .bar {
     min-height: 60px;
@@ -146,5 +224,11 @@
 
   .menuToggle {
     display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobilePanel {
+    transform: none;
   }
 }
