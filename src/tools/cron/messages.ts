@@ -1,9 +1,15 @@
 const en = {
   title: 'Cron Expression Tool',
+  localBadge: 'Local in browser',
   description:
     'Paste a cron string to see what it means and when it runs next, or build one field by field. Everything happens in your browser. Nothing is sent anywhere.',
   inputLabel: 'Cron expression',
   copyExpression: 'Copy expression',
+  copyUrl: 'Copy link',
+  copyUrlLabel: 'Copy link with this cron expression',
+  copyDescription: 'Copy description',
+  clearExpression: 'Clear cron expression',
+  fieldsHeading: 'Build by field',
   fields: {
     minute: 'Minute',
     hour: 'Hour',
@@ -11,6 +17,14 @@ const en = {
     month: 'Month',
     dayOfWeek: 'Day of week',
   },
+  summaryHeading: 'Schedule',
+  outputRegionLabel: 'Cron schedule and upcoming runs',
+  emptyTitle: 'Enter a cron expression',
+  emptyHint:
+    'Type a 5-field schedule, edit individual fields, or pick one of the presets to see the explanation and upcoming runs.',
+  loadExample: 'Load example',
+  errorTitle: 'Invalid expression',
+  errorHint: 'Fix the expression or choose a preset to see the schedule and next runs.',
   expandsTo: 'expands to',
   // Rendered as: before <em>either</em> after.
   dayOr: {
@@ -49,10 +63,16 @@ const en = {
 
 const ru: typeof en = {
   title: 'Cron-выражения',
+  localBadge: 'Локально в браузере',
   description:
     'Вставьте cron-строку, чтобы узнать, что она означает и когда сработает, или соберите её по полям. Всё работает в браузере. Данные никуда не отправляются.',
   inputLabel: 'Cron-выражение',
-  copyExpression: 'Скопировать выражение',
+  copyExpression: 'Копировать выражение',
+  copyUrl: 'Копировать ссылку',
+  copyUrlLabel: 'Копировать ссылку с этим cron-выражением',
+  copyDescription: 'Копировать расшифровку',
+  clearExpression: 'Очистить cron-выражение',
+  fieldsHeading: 'По отдельным полям',
   fields: {
     minute: 'Минута',
     hour: 'Час',
@@ -60,6 +80,14 @@ const ru: typeof en = {
     month: 'Месяц',
     dayOfWeek: 'День недели',
   },
+  summaryHeading: 'Расписание',
+  outputRegionLabel: 'Расшифровка и ближайшие запуски',
+  emptyTitle: 'Введите cron-выражение',
+  emptyHint:
+    'Введите расписание из 5 полей, заполните отдельные поля или выберите готовый шаблон, чтобы увидеть расшифровку и ближайшие запуски.',
+  loadExample: 'Подставить пример',
+  errorTitle: 'Некорректное выражение',
+  errorHint: 'Исправьте выражение или выберите шаблон, чтобы увидеть расшифровку и ближайшие запуски.',
   expandsTo: 'раскрывается в',
   dayOr: {
     before: 'Заданы оба поля дней, поэтому cron срабатывает, когда совпадает',

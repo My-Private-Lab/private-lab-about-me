@@ -1,0 +1,267 @@
+.jwtPage {
+  --jwt-header: #b4236c;
+  --jwt-payload: #0958b5;
+  --jwt-signature: #6d3cc8;
+  --jwt-ok-text: #0f5c37;
+  --jwt-ok-bg: #e2f3ea;
+  --jwt-warn-text: #7d4e00;
+  --jwt-warn-bg: #fef3c7;
+}
+
+:global(html[data-theme='dark']) .jwtPage {
+  --jwt-header: #ff8fb1;
+  --jwt-payload: #8cc8ff;
+  --jwt-signature: #cba6ff;
+  --jwt-ok-text: #8ed3cc;
+  --jwt-ok-bg: rgba(142, 211, 204, 0.14);
+  --jwt-warn-text: #f6c453;
+  --jwt-warn-bg: rgba(246, 196, 83, 0.16);
+}
+
+.tokenInput {
+  display: block;
+  min-height: 136px;
+  padding: 12px 14px;
+  font-weight: 400;
+  line-height: 22px;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+
+.summaryRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.algBadge,
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.algBadge {
+  background: var(--color-surface-container);
+  color: var(--color-on-surface);
+  font-weight: 600;
+}
+
+.statusValid {
+  background: var(--jwt-ok-bg);
+  color: var(--jwt-ok-text);
+}
+
+.statusExpired {
+  background: var(--color-error-container);
+  color: var(--color-on-error-container);
+}
+
+.statusNotYetValid {
+  background: var(--jwt-warn-bg);
+  color: var(--jwt-warn-text);
+}
+
+.statusUnknown {
+  background: var(--color-surface-container);
+  color: var(--color-on-surface-variant);
+}
+
+.expirySentence {
+  color: var(--color-on-surface);
+}
+
+.tokenPreview {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  font-family: var(--font-code);
+  font-size: 12px;
+  line-height: 19px;
+  color: var(--color-on-surface-variant);
+  overflow-wrap: anywhere;
+}
+
+.partHeader {
+  color: var(--jwt-header);
+}
+
+.partPayload {
+  color: var(--jwt-payload);
+}
+
+.partSignature {
+  color: var(--jwt-signature);
+}
+
+.partHeading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-on-surface-variant);
+}
+
+.partDot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.dotHeader {
+  background: var(--jwt-header);
+}
+
+.dotPayload {
+  background: var(--jwt-payload);
+}
+
+.dotSignature {
+  background: var(--jwt-signature);
+}
+
+.signatureCode {
+  color: var(--jwt-signature);
+}
+
+.claimsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.claimsList li {
+  display: grid;
+  grid-template-columns: minmax(48px, 56px) minmax(116px, 144px) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-block: 10px;
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.claimsList li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.claimKey {
+  display: inline-block;
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-container-lowest);
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+}
+
+.claimLabel {
+  color: var(--color-on-surface-variant);
+}
+
+.claimValue {
+  color: var(--color-on-surface);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.claimRelative {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-on-surface-variant);
+}
+
+.verifyBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.verifyForm {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+.secretInput {
+  flex: 1;
+}
+
+.verifyOk,
+.verifyError {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.verifyOk {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--jwt-ok-bg);
+  color: var(--jwt-ok-text);
+  border-left: 3px solid var(--jwt-ok-text);
+}
+
+.verifyOk svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.verifyError {
+  background: var(--color-error-container);
+  color: var(--color-on-error-container);
+  border-left: 3px solid var(--color-error);
+}
+
+.privacyBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.privacySeparated {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+@media (max-width: 767px) {
+  .claimsList li {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 4px;
+    column-gap: var(--space-3);
+  }
+
+  .claimKey {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .claimLabel {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .claimValue {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 479px) {
+  .verifyForm {
+    flex-direction: column;
+  }
+
+  .verifySubmit {
+    align-self: flex-start;
+  }
+}

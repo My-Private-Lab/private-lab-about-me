@@ -1,0 +1,250 @@
+.expressionInput {
+  min-height: 48px;
+  padding: 11px 14px;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.03em;
+}
+
+.fieldsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fieldLabel {
+  color: var(--color-on-surface-variant);
+  line-height: 16px;
+}
+
+.fieldInput {
+  margin-top: auto;
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.fieldHint {
+  color: var(--color-on-surface-variant);
+  text-align: center;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.presetChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline-variant);
+  background: var(--color-surface-container-low);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-state),
+    border-color var(--transition-state),
+    color var(--transition-state);
+}
+
+.presetChipActive {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.summaryText {
+  color: var(--color-on-surface);
+}
+
+.runsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.runsList li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-block: 10px;
+  border-bottom: 1px solid var(--color-outline-variant);
+  font-family: var(--font-code);
+  font-size: 14px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-on-surface);
+}
+
+.runsList li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.runIndex {
+  color: var(--color-primary);
+  font-size: 12px;
+  min-width: 2ch;
+  flex-shrink: 0;
+}
+
+.breakdownList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.breakdownList li {
+  display: grid;
+  grid-template-columns: minmax(64px, 84px) minmax(100px, 132px) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-block: 10px;
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.breakdownList li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.breakdownToken {
+  display: inline-block;
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-container-lowest);
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+}
+
+.breakdownLabel {
+  color: var(--color-on-surface-variant);
+}
+
+.breakdownValue {
+  color: var(--color-on-surface);
+  overflow-wrap: break-word;
+}
+
+/* Compact syntax reference */
+.syntaxList {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.syntaxRow {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.syntaxRow:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.syntaxRow dt {
+  min-width: 0;
+}
+
+.syntaxRow dd {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.syntaxSymbol {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-container-low);
+  color: var(--color-primary);
+}
+
+.syntaxMeaning {
+  color: var(--color-on-surface);
+}
+
+.syntaxExample {
+  color: var(--color-on-surface-variant);
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .presetChip:not(.presetChipActive):hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+}
+
+@media (pointer: coarse) {
+  .presetChip {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (max-width: 767px) {
+  .presetChip {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .breakdownList li {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 4px;
+    column-gap: var(--space-3);
+  }
+
+  .breakdownToken {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .breakdownLabel {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .breakdownValue {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 599px) {
+  .fieldsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 359px) {
+  .syntaxRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}

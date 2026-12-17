@@ -1,7 +1,14 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { BackLink } from '../../components/BackLink';
 import { usePageMeta } from '../../hooks/usePageMeta';
+import { useLang, type Lang } from '../../i18n';
+import {
+  ToolCopyButton,
+  ToolEmptyState,
+  ToolErrorState,
+  ToolWorkspace,
+  toolStyles,
+} from '../../shared/ui/ToolWorkspace';
 import {
   FIELD_DEFS,
   describeCron,
@@ -13,9 +20,8 @@ import {
   splitFields,
 } from './cron';
 import { describeCronErrorRu, describeCronRu, describeFieldRu } from './cron-ru';
-import { CopyButton } from '../../components/CopyButton';
-import { useLang, type Lang } from '../../i18n';
 import { messages } from './messages';
+import styles from './CronPage.module.css';
 
 const DEFAULT_EXPRESSION = '*/5 9-17 * * MON-FRI';
 const NEXT_RUNS_COUNT = 5;
@@ -51,19 +57,58 @@ function runFormatter(lang: Lang) {
 
 const localTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
+function buildShareUrl(expression: string): string {
+  if (typeof window === 'undefined') return '';
+  const url = new URL(window.location.href);
+  const trimmed = expression.trim();
+  if (trimmed === '') {
+    url.searchParams.delete('expr');
+  } else {
+    url.searchParams.set('expr', trimmed);
+  }
+  return url.toString();
+}
+
+function LinkIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+    </svg>
+  );
+}
+
 export default function Cron() {
   const { lang, t } = useLang();
   const labels = messages[lang];
-  usePageMeta({ title: t.pageTitle(labels.title) });
+  usePageMeta({ title: t.pageTitle(labels.title), description: labels.description });
+
   const text = CRON_TEXT[lang];
   const formatRun = useMemo(() => runFormatter(lang), [lang]);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const [searchParams, setSearchParams] = useSearchParams();
   const [expression, setExpression] = useState(
     () => searchParams.get('expr') ?? DEFAULT_EXPRESSION,
   );
 
+  const trimmedExpression = expression.trim();
+  const isEmpty = trimmedExpression === '';
   const result = useMemo(() => parseCron(expression), [expression]);
+  const hasError = !isEmpty && !result.ok;
+
+  const description = useMemo(
+    () => (result.ok ? text.describeCron(result.cron) : ''),
+    [result, text],
+  );
 
   // Recomputed on every edit so "next runs" always start from the current time.
   const runs = useMemo(
@@ -78,30 +123,40 @@ export default function Cron() {
     return FIELD_DEFS.map((_, index) => parts[index] ?? '');
   }, [expression]);
 
+  const shareUrl = useMemo(() => buildShareUrl(expression), [expression]);
+
   function update(next: string) {
     setExpression(next);
-    setSearchParams(next.trim() === '' ? {} : { expr: next.trim() }, { replace: true });
+    const trimmed = next.trim();
+    setSearchParams(trimmed === '' ? {} : { expr: trimmed }, { replace: true });
   }
 
   function updateField(index: number, value: string) {
-    const next = [...tokens];
+    const next = tokens.map((token) => (token === '' ? '*' : token));
     next[index] = value.trim() === '' ? '*' : value.trim();
     update(next.join(' '));
   }
 
-  const errorField = result.ok ? undefined : result.error.field;
+  function clearExpression() {
+    update('');
+    inputRef.current?.focus();
+  }
 
-  return (
-    <main className="card card-projects card-tool">
-      <h1>
-        <BackLink to="/utils" label={t.backToUtils} />
-        {labels.title}
-      </h1>
-      <p className="description">{labels.description}</p>
+  const errorField = hasError && !result.ok ? result.error.field : undefined;
+  const normalizedExpression = result.ok
+    ? result.cron.expression.toUpperCase()
+    : trimmedExpression.toUpperCase();
 
-      <div className="tool-input-row">
+  const controls = (
+    <>
+      <div className={toolStyles.controlBlock}>
+        <label htmlFor="cron-expression" className={`type-label-lg ${toolStyles.sectionLabel}`}>
+          {labels.inputLabel}
+        </label>
         <input
-          className={`tool-input cron-input${result.ok ? '' : ' tool-invalid'}`}
+          id="cron-expression"
+          ref={inputRef}
+          className={`${toolStyles.input} ${styles.expressionInput}${hasError ? ` ${toolStyles.inputInvalid}` : ''}`}
           value={expression}
           onChange={(event) => update(event.target.value)}
           spellCheck={false}
@@ -109,111 +164,207 @@ export default function Cron() {
           autoCorrect="off"
           autoComplete="off"
           enterKeyHint="done"
-          aria-label={labels.inputLabel}
-          aria-invalid={!result.ok}
+          aria-invalid={hasError}
+          aria-describedby={hasError ? 'cron-error' : undefined}
           placeholder="* * * * *"
         />
-        <CopyButton text={expression.trim()} label={labels.copyExpression} />
-      </div>
-
-      <div className="cron-fields">
-        {FIELD_DEFS.map((def, index) => (
-          <label className="cron-field" key={def.key}>
-            <span className="cron-field-label">{labels.fields[def.key]}</span>
-            <input
-              className={`cron-field-input${errorField === def.key ? ' tool-invalid' : ''}`}
-              value={tokens[index]}
-              onChange={(event) => updateField(index, event.target.value)}
-              spellCheck={false}
-              autoCapitalize="off"
-              autoCorrect="off"
-              autoComplete="off"
-              enterKeyHint="done"
-              aria-label={labels.fields[def.key]}
-            />
-            <span className="cron-field-hint">
-              {def.min}-{def.max}
-            </span>
-          </label>
-        ))}
-      </div>
-
-      {result.ok ? (
-        <>
-          <p className="tool-summary">{text.describeCron(result.cron)}</p>
-          {result.cron.macro && (
-            <p className="tool-note">
-              <code>{result.cron.macro}</code> {labels.expandsTo} <code>{result.cron.expression}</code>
-            </p>
-          )}
-          {result.cron.dayOr && (
-            <p className="tool-note">
-              {labels.dayOr.before} <em>{labels.dayOr.either}</em> {labels.dayOr.after}
-            </p>
-          )}
-
-          <h2 className="tool-heading">{labels.fieldByField}</h2>
-          <ul className="tool-rows cron-breakdown">
-            {FIELD_DEFS.map((def) => {
-              const field = result.cron.fields[def.key];
-              return (
-                <li key={def.key}>
-                  <code>{field.raw}</code>
-                  <span className="cron-breakdown-label">{labels.fields[def.key]}</span>
-                  <span className="cron-breakdown-value">{text.describeField(field)}</span>
-                </li>
-              );
-            })}
-          </ul>
-
-          <h2 className="tool-heading">
-            {labels.nextRuns} <span className="tool-heading-aside">{localTimeZone}</span>
-          </h2>
-          {runs.length > 0 ? (
-            <ol className="tool-rows cron-runs">
-              {runs.map((run) => (
-                <li key={run.toISOString()}>{formatRun.format(run)}</li>
-              ))}
-            </ol>
-          ) : (
-            <p className="tool-note">{labels.neverFires}</p>
-          )}
-        </>
-      ) : (
-        <p className="tool-error" role="alert">
-          {text.describeError(result.error)}
-        </p>
-      )}
-
-      <h2 className="tool-heading">{labels.presetsHeading}</h2>
-      <div className="tool-chips">
-        {PRESETS.map((preset) => (
+        <div className={toolStyles.actions}>
+          <ToolCopyButton
+            value={trimmedExpression}
+            ariaLabel={labels.copyExpression}
+            disabled={isEmpty}
+          />
           <button
             type="button"
-            key={preset.expression}
-            className="tool-chip"
-            onClick={() => update(preset.expression)}
+            className={toolStyles.ghostButton}
+            onClick={clearExpression}
+            disabled={expression === ''}
+            aria-label={labels.clearExpression}
           >
-            {labels.presets[preset.key]}
+            {t.clear}
           </button>
-        ))}
+        </div>
       </div>
 
-      <h2 className="tool-heading">{labels.syntaxHeading}</h2>
-      <dl className="cron-syntax">
+      <div className={toolStyles.controlBlock}>
+        <h2 className={`type-label-lg ${toolStyles.sectionLabel}`}>{labels.fieldsHeading}</h2>
+        <div className={styles.fieldsGrid}>
+          {FIELD_DEFS.map((def, index) => (
+            <label className={styles.field} key={def.key}>
+              <span className={`type-label-md ${styles.fieldLabel}`}>{labels.fields[def.key]}</span>
+              <input
+                className={`${toolStyles.input} ${styles.fieldInput}${errorField === def.key ? ` ${toolStyles.inputInvalid}` : ''}`}
+                value={tokens[index]}
+                onChange={(event) => updateField(index, event.target.value)}
+                spellCheck={false}
+                autoCapitalize="off"
+                autoCorrect="off"
+                autoComplete="off"
+                enterKeyHint="done"
+                aria-label={labels.fields[def.key]}
+                aria-invalid={errorField === def.key}
+              />
+              <span className={`type-mono-sm ${styles.fieldHint}`}>
+                {def.min}-{def.max}
+              </span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div className={toolStyles.controlBlock}>
+        <h2 className={`type-label-lg ${toolStyles.sectionLabel}`}>{labels.presetsHeading}</h2>
+        <div className={styles.presets}>
+          {PRESETS.map((preset) => {
+            const isActive = !isEmpty && normalizedExpression === preset.expression;
+            return (
+              <button
+                type="button"
+                key={preset.expression}
+                className={`${styles.presetChip}${isActive ? ` ${styles.presetChipActive}` : ''}`}
+                aria-pressed={isActive}
+                onClick={() => update(preset.expression)}
+              >
+                {labels.presets[preset.key]}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </>
+  );
+
+  const output = isEmpty ? (
+    <ToolEmptyState
+      title={labels.emptyTitle}
+      hint={labels.emptyHint}
+      actionLabel={labels.loadExample}
+      onAction={() => update(DEFAULT_EXPRESSION)}
+    />
+  ) : result.ok ? (
+    <>
+      <div className={toolStyles.outputSection}>
+        <div className={toolStyles.blockHead}>
+          <h2 className={`type-label-lg ${toolStyles.sectionLabel}`}>{labels.summaryHeading}</h2>
+          <ToolCopyButton
+            value={description}
+            ariaLabel={labels.copyDescription}
+            variant="surface"
+          />
+        </div>
+        <p className={`type-headline-md ${styles.summaryText}`}>{description}</p>
+        {result.cron.macro && (
+          <p className={`type-body-sm ${toolStyles.calloutNote}`}>
+            <code className={`type-mono-md ${toolStyles.inlineCode}`}>{result.cron.macro}</code>{' '}
+            {labels.expandsTo}{' '}
+            <code className={`type-mono-md ${toolStyles.inlineCode}`}>
+              {result.cron.expression}
+            </code>
+          </p>
+        )}
+        {result.cron.dayOr && (
+          <p className={`type-body-sm ${toolStyles.calloutNote}`}>
+            {labels.dayOr.before} <em>{labels.dayOr.either}</em> {labels.dayOr.after}
+          </p>
+        )}
+      </div>
+
+      <div className={toolStyles.outputBlock}>
+        <div className={toolStyles.blockHead}>
+          <h2 className={`type-label-lg ${toolStyles.sectionLabel}`}>{labels.nextRuns}</h2>
+          {localTimeZone && (
+            <span className={`type-mono-sm ${toolStyles.metaTag}`}>{localTimeZone}</span>
+          )}
+        </div>
+        {runs.length > 0 ? (
+          <ol className={styles.runsList}>
+            {runs.map((run, index) => (
+              <li key={run.toISOString()}>
+                <span className={styles.runIndex} aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span>{formatRun.format(run)}</span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p className={`type-body-sm ${toolStyles.muted}`}>{labels.neverFires}</p>
+        )}
+      </div>
+
+      <div className={toolStyles.outputBlock}>
+        <h2 className={`type-label-lg ${toolStyles.sectionLabel}`}>{labels.fieldByField}</h2>
+        <ul className={styles.breakdownList}>
+          {FIELD_DEFS.map((def) => {
+            const field = result.cron.fields[def.key];
+            return (
+              <li key={def.key}>
+                <code className={`type-mono-md ${styles.breakdownToken}`}>{field.raw}</code>
+                <span className={`type-label-md ${styles.breakdownLabel}`}>
+                  {labels.fields[def.key]}
+                </span>
+                <span className={`type-body-sm ${styles.breakdownValue}`}>
+                  {text.describeField(field)}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </>
+  ) : (
+    <ToolErrorState
+      id="cron-error"
+      title={labels.errorTitle}
+      message={text.describeError(result.error)}
+      hint={labels.errorHint}
+      actionLabel={labels.loadExample}
+      onAction={() => update(DEFAULT_EXPRESSION)}
+    />
+  );
+
+  const syntax = (
+    <>
+      <h2 id="cron-syntax-heading" className={`type-label-lg ${toolStyles.sectionLabel}`}>
+        {labels.syntaxHeading}
+      </h2>
+      <dl className={styles.syntaxList}>
         {Object.values(labels.syntax).map((entry) => (
-          <div className="cron-syntax-row" key={entry.symbol}>
+          <div className={styles.syntaxRow} key={entry.symbol}>
             <dt>
-              <code>{entry.symbol}</code>
+              <code className={`type-mono-md ${styles.syntaxSymbol}`}>{entry.symbol}</code>
             </dt>
             <dd>
-              {entry.meaning}
-              <span className="cron-syntax-example">{entry.example}</span>
+              <span className={`type-body-sm ${styles.syntaxMeaning}`}>{entry.meaning}</span>
+              <span className={`type-mono-sm ${styles.syntaxExample}`}>{entry.example}</span>
             </dd>
           </div>
         ))}
       </dl>
+    </>
+  );
 
-    </main>
+  return (
+    <ToolWorkspace
+      title={labels.title}
+      description={labels.description}
+      badge={labels.localBadge}
+      backLabel={t.backToUtils}
+      headerActions={
+        <ToolCopyButton
+          value={shareUrl}
+          label={labels.copyUrl}
+          ariaLabel={labels.copyUrlLabel}
+          icon={<LinkIcon />}
+          disabled={isEmpty}
+        />
+      }
+      controls={controls}
+      controlsLabel={labels.inputLabel}
+      output={output}
+      outputLabel={labels.outputRegionLabel}
+      aside={syntax}
+      asideLabelledBy="cron-syntax-heading"
+    />
   );
 }

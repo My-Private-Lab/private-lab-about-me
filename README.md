@@ -41,16 +41,14 @@ widths. The ID lives in `?id=`; the bit layout and the last five saved IDs are
 kept in `localStorage`. Decoding lives in `src/lib/snowflake.ts`. (Previously a
 separate app at `snowflake-decoder.isavin.dev`.)
 
-Tool pages share one set of building blocks: the `tool-*` classes in
-`src/index.css` (inputs, buttons, chips, headings, callouts, rows, code
-blocks) and components such as `CopyButton` and `BackLink`. New utils should
-reuse them rather than add their own look.
+Tool pages share `src/shared/ui/ToolWorkspace.tsx` for layout, copy controls,
+and empty and error states. Use its CSS Module and semantic tokens for new tools.
 
 Every page has a theme switch in the footer: system / light / dark.
 The default follows the OS; an explicit choice is kept in `localStorage`
 (`theme`). An inline script in `index.html` applies the theme before first
 paint, and `src/hooks/useTheme.ts` keeps it in sync afterwards. Portal styles use semantic tokens in
-`src/shared/styles/tokens.css`. Legacy tool styles live in `src/index.css`.
+`src/shared/styles/tokens.css`.
 
 Next to it is a language switch: English / Russian. The default follows the
 browser (the first of `navigator.languages` that is `en` or `ru`, else English);
@@ -83,16 +81,15 @@ public/            # static assets copied as-is (avatar, favicon, CNAME, 404.htm
 src/
   app/layout/      # shared header, footer and route layout
   shared/          # Swiss Studio styles and UI
-  components/      # tool controls (BackLink, CopyButton)
   i18n/            # useLang (en / ru), UI strings per language
   hooks/           # usePageMeta,
                    # useTheme (system / light / dark)
-  tools/           # registry.ts drives catalog and lazy routes; cron/ owns UI, logic and translations
+  tools/           # registry.ts drives catalog and lazy routes; each tool owns its UI and messages
   lib/             # jwt.ts (JWT decode & HMAC verify),
                    # snowflake.ts (Snowflake ID decode)
-  pages/           # Home, Projects, Utils, Jwt, Snowflake
+  pages/           # Home, Projects, Utils
   icons.tsx        # inline SVG icons
-  index.css        # global reset and legacy tool styling
+  index.css        # global reset and base styles
   App.tsx          # routes
   main.tsx         # entry point
 ```

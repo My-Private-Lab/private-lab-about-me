@@ -7,7 +7,7 @@ function tool(id: keyof Messages['data'], load: () => Promise<{ default: Compone
 }
 
 export const tools = [
-  tool('jwt', () => import('../pages/Jwt')),
+  tool('jwt', () => import('./jwt/JwtPage')),
   tool('cron', () => import('./cron/CronPage')),
-  tool('snowflake', () => import('../pages/Snowflake')),
+  tool('snowflake', () => import('./snowflake/SnowflakePage')),
 ];

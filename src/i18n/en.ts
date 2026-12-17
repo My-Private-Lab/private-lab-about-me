@@ -2,7 +2,6 @@
 // Established tech terms (JWT, cron, Snowflake ID, claims, payload) stay in
 // English in both languages.
 
-import type { PluralForms } from './plural';
 
 export const en = {
   siteName: 'Igor Savin',
@@ -119,87 +118,6 @@ export const en = {
         'A compact service for regular readers: keep a shelf of your books, log reading progress, and finish what you start at your own pace.',
       openLink: 'Open shelfly.ru',
     },
-  },
-
-  jwt: {
-    title: 'JWT Decoder',
-    description:
-      'Paste a JSON Web Token to see its header, payload and claims, and verify an HMAC signature. Everything happens in your browser: nothing is sent anywhere.',
-    inputLabel: 'Encoded token',
-    sampleToken: 'Sample token',
-    expiry: {
-      valid: 'Not expired',
-      expired: 'Expired',
-      'not-yet-valid': 'Not yet valid',
-      unknown: 'No expiry',
-    },
-    becomesValid: (when: string) => `Becomes valid ${when}`,
-    expiredWhen: (when: string) => `Expired ${when}`,
-    expires: (when: string) => `Expires ${when}`,
-    noExp: 'The token has no exp claim',
-    parts: { header: 'Header', payload: 'Payload', signature: 'Signature' },
-    copyPart: (part: string) => `Copy ${part.toLowerCase()}`,
-    empty: '(empty)',
-    registeredClaims: 'Registered claims',
-    claims: {
-      iss: 'Issuer',
-      sub: 'Subject',
-      aud: 'Audience',
-      exp: 'Expiration time',
-      nbf: 'Not before',
-      iat: 'Issued at',
-      jti: 'JWT ID',
-    },
-    errors: {
-      empty: 'Paste a token to decode',
-      parts: (count: number) => `A JWT has 3 dot-separated parts, this one has ${count}`,
-      base64: (part: string) => `${part} is not valid base64url`,
-      notObject: (part: string) => `${part} is not a JSON object`,
-      notJson: (part: string) => `${part} is not valid JSON`,
-      unknown: 'Failed to decode the token',
-    },
-    // Rendered as: before <code>alg</code> middle (<code>HS256</code>, ...)after.
-    unsupportedAlg: {
-      before: 'Verifying',
-      middle: 'needs a public key and is not supported yet. Only HMAC signatures',
-      after: ' can be checked here.',
-    },
-    secretLabel: 'HMAC secret',
-    secretPlaceholder: (alg: string) => `${alg} secret`,
-    verify: 'Verify',
-    verified: 'Signature verified ✓',
-    mismatch: 'Signature does not match this secret',
-    malformed: 'Token is malformed',
-    verifyFailed: 'Verification failed',
-  },
-
-  snowflake: {
-    title: 'Snowflake ID Decoder',
-    description:
-      'Split a Snowflake ID into its timestamp, node and counter. Adjust the bit layout to match your generator. Everything happens in your browser.',
-    placeholder: 'Snowflake ID, e.g. 4038663563538082816',
-    save: 'Save',
-    saveToHistory: 'Save to history',
-    sampleId: 'Sample ID',
-    invalid: 'Not a valid ID. Enter a whole number up to 9223372036854775807 (Long.MAX_VALUE).',
-    components: 'Components',
-    timestampHint: (range: string) => `seconds · wraps after ~${range}`,
-    perSecond: 'per second',
-    // Rendered as: before <code>0</code>after.
-    layoutNote: {
-      before: '64 bits in total: the sign bit is always',
-      after: ', the timestamp gets what the node and counter leave.',
-    },
-    formula: 'Generation formula',
-    copyFormula: 'Copy formula',
-    history: 'History',
-    lastN: (count: number) => `last ${count}`,
-    clearAll: 'Clear all',
-    decode: (id: string) => `Decode ${id}`,
-    remove: (id: string) => `Remove ${id} from history`,
-    bits: { one: 'bit', other: 'bits' } as PluralForms,
-    fewerBits: (label: string) => `Fewer ${label} bits`,
-    moreBits: (label: string) => `More ${label} bits`,
   },
 
   data: {

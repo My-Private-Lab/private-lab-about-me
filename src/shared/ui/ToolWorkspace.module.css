@@ -1,0 +1,429 @@
+/* Reset LegacyLayout wrapper padding while tool pages are still mounted inside it. */
+header + div:has(> .page) {
+  padding: 0;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.page:global(.portal) {
+  min-height: 0;
+  flex: 1;
+  padding-top: 56px;
+  padding-bottom: var(--space-16);
+  overflow-x: clip;
+}
+
+.page h1,
+.page h2,
+.page h3,
+.page p {
+  overflow-wrap: break-word;
+}
+
+.intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  padding-bottom: var(--space-8);
+}
+
+.titleBlock {
+  flex: 1;
+  min-width: 0;
+}
+
+.headingRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.heading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-on-surface);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-container);
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+:global(.portal) .lead {
+  margin-top: var(--space-3);
+  max-width: 62ch;
+  color: var(--color-on-surface-variant);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+/* 5/7 Swiss Studio tool workspace on desktop, stacked single column on mobile. */
+.workspace {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto;
+  column-gap: var(--space-8);
+  row-gap: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-outline-variant);
+  align-items: start;
+}
+
+.workspaceWithAside {
+  grid-template-rows: auto 1fr;
+}
+
+.controls {
+  grid-column: 1 / 6;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.output {
+  grid-column: 6 / 13;
+  grid-row: 1;
+  background: var(--color-surface-container-low);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  min-width: 0;
+}
+
+.workspaceWithAside .output {
+  grid-row: 1 / 3;
+}
+
+.aside {
+  grid-column: 1 / 6;
+  grid-row: 2;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-outline-variant);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* Shared control & tonal output primitives */
+.controlBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.sectionLabel {
+  color: var(--color-on-surface-variant);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-family: var(--font-code);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--color-on-surface);
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-state);
+}
+
+.input::placeholder {
+  color: var(--color-outline);
+}
+
+.input:focus-visible {
+  border-color: var(--color-primary);
+}
+
+.inputInvalid {
+  border-color: var(--color-error);
+}
+
+.inputInvalid:focus-visible {
+  border-color: var(--color-error);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.secondaryButton,
+.surfaceButton,
+.primaryButton,
+.ghostButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-state),
+    border-color var(--transition-state),
+    color var(--transition-state),
+    opacity var(--transition-state);
+}
+
+.secondaryButton svg,
+.surfaceButton svg,
+.primaryButton svg,
+.ghostButton svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.secondaryButton {
+  background: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline-variant);
+  color: var(--color-on-surface);
+}
+
+.surfaceButton {
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  color: var(--color-on-surface);
+}
+
+.ghostButton {
+  background: transparent;
+  border: 1px solid var(--color-outline-variant);
+  color: var(--color-on-surface-variant);
+}
+
+.primaryButton {
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.buttonCopied {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.secondaryButton:disabled,
+.surfaceButton:disabled,
+.primaryButton:disabled,
+.ghostButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.outputSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.outputBlock {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-outline-variant);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.blockHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.calloutNote {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-container);
+  color: var(--color-on-surface-variant);
+}
+
+.inlineCode {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-container-lowest);
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+}
+
+.metaTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-container);
+  color: var(--color-on-surface-variant);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.codeBlock {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  font-family: var(--font-code);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--color-on-surface);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.muted {
+  color: var(--color-on-surface-variant);
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+}
+
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.errorBanner {
+  width: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-error-container);
+  color: var(--color-on-error-container);
+  border-left: 3px solid var(--color-error);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.errorTitle {
+  color: var(--color-on-error-container);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .secondaryButton:not(:disabled):hover,
+  .surfaceButton:not(:disabled):hover,
+  .ghostButton:not(:disabled):hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .primaryButton:not(:disabled):hover {
+    opacity: 0.9;
+  }
+
+  .input:not(.inputInvalid):hover {
+    border-color: var(--color-outline);
+  }
+}
+
+@media (pointer: coarse) {
+  .input {
+    font-size: 16px;
+  }
+
+  .secondaryButton,
+  .surfaceButton,
+  .primaryButton,
+  .ghostButton {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (max-width: 1023px) and (min-width: 960px) {
+  .workspace {
+    column-gap: var(--space-6);
+  }
+}
+
+@media (max-width: 959px) {
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .controls,
+  .output,
+  .aside {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .page:global(.portal) {
+    padding-top: 24px;
+    padding-bottom: var(--space-12);
+  }
+
+  .intro {
+    flex-direction: column;
+    padding-bottom: var(--space-6);
+  }
+
+  .workspace {
+    padding-top: var(--space-6);
+    gap: var(--space-6);
+  }
+
+  .output {
+    padding: var(--space-5);
+  }
+
+  .secondaryButton,
+  .surfaceButton,
+  .primaryButton,
+  .ghostButton {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (max-width: 359px) {
+  .output {
+    padding: var(--space-4);
+  }
+}

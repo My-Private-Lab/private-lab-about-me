@@ -1,0 +1,439 @@
+.snowflakePage {
+  --sf-sign: var(--color-on-surface-variant);
+  --sf-timestamp: #0958b5;
+  --sf-node: #b4236c;
+  --sf-counter: #6d3cc8;
+}
+
+:global(html[data-theme='dark']) .snowflakePage {
+  --sf-sign: var(--color-on-surface-variant);
+  --sf-timestamp: #8cc8ff;
+  --sf-node: #ff8fb1;
+  --sf-counter: #cba6ff;
+}
+
+.inputForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.idInput {
+  min-height: 48px;
+  padding: 11px 14px;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.layoutHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.resetButton {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.layoutList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.layoutList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  padding-block: 10px;
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.layoutList li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.partLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-code);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  min-width: 0;
+}
+
+.partDot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.dotSign {
+  background: var(--sf-sign);
+}
+
+.dotTimestamp {
+  background: var(--sf-timestamp);
+}
+
+.dotNode {
+  background: var(--sf-node);
+}
+
+.dotCounter {
+  background: var(--sf-counter);
+}
+
+.partSign {
+  color: var(--sf-sign);
+}
+
+.partTimestamp {
+  color: var(--sf-timestamp);
+}
+
+.partNode {
+  color: var(--sf-node);
+}
+
+.partCounter {
+  color: var(--sf-counter);
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.stepButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-outline-variant);
+  background: var(--color-surface-container-low);
+  color: var(--color-on-surface);
+  font-family: var(--font-code);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-state),
+    color var(--transition-state),
+    opacity var(--transition-state);
+}
+
+.stepButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.bitsReadout {
+  min-width: 6.5ch;
+  text-align: center;
+  color: var(--color-on-surface);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bitsStatic {
+  margin-left: auto;
+  color: var(--color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Output: Date card */
+.datePrimary {
+  color: var(--color-on-surface);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+.dateMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.dateIso {
+  color: var(--color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* Output: 64-bit binary strip */
+.binaryBox {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  font-family: var(--font-code);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 22px;
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.binaryLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.binaryLegend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-on-surface-variant);
+}
+
+/* Output: Decoded components list */
+.componentsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.componentsList li {
+  display: grid;
+  grid-template-columns: minmax(104px, 120px) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-block: 12px;
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.componentsList li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.componentValueWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.componentValue {
+  color: var(--color-on-surface);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.componentHint {
+  color: var(--color-on-surface-variant);
+  overflow-wrap: break-word;
+}
+
+.componentBits {
+  color: var(--color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Aside: History */
+.historyTitle {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.historyLimit {
+  color: var(--color-on-surface-variant);
+}
+
+.clearHistoryButton {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.historyList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.historyList li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: 8px;
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.historyList li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.historyRestore {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 8px;
+  margin-left: -8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  transition:
+    background-color var(--transition-state),
+    border-color var(--transition-state);
+}
+
+.historyRestoreActive {
+  background: var(--color-surface-container-low);
+  border-color: var(--color-outline-variant);
+}
+
+.historyId {
+  color: var(--color-on-surface);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.historyRestoreActive .historyId {
+  color: var(--color-primary);
+}
+
+.historyMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.removeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-on-surface-variant);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-state),
+    color var(--transition-state);
+}
+
+.removeButton svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stepButton:not(:disabled):hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .historyRestore:hover {
+    background: var(--color-surface-container-low);
+  }
+
+  .historyRestore:hover .historyId {
+    color: var(--color-primary);
+  }
+
+  .removeButton:hover {
+    border-color: var(--color-outline-variant);
+    color: var(--color-error);
+  }
+}
+
+@media (pointer: coarse) {
+  .stepButton,
+  .removeButton {
+    width: 44px;
+    height: 44px;
+  }
+
+  .resetButton,
+  .clearHistoryButton {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (max-width: 767px) {
+  .stepButton,
+  .removeButton {
+    width: 44px;
+    height: 44px;
+  }
+
+  .resetButton,
+  .clearHistoryButton {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .componentsList li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 4px;
+    column-gap: var(--space-3);
+  }
+
+  .componentLabel {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .componentBits {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .componentValueWrap {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
