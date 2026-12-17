@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useTypedRole } from '../hooks/useTypedRole';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useLang } from '../i18n';
@@ -6,8 +7,19 @@ import { EmailIcon, TelegramIcon, LinkedInIcon, GitHubIcon } from '../icons';
 
 export default function Home() {
   const { t } = useLang();
+  const location = useLocation();
+  const contactsRef = useRef<HTMLElement>(null);
   usePageMeta({ title: t.home.title, home: true });
   const role = useTypedRole();
+
+  useEffect(() => {
+    if (location.hash !== '#contacts') return;
+    const el = contactsRef.current;
+    if (!el) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+    el.focus({ preventScroll: true });
+  }, [location.hash, location.key]);
 
   return (
     <main className="card">
@@ -37,7 +49,13 @@ export default function Home() {
 
       <p className="description">{t.home.description}</p>
 
-      <nav className="social-links" aria-label={t.home.socialLinks}>
+      <nav
+        id="contacts"
+        ref={contactsRef}
+        tabIndex={-1}
+        className="social-links"
+        aria-label={t.home.socialLinks}
+      >
         <a href="mailto:costonied@gmail.com" className="icon" aria-label={t.home.email}>
           <EmailIcon />
         </a>

@@ -1,0 +1,25 @@
+:global(.portal) .backLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -10px;
+  flex-shrink: 0;
+  color: var(--color-primary);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: transform var(--transition-state), opacity var(--transition-state);
+}
+
+.backLink svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :global(.portal) .backLink:hover {
+    transform: translateX(-3px);
+  }
+}

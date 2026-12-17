@@ -25,9 +25,28 @@ export const ru: Messages = {
     sections: 'Разделы сайта',
   },
 
+  nav: {
+    label: 'Основная навигация',
+    home: 'Главная',
+    projects: 'Проекты',
+    utils: 'Утилиты',
+    contacts: 'Контакты',
+    menu: 'Меню',
+    openMenu: 'Открыть меню навигации',
+    closeMenu: 'Закрыть меню навигации',
+  },
+
+  footer: {
+    author: 'Игорь Савин',
+    switchLanguage: (langName: string) => `Переключить язык на ${langName}`,
+    themeModeShort: { auto: 'авто', light: 'светлая', dark: 'тёмная' },
+    themeButtonLabel: (mode: string) => `Тема: ${mode}. Переключить тему`,
+  },
+
   utils: {
     title: 'Утилиты',
-    description: 'Полезные утилиты для личного и командного использования',
+    description:
+      'Небольшие инструменты для повседневной разработки. Все вычисления происходят локально в браузере.',
   },
 
   projects: {

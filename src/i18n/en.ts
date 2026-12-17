@@ -29,9 +29,27 @@ export const en = {
     sections: 'Site sections',
   },
 
+  nav: {
+    label: 'Primary navigation',
+    home: 'Home',
+    projects: 'Projects',
+    utils: 'Utils',
+    contacts: 'Contacts',
+    menu: 'Menu',
+    openMenu: 'Open navigation menu',
+    closeMenu: 'Close navigation menu',
+  },
+
+  footer: {
+    author: 'Igor Savin',
+    switchLanguage: (langName: string) => `Switch language to ${langName}`,
+    themeModeShort: { auto: 'auto', light: 'light', dark: 'dark' },
+    themeButtonLabel: (mode: string) => `Theme: ${mode}. Switch theme`,
+  },
+
   utils: {
     title: 'Utils',
-    description: 'Useful utils designed for personal and team use',
+    description: 'Small tools for everyday development. All calculations run locally in your browser.',
   },
 
   projects: {

@@ -9,6 +9,13 @@ stitch_design_system: "assets/canvas_node_node_11313574310301012171"
 
 **isavin.dev Swiss Studio** is a calm, architectural indie-studio design system. It uses generous whitespace, thin hairline dividers, and a single deep teal-green accent (`#004E4A`) on crisp white (`#FFFFFF`) and cool gray (`#F4F5F7`) surfaces. Bordered wrapper cards are avoided in favor of typographic hierarchy and clean horizontal rules. Monospace typography is reserved strictly for specialized code and utility contexts.
 
+## Wordmark
+
+The header brand link is a pure typographic wordmark: `isavin.dev` (no icon or badge).
+- **Type:** `Golos Text`, `18px`, weight `600`, line-height `24px`, tracking `-0.01em`.
+- **Color:** `isavin` uses `on-surface` (`#111315` light / `#E0E3E5` dark); `.dev` (including the dot) uses `primary` (`#004E4A` light / `#8ED3CC` dark).
+- **Placement:** Left-aligned home link inside the `1160px` container (`72px` desktop / `60px` mobile header, `44px` minimum hit target).
+
 ## Colors
 
 The palette pairs a pure white ground (`#FFFFFF`) and soft cool gray panels (`#F4F5F7`) with high-contrast ink (`#111315`), muted slate (`#525866`), and a single deep teal-green accent (`#004E4A`, derived from `#1D6762`) for active navigation and key links. Dark mode uses deep slate-charcoal neutrals (`#101415`) paired with a soft mint-teal accent (`#8ED3CC`).

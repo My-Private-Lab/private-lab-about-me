@@ -71,6 +71,11 @@
   .portal textarea {
     font-size: 16px;
   }
+
+  .portal a:active,
+  .portal button:active {
+    opacity: 0.7;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
