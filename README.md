@@ -103,7 +103,17 @@ import in `src/tools/registry.ts`. Keep page-specific messages inside the module
 
 ## Deployment
 
-`.github/workflows/ci.yml` checks types, tests and the production build on
-pushes and pull requests. It does not publish the site. Serve `dist/` with
-support for direct entry to client-side routes, including `/utils/cron?expr=...`.
-The legacy Pages fallback files remain in `public/` pending hosting verification.
+Timeweb Cloud Apps serves `isavin.dev` from the existing frontend app
+`App. About me` (ID `209427`). A GitHub push webhook triggers automatic
+deployment from `master`, independently of GitHub Pages and `ci.yml`.
+`[skip ci]` does not suppress the Timeweb webhook. Run checks before pushing.
+
+- Source: repository root (leave `build_entry_path` unset). The builder must
+  find `package.json` here. Do not select `dist` as the source directory.
+- Build: `npm run build`. Publish directory (`index_dir`): `/dist`.
+- Keep SPA fallback for direct entry to routes like `/utils/cron?expr=...`.
+
+Verify the latest **deployment** in Timeweb succeeded for the pushed SHA.
+An `active` app can still serve the last successful release after a failed
+build. Compare the entry JS in the public HTML with `dist/index.html` and
+reload a nested route. A successful Pages workflow is not a production check.
