@@ -4,7 +4,7 @@
  * can import it without pulling UI modules into the config bundle.
  */
 
-export const TOOL_IDS = ['jwt', 'cron', 'snowflake'] as const;
+export const TOOL_IDS = ['jwt', 'cron', 'snowflake', 'kafka-topic-calculator'] as const;
 
 export type ToolId = (typeof TOOL_IDS)[number];
 

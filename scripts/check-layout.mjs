@@ -4,7 +4,7 @@ import { preview } from 'vite';
 const EPS = 0.5;
 const ROUTES = [
   '/lab', '/lab/kafka-streams', '/', '/projects',
-  '/utils', '/utils/jwt', '/utils/cron', '/utils/snowflake',
+  '/utils', '/utils/jwt', '/utils/cron', '/utils/snowflake', '/utils/kafka-topic-calculator',
 ];
 const { defaultBrowserType: _, ...iphone13 } = devices['iPhone 13'];
 const VIEWPORTS = [

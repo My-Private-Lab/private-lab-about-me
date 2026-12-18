@@ -9,7 +9,9 @@ test('tool routes are unique and preserve existing bookmarks', () => {
   const paths = tools.map(tool => tool.href);
   expect(new Set(paths).size).toBe(paths.length);
   expect(paths).toEqual(TOOL_PATHS);
-  expect(paths).toEqual(expect.arrayContaining(['/utils/jwt', '/utils/cron', '/utils/snowflake']));
+  expect(paths).toEqual(
+    expect.arrayContaining(['/utils/jwt', '/utils/cron', '/utils/snowflake', '/utils/kafka-topic-calculator']),
+  );
 });
 
 test('static HTML outputs cover all clean routes and legacy HTML entry points', () => {

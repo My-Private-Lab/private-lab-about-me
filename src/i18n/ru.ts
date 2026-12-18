@@ -133,5 +133,10 @@ export const ru: Messages = {
       title: 'Декодер Snowflake ID',
       description: 'Разбирает Snowflake ID на timestamp, node и counter с настраиваемой раскладкой битов.',
     },
+    'kafka-topic-calculator': {
+      title: 'Калькулятор топика Kafka',
+      description:
+        'Подбирает число партиций и оценивает пропускную способность, объём хранения и время устранения отставания.',
+    },
   },
 };

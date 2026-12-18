@@ -20,6 +20,7 @@ Live at [isavin.dev](https://isavin.dev).
 | `/utils/cron` | Cron Expression Tool | -               |
 | `/utils/jwt`  | JWT Decoder          | -               |
 | `/utils/snowflake` | Snowflake ID Decoder | -          |
+| `/utils/kafka-topic-calculator` | Kafka Topic Calculator | - |
 | `/lab`        | Lab                  | -               |
 | `/lab/kafka-streams` | Kafka Streams Window & Grace | - |
 
@@ -42,6 +43,12 @@ the ID in binary coloured by part, and lets you adjust the node/counter bit
 widths. The ID lives in `?id=`; the bit layout and the last five saved IDs are
 kept in `localStorage`. Decoding lives in `src/lib/snowflake.ts`. (Legacy standalone app at
 `snowflake-decoder.isavin.dev` remains active pending separate subdomain cutover.)
+
+`/utils/kafka-topic-calculator` estimates Kafka topic partition counts,
+fixed-topic throughput, lag recovery time, and delete-retention storage in the
+browser with explicit assumptions and bottleneck reasons. Scenarios can be
+shared via versioned query parameters or copied as a Markdown report. Logic and
+UI live in `src/tools/kafka-topic-calculator/`.
 
 Tool pages share `src/shared/ui/ToolWorkspace.tsx` for layout, copy controls,
 and empty and error states. Use its CSS Module and semantic tokens for new tools.

@@ -135,6 +135,10 @@ export const en = {
       title: 'Snowflake ID Decoder',
       description: 'Split a Snowflake ID into timestamp, node and counter with an adjustable bit layout.',
     },
+    'kafka-topic-calculator': {
+      title: 'Kafka Topic Calculator',
+      description: 'Estimate Kafka partitions, topic throughput, lag recovery, and retention storage.',
+    },
   },
 };
 

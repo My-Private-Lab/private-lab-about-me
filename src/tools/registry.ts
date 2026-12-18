@@ -8,6 +8,7 @@ const toolLoaders: Record<ToolId & keyof Messages['data'], ToolLoader> = {
   jwt: () => import('./jwt/JwtPage'),
   cron: () => import('./cron/CronPage'),
   snowflake: () => import('./snowflake/SnowflakePage'),
+  'kafka-topic-calculator': () => import('./kafka-topic-calculator/KafkaPage'),
 };
 
 function tool(id: ToolId & keyof Messages['data'], load: ToolLoader) {
