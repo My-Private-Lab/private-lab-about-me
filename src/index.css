@@ -91,9 +91,17 @@ html[data-theme='light'] {
 html {
     color-scheme: dark;              /* native controls & scrollbars match the theme */
     background-color: var(--bg);     /* no white flash behind the body on overscroll */
+    overflow-y: scroll;              /* fallback for browsers without scrollbar-gutter */
     -webkit-text-size-adjust: 100%;  /* no font inflation on iOS rotation */
     text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent; /* focus/active styles below replace it */
+}
+
+@supports (scrollbar-gutter: stable) {
+    html {
+        overflow-y: auto;
+        scrollbar-gutter: stable;
+    }
 }
 
 /* Remove the double-tap-to-zoom delay on interactive elements

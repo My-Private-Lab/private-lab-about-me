@@ -1,0 +1,5 @@
+:global(.portal) .description {
+  margin-top: var(--space-3);
+  max-width: 62ch;
+  color: var(--color-on-surface-variant);
+}

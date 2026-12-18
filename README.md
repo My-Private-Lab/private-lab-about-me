@@ -74,7 +74,10 @@ npm run build    # type-check + production build into dist/
 npm run preview  # preview the production build
 npm run lint     # check types and reject en/em dashes in project text
 npm test         # run Vitest (Node 22 in CI)
+npm run check:layout # verify layout alignment in Chromium against dist/ (after npm run build)
 ```
+
+Before running `npm run check:layout` locally for the first time, install Chromium with `./node_modules/.bin/playwright install --only-shell chromium`. Add every new route to `ROUTES` in `scripts/check-layout.mjs` so layout checks cover it.
 
 ## Project structure
 

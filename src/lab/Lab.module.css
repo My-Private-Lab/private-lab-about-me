@@ -4,12 +4,6 @@
    =========================================================== */
 
 .page:global(.portal) {
-  min-height: 0;
-  flex: 1;
-  padding-top: 56px;
-  padding-bottom: var(--space-16);
-  overflow-x: clip;
-
   /* Chart tokens - Light theme */
   --lab-canvas: var(--color-surface);
   --lab-window-fill: rgba(0, 78, 74, 0.08);
@@ -36,10 +30,6 @@
   --lab-boundary-bg: rgba(224, 179, 84, 0.16);
 }
 
-.page h1,
-.page h2,
-.page h3,
-.page p,
 .page span,
 .page dd,
 .page dt {
@@ -48,12 +38,6 @@
 
 .intro {
   margin-bottom: var(--space-12);
-}
-
-:global(.portal) .lead {
-  margin-top: var(--space-4);
-  max-width: 58ch;
-  color: var(--color-on-surface-variant);
 }
 
 /* ===========================================================
@@ -431,10 +415,9 @@
   margin-bottom: var(--space-8);
 }
 
-:global(.portal) .problemStatement {
+:global(.portal) p.problemStatement {
   max-width: 72ch;
   margin-top: var(--space-4);
-  color: var(--color-on-surface-variant);
 }
 
 :global(.portal) .problemQuestion {
@@ -822,11 +805,6 @@
 }
 
 @media (max-width: 767px) {
-  .page:global(.portal) {
-    padding-top: 28px;
-    padding-bottom: var(--space-12);
-  }
-
   .intro {
     margin-bottom: var(--space-8);
   }

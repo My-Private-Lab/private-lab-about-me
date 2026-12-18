@@ -4,7 +4,9 @@ import { courtCountProject, shelflyProject } from '../content/projects';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useLang } from '../i18n';
 import { ExternalLinkIcon } from '../icons';
+import { PageDescription } from '../shared/ui/PageDescription';
 import { PageHeading } from '../shared/ui/PageHeading';
+import { PageLayout } from '../shared/ui/PageLayout';
 import styles from './Projects.module.css';
 
 const PROJECT_ANCHORS = new Set<string>([
@@ -40,12 +42,11 @@ export default function Projects() {
   const shelfly = t.projects.shelfly;
 
   return (
-    <main className={`portal ${styles.page}`}>
-      <div className="portal-container">
-        <div className={styles.intro}>
-          <PageHeading title={t.projects.title} backTo="/" backLabel={t.backToHome} />
-          <p className={`type-body-lg ${styles.lead}`}>{t.projects.lead}</p>
-        </div>
+    <PageLayout>
+      <div className={styles.intro}>
+        <PageHeading title={t.projects.title} backTo="/" backLabel={t.backToHome} />
+        <PageDescription>{t.projects.lead}</PageDescription>
+      </div>
 
         <section
           id={courtCountProject.id}
@@ -138,8 +139,7 @@ export default function Projects() {
               </a>
             </div>
           </div>
-        </section>
-      </div>
-    </main>
+      </section>
+    </PageLayout>
   );
 }

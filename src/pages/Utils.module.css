@@ -1,18 +1,5 @@
-.page:global(.portal) {
-  min-height: 0;
-  flex: 1;
-  padding-top: 56px;
-  padding-bottom: var(--space-16);
-}
-
 .intro {
   margin-bottom: var(--space-12);
-}
-
-:global(.portal) .lead {
-  margin-top: var(--space-4);
-  max-width: 58ch;
-  color: var(--color-on-surface-variant);
 }
 
 .list {
@@ -79,11 +66,6 @@
 }
 
 @media (max-width: 767px) {
-  .page:global(.portal) {
-    padding-top: 32px;
-    padding-bottom: var(--space-12);
-  }
-
   :global(.portal) .row {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:

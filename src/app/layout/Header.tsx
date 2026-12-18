@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLang } from '../../i18n';
+import { Container } from '../../shared/ui/Container';
 import { Wordmark } from '../../shared/ui/Wordmark';
 import styles from './Header.module.css';
 
@@ -139,7 +140,7 @@ export function Header() {
   return (
     <header ref={headerRef} className={`portal ${styles.header}`}>
       <div className={styles.barSurface}>
-        <div className={`portal-container ${styles.bar}`}>
+        <Container className={styles.bar}>
           <Wordmark onClick={() => setMenuOpen(false)} />
 
           <nav className={styles.desktopNav} aria-label={t.nav.label}>
@@ -167,7 +168,7 @@ export function Header() {
             <span>{menuOpen ? t.nav.close : t.nav.menu}</span>
             <MenuIcon open={menuOpen} />
           </button>
-        </div>
+        </Container>
       </div>
 
       <div
@@ -185,7 +186,7 @@ export function Header() {
         className={menuOpen ? `${styles.mobilePanel} ${styles.mobilePanelOpen}` : styles.mobilePanel}
         aria-hidden={!menuOpen || undefined}
       >
-        <div className="portal-container">
+        <Container>
           <nav className={styles.mobileNav} aria-label={t.nav.label}>
             {navItems.map((item) => (
               <Link
@@ -205,7 +206,7 @@ export function Header() {
               </Link>
             ))}
           </nav>
-        </div>
+        </Container>
       </div>
     </header>
   );

@@ -1,5 +1,6 @@
 import { useTheme, type ThemeMode } from '../../hooks/useTheme';
 import { useLang, type Lang } from '../../i18n';
+import { Container } from '../../shared/ui/Container';
 import styles from './Footer.module.css';
 
 const NEXT_THEME_MODE: Record<ThemeMode, ThemeMode> = {
@@ -20,7 +21,7 @@ export function Footer() {
 
   return (
     <footer className={`portal ${styles.footer}`}>
-      <div className={`portal-container ${styles.inner}`}>
+      <Container className={styles.inner}>
         <span className={styles.copy}>
           © {CURRENT_YEAR} {t.footer.author}
         </span>
@@ -49,7 +50,7 @@ export function Footer() {
             {t.theme}: {modeLabel}
           </button>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }

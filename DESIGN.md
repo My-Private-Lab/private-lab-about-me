@@ -189,6 +189,8 @@ typography:
 
 Desktop uses a **Fixed-Max-Width 12-column Grid** (`max-w-[1160px]`) with generous horizontal page margins (`32px`) and `24px` column gutters. Mobile (`390px`) collapses to a **Single-Column Fluid Grid** with `20px` page margins and `16px` gutters. Spacing follows a strict `4px` base unit.
 
+Shared page geometry uses `Container` (`.portal-container`) and `PageLayout` (`main.portal`) with shared vertical top spacing (`56px` desktop, `24px` mobile) and `scrollbar-gutter: stable` on `html` so container edges and `h1` position stay aligned across routes. Inner pages start with `PageHeading` (inline back link plus title, with optional tags below the `h1`) followed by `PageDescription`.
+
 ```yaml
 spacing:
   gutter-xs: 4px

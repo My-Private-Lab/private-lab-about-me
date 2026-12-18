@@ -12,6 +12,7 @@ import {
   LinkedInIcon,
   TelegramIcon,
 } from '../icons';
+import { PageLayout } from '../shared/ui/PageLayout';
 import { tools } from '../tools/registry';
 import styles from './Home.module.css';
 
@@ -52,9 +53,8 @@ export default function Home() {
   }, [location.hash, location.key]);
 
   return (
-    <main className={`portal ${styles.page}`}>
-      <div className="portal-container">
-        <div className={styles.layout}>
+    <PageLayout className={styles.page}>
+      <div className={styles.layout}>
           <section className={styles.identity} aria-label={t.home.identityLabel}>
             <img
               src={PORTRAIT_SRC}
@@ -197,8 +197,7 @@ export default function Home() {
               })}
             </ul>
           </section>
-        </div>
       </div>
-    </main>
+    </PageLayout>
   );
 }

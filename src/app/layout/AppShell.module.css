@@ -6,15 +6,3 @@
   min-height: 100dvh;
   width: 100%;
 }
-
-.legacyMain {
-  flex: 1;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-top: var(--gutter);
-  padding-bottom: var(--gutter);
-  padding-left: max(var(--gutter), env(safe-area-inset-left));
-  padding-right: max(var(--gutter), env(safe-area-inset-right));
-}

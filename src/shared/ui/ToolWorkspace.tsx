@@ -1,7 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useLang } from '../../i18n';
 import { CheckIcon, CopyIcon } from '../../icons';
+import { PageDescription } from './PageDescription';
 import { PageHeading } from './PageHeading';
+import { PageLayout } from './PageLayout';
 import styles from './ToolWorkspace.module.css';
 
 const COPY_RESET_MS = 2500;
@@ -160,37 +162,35 @@ export function ToolWorkspace({
   className,
 }: ToolWorkspaceProps) {
   return (
-    <main className={`portal ${styles.page}${className ? ` ${className}` : ''}`}>
-      <div className="portal-container">
-        <div className={styles.intro}>
-          <div className={styles.titleBlock}>
-            <PageHeading title={title} backTo={backTo} backLabel={backLabel} />
-            <p className={`type-body-md ${styles.lead}`}>{description}</p>
-          </div>
-
-          {headerActions && <div className={styles.headerActions}>{headerActions}</div>}
+    <PageLayout className={className}>
+      <div className={styles.intro}>
+        <div className={styles.titleBlock}>
+          <PageHeading title={title} backTo={backTo} backLabel={backLabel} />
+          <PageDescription size="md">{description}</PageDescription>
         </div>
 
-        <div className={`${styles.workspace}${aside ? ` ${styles.workspaceWithAside}` : ''}`}>
-          <section className={styles.controls} aria-label={controlsLabel}>
-            {controls}
-          </section>
-
-          <section className={styles.output} aria-label={outputLabel}>
-            {output}
-          </section>
-
-          {aside && (
-            <section
-              className={styles.aside}
-              aria-label={asideLabel}
-              aria-labelledby={asideLabelledBy}
-            >
-              {aside}
-            </section>
-          )}
-        </div>
+        {headerActions && <div className={styles.headerActions}>{headerActions}</div>}
       </div>
-    </main>
+
+      <div className={`${styles.workspace}${aside ? ` ${styles.workspaceWithAside}` : ''}`}>
+        <section className={styles.controls} aria-label={controlsLabel}>
+          {controls}
+        </section>
+
+        <section className={styles.output} aria-label={outputLabel}>
+          {output}
+        </section>
+
+        {aside && (
+          <section
+            className={styles.aside}
+            aria-label={asideLabel}
+            aria-labelledby={asideLabelledBy}
+          >
+            {aside}
+          </section>
+        )}
+      </div>
+    </PageLayout>
   );
 }

@@ -28,12 +28,3 @@ export function AppShell() {
     </div>
   );
 }
-
-/** Centered wrapper outside `.portal` styling for legacy card & tool pages. */
-export function LegacyLayout() {
-  return (
-    <div className={styles.legacyMain}>
-      <Outlet />
-    </div>
-  );
-}

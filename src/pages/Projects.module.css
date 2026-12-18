@@ -1,26 +1,5 @@
-.page:global(.portal) {
-  min-height: 0;
-  flex: 1;
-  padding-top: 56px;
-  padding-bottom: var(--space-16);
-  overflow-x: clip;
-}
-
-.page h1,
-.page h2,
-.page h3,
-.page p {
-  overflow-wrap: break-word;
-}
-
 .intro {
   margin-bottom: var(--space-10);
-}
-
-:global(.portal) .lead {
-  margin-top: var(--space-3);
-  max-width: 60ch;
-  color: var(--color-on-surface-variant);
 }
 
 .caseSection {
@@ -181,11 +160,6 @@
 }
 
 @media (max-width: 767px) {
-  .page:global(.portal) {
-    padding-top: 24px;
-    padding-bottom: var(--space-12);
-  }
-
   .intro {
     margin-bottom: var(--space-6);
   }

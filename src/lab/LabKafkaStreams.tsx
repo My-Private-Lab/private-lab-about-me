@@ -2,7 +2,9 @@ import { useState, type KeyboardEvent } from 'react';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useLang } from '../i18n';
 import { ChevronLeftIcon } from '../icons';
+import { PageDescription } from '../shared/ui/PageDescription';
 import { PageHeading } from '../shared/ui/PageHeading';
+import { PageLayout } from '../shared/ui/PageLayout';
 import { getLabCopy, type LabCopy } from './copy';
 import {
   ANSWER_CHOICES,
@@ -133,18 +135,19 @@ export default function LabKafkaStreams() {
   };
 
   return (
-    <main className={`portal ${styles.page}`}>
-      <div className="portal-container">
-        <header className={styles.taskHeader}>
-          <PageHeading
-            title={copy.kafka.title}
-            backTo="/lab"
-            backLabel={copy.backToLab}
-            tags={[copy.kafka.topicLabel]}
-          />
-          <p className={`type-body-lg ${styles.problemStatement}`}>{copy.kafka.problemStatement}</p>
-          <p className={`type-title-lg ${styles.problemQuestion}`}>{copy.kafka.question}</p>
-        </header>
+    <PageLayout className={styles.page}>
+      <header className={styles.taskHeader}>
+        <PageHeading
+          title={copy.kafka.title}
+          backTo="/lab"
+          backLabel={copy.backToLab}
+          tags={[copy.kafka.topicLabel]}
+        />
+        <PageDescription className={styles.problemStatement}>
+          {copy.kafka.problemStatement}
+        </PageDescription>
+        <p className={`type-title-lg ${styles.problemQuestion}`}>{copy.kafka.question}</p>
+      </header>
 
         <section className={styles.simStage} aria-label={copy.kafka.svg.ariaLabel}>
           <div className={styles.simToolbar}>
@@ -377,7 +380,6 @@ export default function LabKafkaStreams() {
             </aside>
           </section>
         )}
-      </div>
-    </main>
+    </PageLayout>
   );
 }
