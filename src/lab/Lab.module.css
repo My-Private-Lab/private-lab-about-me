@@ -1,0 +1,921 @@
+/* ===========================================================
+   Lab - Interactive Simulation Pages & Catalog
+   Built strictly on Swiss Studio tokens scoped to .portal
+   =========================================================== */
+
+.page:global(.portal) {
+  min-height: 0;
+  flex: 1;
+  padding-top: 56px;
+  padding-bottom: var(--space-16);
+  overflow-x: clip;
+
+  /* Chart tokens - Light theme */
+  --lab-canvas: var(--color-surface);
+  --lab-window-fill: rgba(0, 78, 74, 0.08);
+  --lab-window-stroke: rgba(0, 78, 74, 0.42);
+  --lab-grace-fill: rgba(154, 103, 0, 0.08);
+  --lab-grace-hatch: rgba(154, 103, 0, 0.22);
+  --lab-grace-stroke: #9a6700;
+  --lab-grace-text: #7c5200;
+  --lab-active-row: rgba(0, 78, 74, 0.07);
+  --lab-ok-bg: rgba(0, 78, 74, 0.1);
+  --lab-boundary-bg: rgba(154, 103, 0, 0.12);
+}
+
+:global(html[data-theme='dark']) .page:global(.portal) {
+  --lab-canvas: var(--color-surface);
+  --lab-window-fill: rgba(142, 211, 204, 0.1);
+  --lab-window-stroke: rgba(142, 211, 204, 0.48);
+  --lab-grace-fill: rgba(224, 179, 84, 0.1);
+  --lab-grace-hatch: rgba(224, 179, 84, 0.24);
+  --lab-grace-stroke: #e0b354;
+  --lab-grace-text: #f0cc7c;
+  --lab-active-row: rgba(142, 211, 204, 0.1);
+  --lab-ok-bg: rgba(142, 211, 204, 0.14);
+  --lab-boundary-bg: rgba(224, 179, 84, 0.16);
+}
+
+.page h1,
+.page h2,
+.page h3,
+.page p,
+.page span,
+.page dd,
+.page dt {
+  overflow-wrap: break-word;
+}
+
+.intro {
+  margin-bottom: var(--space-12);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-on-surface);
+}
+
+:global(.portal) .lead {
+  margin-top: var(--space-4);
+  max-width: 58ch;
+  color: var(--color-on-surface-variant);
+}
+
+/* ===========================================================
+   Catalog (Simulation card with mini chart preview)
+   =========================================================== */
+
+.simCatalogList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+:global(.portal) .simCatalogCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.95fr);
+  gap: var(--space-8);
+  align-items: center;
+  padding: var(--space-8);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline-variant);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--transition-state);
+}
+
+.simCatalogInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.topicTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-container);
+  color: var(--color-primary);
+}
+
+.simCatalogTitle {
+  color: var(--color-on-surface);
+  transition: color var(--transition-state);
+}
+
+.simCatalogSummary {
+  max-width: 50ch;
+  color: var(--color-on-surface-variant);
+}
+
+.specChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+}
+
+.specChip {
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-outline-variant);
+  background: var(--color-surface);
+  color: var(--color-on-surface-variant);
+}
+
+.simCatalogAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: var(--space-1);
+  color: var(--color-primary);
+}
+
+.simCatalogAction svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform var(--transition-state);
+}
+
+.simCatalogPreview {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--lab-canvas);
+  border: 1px solid var(--color-outline-variant);
+  min-width: 0;
+}
+
+/* ===========================================================
+   Vector SVG Typography & Interactive Rows
+   =========================================================== */
+
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.svgRegionPrimary {
+  font-family: var(--font-code);
+  font-weight: 500;
+  fill: var(--color-primary);
+}
+
+.svgRegionGrace {
+  font-family: var(--font-code);
+  font-weight: 500;
+  fill: var(--lab-grace-text);
+}
+
+.svgTick {
+  font-family: var(--font-code);
+  font-weight: 400;
+  fill: var(--color-on-surface-variant);
+}
+
+.svgTickStrong {
+  font-family: var(--font-code);
+  font-weight: 600;
+  fill: var(--color-on-surface);
+}
+
+.svgStreamPillText {
+  font-family: var(--font-code);
+  font-weight: 600;
+  fill: var(--color-inverse-on-surface);
+}
+
+.svgOrder {
+  font-family: var(--font-code);
+  font-weight: 500;
+  fill: var(--color-on-surface-variant);
+}
+
+.svgOrderActive {
+  font-family: var(--font-code);
+  font-weight: 700;
+  fill: var(--color-primary);
+}
+
+.svgEventLabel {
+  font-family: var(--font-code);
+  font-weight: 500;
+  fill: var(--color-on-surface);
+}
+
+.svgEventLabelActive {
+  font-family: var(--font-code);
+  font-weight: 700;
+  fill: var(--color-on-surface);
+}
+
+.svgInteractiveRow {
+  cursor: pointer;
+}
+
+.svgInteractiveRow:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ===========================================================
+   Legend, Choices, Buttons, Verdicts, Badges
+   =========================================================== */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  list-style: none;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-on-surface-variant);
+}
+
+.legendSwatch {
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.swatchWindow {
+  background: var(--lab-window-fill);
+  border: 1px solid var(--lab-window-stroke);
+}
+
+.swatchGrace {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--lab-grace-fill),
+    var(--lab-grace-fill) 3px,
+    var(--lab-grace-hatch) 3px,
+    var(--lab-grace-hatch) 5px
+  );
+  border: 1px solid var(--lab-grace-stroke);
+}
+
+.swatchStream {
+  width: 14px;
+  height: 2px;
+  background: var(--color-on-surface);
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.dotAccepted {
+  background: var(--color-primary);
+}
+
+.dotNeutral {
+  background: var(--lab-canvas);
+  border: 2px solid var(--color-outline);
+}
+
+.dotDropped {
+  background: var(--lab-canvas);
+  border: 2px solid var(--color-error);
+}
+
+.choiceGroup {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.choiceButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  min-width: 44px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline-variant);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-state),
+    background-color var(--transition-state),
+    color var(--transition-state);
+}
+
+.choiceSelected {
+  border-color: var(--color-primary);
+  background: var(--lab-ok-bg);
+  color: var(--color-primary);
+}
+
+.choiceCorrect {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.choiceWrong {
+  border-color: var(--color-error);
+  background: var(--color-error-container);
+  color: var(--color-on-error-container);
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    opacity var(--transition-state),
+    background-color var(--transition-state),
+    border-color var(--transition-state);
+}
+
+.primaryButton {
+  flex: 1 1 132px;
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.secondaryButton {
+  flex: 0 1 auto;
+  border: 1px solid var(--color-outline-variant);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.verdict {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+}
+
+.verdictOk {
+  background: var(--lab-ok-bg);
+  border-color: var(--lab-window-stroke);
+  color: var(--color-on-surface);
+}
+
+.verdictBad {
+  background: var(--color-error-container);
+  border-color: var(--color-error);
+  color: var(--color-on-error-container);
+}
+
+.outcomeBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.outcomeAccepted {
+  background: var(--lab-ok-bg);
+  color: var(--color-primary);
+}
+
+.outcomeDropped {
+  background: var(--color-error-container);
+  color: var(--color-on-error-container);
+}
+
+.outcomeBoundary {
+  background: var(--lab-boundary-bg);
+  color: var(--lab-grace-text);
+}
+
+.outcomeNeutral {
+  background: var(--color-surface-container);
+  color: var(--color-on-surface-variant);
+}
+
+/* ===========================================================
+   Task Page - Problem Statement Header & Full-Width Simulator
+   =========================================================== */
+
+.taskHeader {
+  max-width: 72ch;
+  margin-bottom: var(--space-8);
+}
+
+.topicEyebrow {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  color: var(--color-primary);
+}
+
+:global(.portal) .problemStatement {
+  margin-top: var(--space-4);
+  color: var(--color-on-surface-variant);
+}
+
+:global(.portal) .problemQuestion {
+  margin-top: var(--space-4);
+  color: var(--color-on-surface);
+}
+
+.simStage {
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline-variant);
+  overflow: hidden;
+}
+
+.simToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.stepperControls {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.iconStepButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline-variant);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  cursor: pointer;
+  transition: border-color var(--transition-state), color var(--transition-state);
+}
+
+.iconStepButton svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.iconStepButton:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.flipIcon {
+  display: inline-flex;
+  transform: scaleX(-1);
+}
+
+.stepCounter {
+  min-width: 96px;
+  text-align: center;
+  color: var(--color-on-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  margin: 0;
+  padding: 0;
+}
+
+.telemetryItem {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.telemetryItem dt {
+  color: var(--color-on-surface-variant);
+}
+
+.telemetryItem dd {
+  margin: 0;
+  color: var(--color-on-surface);
+}
+
+.telemetryItem .telemetryStrong {
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-inverse-surface);
+  color: var(--color-inverse-on-surface);
+}
+
+.simCanvasWrap {
+  padding: var(--space-5) var(--space-6) var(--space-4);
+  background: var(--lab-canvas);
+}
+
+.stepRailWrap {
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.stepRail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.stepPill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline-variant);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-state),
+    background-color var(--transition-state),
+    opacity var(--transition-state);
+}
+
+.stepPillActive {
+  border-color: var(--color-primary);
+  background: var(--lab-ok-bg);
+  color: var(--color-primary);
+}
+
+.stepPillFuture {
+  opacity: 0.7;
+}
+
+.stepPillOrder {
+  color: var(--color-on-surface-variant);
+}
+
+.stepPillActive .stepPillOrder {
+  color: var(--color-primary);
+}
+
+.stepPillTime {
+  font-variant-numeric: tabular-nums;
+}
+
+.stepStatusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.stepStatusAccepted {
+  background: var(--color-primary);
+}
+
+.stepStatusDropped {
+  background: var(--color-error);
+}
+
+.stepStatusBoundary {
+  background: var(--lab-grace-stroke);
+}
+
+.stepStatusNeutral {
+  background: var(--color-outline);
+}
+
+:global(.portal) .stepperNote {
+  margin-top: var(--space-3);
+  color: var(--color-on-surface-variant);
+}
+
+.simAnswerDock {
+  margin-top: var(--space-6);
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline-variant);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+  gap: var(--space-5) var(--space-8);
+  align-items: center;
+}
+
+.simQuestionCol {
+  min-width: 0;
+}
+
+.answerDockTitle {
+  color: var(--color-on-surface);
+}
+
+:global(.portal) .answerDockHint {
+  margin-top: var(--space-2);
+  max-width: 48ch;
+  color: var(--color-on-surface-variant);
+}
+
+.simControlsCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.simVerdictSpan {
+  grid-column: 1 / -1;
+}
+
+.simExplanationGrid {
+  margin-top: var(--space-8);
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.85fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.simStepsPanel {
+  min-width: 0;
+}
+
+.answerHeading {
+  color: var(--color-on-surface-variant);
+}
+
+.activeStepCard {
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container-low);
+  border: 1px solid var(--lab-window-stroke);
+}
+
+.activeStepHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.activeStepMetrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+  color: var(--color-on-surface);
+}
+
+:global(.portal) .activeStepText {
+  margin-top: var(--space-3);
+  color: var(--color-on-surface);
+}
+
+:global(.portal) .allStepsTitle {
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-3);
+  color: var(--color-on-surface);
+}
+
+.simSummaryList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.simSummaryItem {
+  min-width: 0;
+}
+
+.simSummaryButton {
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline-variant);
+  background: var(--color-surface);
+  color: inherit;
+  cursor: pointer;
+  transition: border-color var(--transition-state), background-color var(--transition-state);
+}
+
+.simSummaryButtonActive {
+  border-color: var(--color-primary);
+  background: var(--color-surface-container-low);
+}
+
+.simSummaryTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.walkthroughStream {
+  color: var(--color-on-surface-variant);
+}
+
+:global(.portal) .simSummaryReason {
+  margin-top: var(--space-2);
+  color: var(--color-on-surface-variant);
+}
+
+.simTradeoffCard {
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline-variant);
+  border-top: 3px solid var(--color-primary);
+  min-width: 0;
+}
+
+.tradeoffHeading {
+  color: var(--color-on-surface);
+}
+
+:global(.portal) .tradeoffBody {
+  margin-top: var(--space-2);
+  max-width: 68ch;
+  color: var(--color-on-surface-variant);
+}
+
+/* ===========================================================
+   Desktop Hover Only (Fine Pointer)
+   =========================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  :global(.portal) .simCatalogCard:hover {
+    border-color: var(--color-primary);
+  }
+
+  :global(.portal) .simCatalogCard:hover .simCatalogTitle {
+    color: var(--color-primary);
+  }
+
+  :global(.portal) .simCatalogCard:hover .simCatalogAction svg {
+    transform: translateX(4px);
+  }
+
+  .choiceButton:hover {
+    border-color: var(--color-primary);
+  }
+
+  .primaryButton:not(:disabled):hover {
+    opacity: 0.9;
+  }
+
+  .secondaryButton:not(:disabled):hover,
+  .iconStepButton:not(:disabled):hover,
+  .stepPill:hover,
+  .simSummaryButton:hover {
+    border-color: var(--color-primary);
+  }
+}
+
+/* ===========================================================
+   Responsive Breakpoints (Tablet, iPhone 390, 320px)
+   =========================================================== */
+
+@media (max-width: 960px) {
+  .simAnswerDock,
+  .simExplanationGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :global(.portal) .simCatalogCard {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    padding: var(--space-6);
+  }
+}
+
+@media (max-width: 767px) {
+  .page:global(.portal) {
+    padding-top: 28px;
+    padding-bottom: var(--space-12);
+  }
+
+  .intro {
+    margin-bottom: var(--space-8);
+  }
+
+  .taskHeader {
+    margin-bottom: var(--space-6);
+  }
+
+  .simTradeoffCard {
+    padding: var(--space-5);
+  }
+
+  .simToolbar {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .simCanvasWrap {
+    padding: var(--space-4) var(--space-3) var(--space-3);
+  }
+
+  .stepRailWrap {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .stepRail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .simAnswerDock {
+    padding: var(--space-5);
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 400px) {
+  :global(.portal) .simCatalogCard {
+    padding: var(--space-4);
+  }
+
+  .simCatalogPreview {
+    padding: var(--space-3);
+  }
+
+  .stepPill {
+    padding: var(--space-2) 6px;
+    gap: 6px;
+  }
+
+  .simToolbar {
+    padding: var(--space-3);
+  }
+
+  .simCanvasWrap {
+    padding: var(--space-3) var(--space-2);
+  }
+
+  .stepRailWrap {
+    padding: var(--space-3);
+  }
+
+  .simAnswerDock {
+    padding: var(--space-4);
+  }
+}
+
+@media (max-width: 359px) {
+  .stepRail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .actionRow {
+    flex-direction: column;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+    flex: none;
+  }
+}

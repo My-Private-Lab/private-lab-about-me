@@ -14,8 +14,18 @@ export function toolPath(id: ToolId): `/utils/${ToolId}` {
 
 export const TOOL_PATHS = TOOL_IDS.map(toolPath);
 
+export const LAB_IDS = ['kafka-streams'] as const;
+
+export type LabId = (typeof LAB_IDS)[number];
+
+export function labPath(id: LabId): `/lab/${LabId}` {
+  return `/lab/${id}`;
+}
+
+export const LAB_PATHS = LAB_IDS.map(labPath);
+
 /** Canonical clean app routes (excluding root `/`). */
-export const STATIC_ROUTE_PATHS = ['/projects', '/utils', ...TOOL_PATHS] as const;
+export const STATIC_ROUTE_PATHS = ['/projects', '/utils', ...TOOL_PATHS, '/lab', ...LAB_PATHS] as const;
 
 /** All canonical clean routes recognized by the app and Pages recovery. */
 export const KNOWN_ROUTE_PATHS = ['/', ...STATIC_ROUTE_PATHS] as const;

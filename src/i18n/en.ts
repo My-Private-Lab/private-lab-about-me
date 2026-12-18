@@ -50,6 +50,7 @@ export const en = {
     home: 'Home',
     projects: 'Projects',
     utils: 'Utils',
+    lab: 'Lab',
     contacts: 'Contacts',
     menu: 'Menu',
     close: 'Close',

@@ -47,6 +47,7 @@ export const ru: Messages = {
     home: 'Главная',
     projects: 'Проекты',
     utils: 'Утилиты',
+    lab: 'Лаборатория',
     contacts: 'Контакты',
     menu: 'Меню',
     close: 'Закрыть',

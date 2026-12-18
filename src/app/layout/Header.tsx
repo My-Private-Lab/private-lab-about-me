@@ -5,7 +5,7 @@ import { Wordmark } from '../../shared/ui/Wordmark';
 import styles from './Header.module.css';
 
 interface NavItem {
-  key: 'home' | 'projects' | 'utils' | 'contacts';
+  key: 'home' | 'projects' | 'utils' | 'lab' | 'contacts';
   to: string;
   label: string;
   active: boolean;
@@ -66,6 +66,12 @@ export function Header() {
       to: '/utils',
       label: t.nav.utils,
       active: pathname === '/utils' || pathname.startsWith('/utils/'),
+    },
+    {
+      key: 'lab',
+      to: '/lab',
+      label: t.nav.lab,
+      active: pathname === '/lab' || pathname.startsWith('/lab/'),
     },
     {
       key: 'contacts',

@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell, LegacyLayout } from './app/layout/AppShell';
+import { LabCatalogPage, labEntries } from './lab/registry';
 import Home from './pages/Home';
 import Projects from './pages/Projects';
 import Utils from './pages/Utils';
@@ -14,6 +15,25 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/utils" element={<Utils />} />
+        <Route
+          path="/lab"
+          element={
+            <Suspense fallback={null}>
+              <LabCatalogPage />
+            </Suspense>
+          }
+        />
+        {labEntries.map(({ href, Page }) => (
+          <Route
+            key={href}
+            path={href}
+            element={
+              <Suspense fallback={null}>
+                <Page />
+              </Suspense>
+            }
+          />
+        ))}
 
         {/* Legacy tool pages keep existing card content and styles outside `.portal`. */}
         <Route element={<LegacyLayout />}>

@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { en } from '../i18n/en';
 import { ru } from '../i18n/ru';
-import { KNOWN_ROUTE_PATHS, STATIC_HTML_OUTPUTS, TOOL_PATHS } from './paths';
+import { KNOWN_ROUTE_PATHS, LAB_PATHS, STATIC_HTML_OUTPUTS, TOOL_PATHS } from './paths';
 import { tools } from './registry';
 import { resolveSnowflakeQueryId } from './snowflake/SnowflakePage';
 
@@ -14,11 +14,13 @@ test('tool routes are unique and preserve existing bookmarks', () => {
 
 test('static HTML outputs cover all clean routes and legacy HTML entry points', () => {
   expect(new Set(STATIC_HTML_OUTPUTS).size).toBe(STATIC_HTML_OUTPUTS.length);
-  expect(KNOWN_ROUTE_PATHS).toEqual(['/', '/projects', '/utils', ...TOOL_PATHS]);
+  expect(KNOWN_ROUTE_PATHS).toEqual(['/', '/projects', '/utils', ...TOOL_PATHS, '/lab', ...LAB_PATHS]);
   expect(STATIC_HTML_OUTPUTS).toEqual([
     'projects/index.html',
     'utils/index.html',
     ...tools.map(tool => `${tool.href.slice(1)}/index.html`),
+    'lab/index.html',
+    ...LAB_PATHS.map(path => `${path.slice(1)}/index.html`),
     'projects.html',
     'utils.html',
   ]);

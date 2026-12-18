@@ -20,6 +20,8 @@ Live at [isavin.dev](https://isavin.dev).
 | `/utils/cron` | Cron Expression Tool | -               |
 | `/utils/jwt`  | JWT Decoder          | -               |
 | `/utils/snowflake` | Snowflake ID Decoder | -          |
+| `/lab`        | Lab                  | -               |
+| `/lab/kafka-streams` | Kafka Streams Window & Grace | - |
 
 `/utils/cron` is a self-contained cron helper: it explains an expression in
 plain English, breaks it down field by field, lists the next runs in the
