@@ -34,7 +34,7 @@ export const WINDOW_CLOSE_MIN = WINDOW_END_MIN + GRACE_MINUTES; // 7 => 10:07
 export const AXIS_MIN = 0;
 export const AXIS_MAX = 9; // 10:00 .. 10:09
 
-export const ANSWER_CHOICES = [1, 2, 3] as const;
+export const ANSWER_CHOICES = [1, 2, 3, 4, 5] as const;
 export type AnswerChoice = (typeof ANSWER_CHOICES)[number];
 
 const RAW_ARRIVAL_MINUTES = [1, 6, 4, 7, 3] as const;

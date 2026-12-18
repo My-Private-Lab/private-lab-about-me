@@ -2,7 +2,7 @@ import { useState, type KeyboardEvent } from 'react';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useLang } from '../i18n';
 import { ChevronLeftIcon } from '../icons';
-import { PortalBackLink } from '../shared/ui/PortalBackLink';
+import { PageHeading } from '../shared/ui/PageHeading';
 import { getLabCopy, type LabCopy } from './copy';
 import {
   ANSWER_CHOICES,
@@ -137,10 +137,7 @@ export default function LabKafkaStreams() {
       <div className="portal-container">
         <header className={styles.taskHeader}>
           <span className={`type-label-md ${styles.topicEyebrow}`}>{copy.kafka.topicLabel}</span>
-          <h1 className={`type-display-lg ${styles.heading}`}>
-            <PortalBackLink to="/lab" label={copy.backToLab} />
-            <span>{copy.kafka.title}</span>
-          </h1>
+          <PageHeading title={copy.kafka.title} backTo="/lab" backLabel={copy.backToLab} />
           <p className={`type-body-lg ${styles.problemStatement}`}>{copy.kafka.problemStatement}</p>
           <p className={`type-title-lg ${styles.problemQuestion}`}>{copy.kafka.question}</p>
         </header>

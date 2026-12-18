@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useLang } from '../i18n';
 import { ArrowRightIcon } from '../icons';
-import { PortalBackLink } from '../shared/ui/PortalBackLink';
+import { PageHeading } from '../shared/ui/PageHeading';
 import { tools } from '../tools/registry';
 import styles from './Utils.module.css';
 
@@ -14,10 +14,7 @@ export default function Utils() {
     <main className={`portal ${styles.page}`}>
       <div className="portal-container">
         <div className={styles.intro}>
-          <h1 className={`type-display-lg ${styles.heading}`}>
-            <PortalBackLink to="/" label={t.backToHome} />
-            <span>{t.utils.title}</span>
-          </h1>
+          <PageHeading title={t.utils.title} backTo="/" backLabel={t.backToHome} />
           <p className={`type-body-lg ${styles.lead}`}>{t.utils.description}</p>
         </div>
 

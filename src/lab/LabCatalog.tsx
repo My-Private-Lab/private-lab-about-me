@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useLang } from '../i18n';
 import { ArrowRightIcon } from '../icons';
-import { PortalBackLink } from '../shared/ui/PortalBackLink';
+import { PageHeading } from '../shared/ui/PageHeading';
 import { labPath } from '../tools/paths';
 import { getLabCopy } from './copy';
 import { TimelineGraphic } from './TimelineGraphic';
@@ -22,10 +22,7 @@ export default function LabCatalog() {
     <main className={`portal ${styles.page}`}>
       <div className="portal-container">
         <div className={styles.intro}>
-          <h1 className={`type-display-lg ${styles.heading}`}>
-            <PortalBackLink to="/" label={t.backToHome} />
-            <span>{copy.catalog.title}</span>
-          </h1>
+          <PageHeading title={copy.catalog.title} backTo="/" backLabel={t.backToHome} />
           <p className={`type-body-lg ${styles.lead}`}>{copy.catalog.lead}</p>
         </div>
 

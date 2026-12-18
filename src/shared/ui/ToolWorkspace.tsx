@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useLang } from '../../i18n';
 import { CheckIcon, CopyIcon } from '../../icons';
-import { PortalBackLink } from './PortalBackLink';
+import { PageHeading } from './PageHeading';
 import styles from './ToolWorkspace.module.css';
 
 const COPY_RESET_MS = 2500;
@@ -164,10 +164,7 @@ export function ToolWorkspace({
       <div className="portal-container">
         <div className={styles.intro}>
           <div className={styles.titleBlock}>
-            <h1 className={`type-display-lg ${styles.heading}`}>
-              <PortalBackLink to={backTo} label={backLabel} />
-              <span>{title}</span>
-            </h1>
+            <PageHeading title={title} backTo={backTo} backLabel={backLabel} />
             <p className={`type-body-md ${styles.lead}`}>{description}</p>
           </div>
 

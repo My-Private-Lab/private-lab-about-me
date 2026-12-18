@@ -4,7 +4,7 @@ import { courtCountProject, shelflyProject } from '../content/projects';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useLang } from '../i18n';
 import { ExternalLinkIcon } from '../icons';
-import { PortalBackLink } from '../shared/ui/PortalBackLink';
+import { PageHeading } from '../shared/ui/PageHeading';
 import styles from './Projects.module.css';
 
 const PROJECT_ANCHORS = new Set<string>([
@@ -43,10 +43,7 @@ export default function Projects() {
     <main className={`portal ${styles.page}`}>
       <div className="portal-container">
         <div className={styles.intro}>
-          <h1 className={`type-display-lg ${styles.heading}`}>
-            <PortalBackLink to="/" label={t.backToHome} />
-            <span>{t.projects.title}</span>
-          </h1>
+          <PageHeading title={t.projects.title} backTo="/" backLabel={t.backToHome} />
           <p className={`type-body-lg ${styles.lead}`}>{t.projects.lead}</p>
         </div>
 

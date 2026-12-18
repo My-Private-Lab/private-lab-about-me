@@ -53,6 +53,12 @@ test('window closes at exact equality streamTime === windowEnd + grace', () => {
   expect(zeroGrace.map((ev) => ev.windowCountAfter)).toEqual([1, 1, 1]);
 });
 
+test('answer choices cover every purchase count from one to five', () => {
+  expect(ANSWER_CHOICES).toEqual([1, 2, 3, 4, 5]);
+  expect(getLabCopy('ru').kafka.choiceAria(5)).toBe('5 покупок');
+  expect(getLabCopy('en').kafka.choiceAria(5)).toBe('5 purchases');
+});
+
 test('running and final counts match accepted records', () => {
   expect(KAFKA_EVENTS.map((ev) => ev.windowCountAfter)).toEqual([1, 1, 2, 2, 2]);
   expect(CORRECT_ANSWER).toBe(2);

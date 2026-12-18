@@ -33,13 +33,6 @@ header + div:has(> .page) {
   min-width: 0;
 }
 
-.heading {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: var(--color-on-surface);
-}
-
 :global(.portal) .lead {
   margin-top: var(--space-3);
   max-width: 62ch;
