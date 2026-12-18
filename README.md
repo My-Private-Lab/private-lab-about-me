@@ -31,15 +31,15 @@ link can be shared. Parsing, describing and scheduling live in
 `/utils/jwt` decodes a JSON Web Token (header, payload, registered claims
 with local dates and expiry state) and verifies HS256/384/512 signatures via
 the Web Crypto API. The token is deliberately kept out of the URL, since it is
-a credential. Decoding and verification live in `src/lib/jwt.ts`. (Previously
-a separate app at `jwt-decoder.isavin.dev`.)
+a credential. Decoding and verification live in `src/lib/jwt.ts`. (Legacy standalone app at
+`jwt-decoder.isavin.dev` remains active pending separate subdomain cutover.)
 
 `/utils/snowflake` splits a Snowflake ID (as produced by
 `diva-lib-snowflake-id-generator`) into timestamp, node id and counter, shows
 the ID in binary coloured by part, and lets you adjust the node/counter bit
 widths. The ID lives in `?id=`; the bit layout and the last five saved IDs are
-kept in `localStorage`. Decoding lives in `src/lib/snowflake.ts`. (Previously a
-separate app at `snowflake-decoder.isavin.dev`.)
+kept in `localStorage`. Decoding lives in `src/lib/snowflake.ts`. (Legacy standalone app at
+`snowflake-decoder.isavin.dev` remains active pending separate subdomain cutover.)
 
 Tool pages share `src/shared/ui/ToolWorkspace.tsx` for layout, copy controls,
 and empty and error states. Use its CSS Module and semantic tokens for new tools.
@@ -84,7 +84,8 @@ src/
   i18n/            # useLang (en / ru), UI strings per language
   hooks/           # usePageMeta,
                    # useTheme (system / light / dark)
-  tools/           # registry.ts drives catalog and lazy routes; each tool owns its UI and messages
+  tools/           # paths.ts and registry.ts drive static HTML routes, catalog and lazy routes;
+                   # each tool owns its UI and messages
   lib/             # jwt.ts (JWT decode & HMAC verify),
                    # snowflake.ts (Snowflake ID decode)
   pages/           # Home, Projects, Utils
@@ -94,9 +95,12 @@ src/
   main.tsx         # entry point
 ```
 
-To add a tool, put its default page export under `src/tools/<slug>/`, add short
-`data.<slug>` entries to both catalogs in `src/i18n/`, then register its dynamic
-import in `src/tools/registry.ts`. Keep page-specific messages inside the module.
+To add a tool:
+
+1. Put its default page export under `src/tools/<slug>/` (keep page-specific messages inside the module).
+2. Add `<slug>` to `TOOL_IDS` in `src/tools/paths.ts` so `vite.config.ts` emits its static HTML route, and add `/utils/<slug>` to the `known` route list in `index.html` and `public/404.html`.
+3. Add short `data.<slug>` entries to both catalogs in `src/i18n/en.ts` and `src/i18n/ru.ts`.
+4. Register its dynamic import in `src/tools/registry.ts`.
 
 ## Deployment
 
@@ -108,9 +112,18 @@ deployment from `master`, independently of GitHub Pages and `ci.yml`.
 - Source: repository root (leave `build_entry_path` unset). The builder must
   find `package.json` here. Do not select `dist` as the source directory.
 - Build: `npm run build`. Publish directory (`index_dir`): `/dist`.
-- Keep SPA fallback for direct entry to routes like `/utils/cron?expr=...`.
+- **`spa_fallback=false` is required.** `vite.config.ts` generates static HTML
+  files for every clean route (`<route>/index.html`) and legacy `.html` entry
+  from `src/tools/paths.ts`. Bare directory routes return HTTP 308 to the
+  trailing-slash path and then HTTP 200, and `index.html` normalizes the
+  browser URL to the canonical clean path. Missing assets such as
+  `/assets/missing.js` return HTTP 404 instead of the app shell with HTTP 200.
+- Legacy subdomains (`jwt-decoder.isavin.dev`, `snowflake-decoder.isavin.dev`)
+  still return HTTP 200 on their original Timeweb apps; subdomain cutover is
+  tracked separately (see `docs/foundation-plan.md`, section 6.2).
 
 Verify the latest **deployment** in Timeweb succeeded for the pushed SHA.
 An `active` app can still serve the last successful release after a failed
-build. Compare the entry JS in the public HTML with `dist/index.html` and
-reload a nested route. A successful Pages workflow is not a production check.
+build. Compare the built JS assets in the public HTML with `dist/index.html`,
+check that missing `/assets/missing.js` returns 404, and reload nested routes
+and legacy `.html` entries. A successful Pages workflow is not a production check.
