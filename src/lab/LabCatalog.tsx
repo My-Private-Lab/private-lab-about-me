@@ -29,8 +29,8 @@ export default function LabCatalog() {
         <section className={styles.simCatalogList} aria-label={copy.catalog.title}>
           <Link to={taskHref} className={styles.simCatalogCard}>
             <div className={styles.simCatalogInfo}>
-              <span className={`type-label-md ${styles.topicTag}`}>{copy.catalog.topic}</span>
               <h2 className={`type-headline-md ${styles.simCatalogTitle}`}>{copy.catalog.itemTitle}</h2>
+              <span className={`type-label-md ${styles.topicTag}`}>{copy.catalog.topic}</span>
               <p className={`type-body-md ${styles.simCatalogSummary}`}>{copy.catalog.summary}</p>
 
               <ul className={styles.specChips} aria-hidden="true">

@@ -136,8 +136,12 @@ export default function LabKafkaStreams() {
     <main className={`portal ${styles.page}`}>
       <div className="portal-container">
         <header className={styles.taskHeader}>
-          <span className={`type-label-md ${styles.topicEyebrow}`}>{copy.kafka.topicLabel}</span>
-          <PageHeading title={copy.kafka.title} backTo="/lab" backLabel={copy.backToLab} />
+          <PageHeading
+            title={copy.kafka.title}
+            backTo="/lab"
+            backLabel={copy.backToLab}
+            tags={[copy.kafka.topicLabel]}
+          />
           <p className={`type-body-lg ${styles.problemStatement}`}>{copy.kafka.problemStatement}</p>
           <p className={`type-title-lg ${styles.problemQuestion}`}>{copy.kafka.question}</p>
         </header>
