@@ -76,14 +76,53 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
 
-    <!-- Single-Page-App fallback for GitHub Pages: restore the deep-link
-         path that 404.html stashed into the query string. -->
+    <!-- Restore GitHub Pages 404 fallback for known routes and normalize
+         trailing slashes to clean URLs without losing query or hash. -->
     <script>
       (function () {
-        var redirect = sessionStorage.redirect;
-        delete sessionStorage.redirect;
-        if (redirect && redirect !== location.href) {
-          history.replaceState(null, '', redirect);
+        var known = ['/', '/projects', '/utils', '/utils/jwt', '/utils/cron', '/utils/snowflake'];
+        var aliases = {
+          '/index.html': '/',
+          '/projects.html': '/projects',
+          '/utils.html': '/utils',
+        };
+        function normalizePath(pathname) {
+          var clean = pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '') || '/';
+          return Object.prototype.hasOwnProperty.call(aliases, clean) ? aliases[clean] : clean;
+        }
+        function isKnown(pathname) {
+          return known.indexOf(pathname) !== -1;
+        }
+
+        var redirect = null;
+        try {
+          redirect = sessionStorage.getItem('redirect');
+          if (redirect !== null) sessionStorage.removeItem('redirect');
+        } catch (e) {}
+
+        if (redirect) {
+          try {
+            var resolved = new URL(redirect, location.origin);
+            if (resolved.origin === location.origin) {
+              var targetPath = normalizePath(resolved.pathname);
+              if (isKnown(targetPath)) {
+                var targetUrl = targetPath === '/utils/jwt'
+                  ? targetPath
+                  : targetPath + resolved.search + resolved.hash;
+                if (targetUrl !== location.pathname + location.search + location.hash) {
+                  history.replaceState(null, '', targetUrl);
+                }
+              }
+            }
+          } catch (e) {}
+        }
+
+        var currentPath = location.pathname;
+        var cleanPath = normalizePath(currentPath);
+        if (cleanPath !== currentPath && isKnown(cleanPath)) {
+          try {
+            history.replaceState(null, '', cleanPath + location.search + location.hash);
+          } catch (e) {}
         }
       })();
     </script>

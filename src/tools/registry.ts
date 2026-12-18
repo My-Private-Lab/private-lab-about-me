@@ -1,13 +1,18 @@
 import { lazy, type ComponentType } from 'react';
 import type { Messages } from '../i18n/en';
+import { TOOL_IDS, toolPath, type ToolId } from './paths';
 
-function tool(id: keyof Messages['data'], load: () => Promise<{ default: ComponentType }>) {
-  const href = `/utils/${id}`;
+type ToolLoader = () => Promise<{ default: ComponentType }>;
+
+const toolLoaders: Record<ToolId & keyof Messages['data'], ToolLoader> = {
+  jwt: () => import('./jwt/JwtPage'),
+  cron: () => import('./cron/CronPage'),
+  snowflake: () => import('./snowflake/SnowflakePage'),
+};
+
+function tool(id: ToolId & keyof Messages['data'], load: ToolLoader) {
+  const href = toolPath(id);
   return { id, href, linkLabel: `isavin.dev${href}`, internal: true, load, Page: lazy(load) };
 }
 
-export const tools = [
-  tool('jwt', () => import('./jwt/JwtPage')),
-  tool('cron', () => import('./cron/CronPage')),
-  tool('snowflake', () => import('./snowflake/SnowflakePage')),
-];
+export const tools = TOOL_IDS.map((id) => tool(id, toolLoaders[id]));

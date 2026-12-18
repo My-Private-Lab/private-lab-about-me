@@ -164,6 +164,15 @@ function LinkIcon() {
   );
 }
 
+export function resolveSnowflakeQueryId(searchParams: URLSearchParams): string {
+  const values = searchParams.getAll('id');
+  if (values.length === 0) return SAMPLE_ID;
+  if (values.length > 1) return '';
+  const raw = values[0];
+  if (!/^\d+$/.test(raw) || raw.length > MAX_ID_DIGITS) return '';
+  return parseId(raw) !== null ? raw : '';
+}
+
 export default function SnowflakePage() {
   const { lang, t } = useLang();
   const labels = messages[lang];
@@ -171,7 +180,7 @@ export default function SnowflakePage() {
 
   const inputRef = useRef<HTMLInputElement>(null);
   const [searchParams, setSearchParams] = useSearchParams();
-  const [input, setInput] = useState(() => searchParams.get('id') ?? SAMPLE_ID);
+  const [input, setInput] = useState(() => resolveSnowflakeQueryId(searchParams));
   const [layout, setLayout] = useState(loadLayout);
   const [history, setHistory] = useState(loadHistory);
   const [storageUnavailable, setStorageUnavailable] = useState(false);

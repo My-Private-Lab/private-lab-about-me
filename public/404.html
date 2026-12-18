@@ -4,11 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Igor Savin</title>
-    <!-- GitHub Pages serves this file for unknown paths. Stash the requested
-         URL and bounce to the app root so the SPA router can take over. -->
+    <!-- GitHub Pages fallback for known routes only. Never store JWT query
+         or hash in sessionStorage, and tolerate denied storage access. -->
     <script>
-      sessionStorage.redirect = location.href;
-      location.replace('/');
+      (function () {
+        var known = ['/', '/projects', '/utils', '/utils/jwt', '/utils/cron', '/utils/snowflake'];
+        var aliases = {
+          '/index.html': '/',
+          '/projects.html': '/projects',
+          '/utils.html': '/utils',
+        };
+        var clean = location.pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '') || '/';
+        var path = Object.prototype.hasOwnProperty.call(aliases, clean) ? aliases[clean] : clean;
+        if (known.indexOf(path) !== -1) {
+          var target = path === '/utils/jwt'
+            ? path
+            : path + location.search + location.hash;
+          try {
+            sessionStorage.setItem('redirect', target);
+          } catch (e) {}
+        } else {
+          try {
+            sessionStorage.removeItem('redirect');
+          } catch (e) {}
+        }
+        location.replace('/');
+      })();
     </script>
   </head>
   <body></body>
