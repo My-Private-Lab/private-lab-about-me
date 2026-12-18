@@ -130,7 +130,6 @@ export function ToolErrorState({
 interface ToolWorkspaceProps {
   title: string;
   description: string;
-  badge?: string;
   backTo?: string;
   backLabel: string;
   headerActions?: ReactNode;
@@ -148,7 +147,6 @@ interface ToolWorkspaceProps {
 export function ToolWorkspace({
   title,
   description,
-  badge,
   backTo = '/utils',
   backLabel,
   headerActions,
@@ -166,13 +164,10 @@ export function ToolWorkspace({
       <div className="portal-container">
         <div className={styles.intro}>
           <div className={styles.titleBlock}>
-            <div className={styles.headingRow}>
-              <h1 className={`type-display-lg ${styles.heading}`}>
-                <PortalBackLink to={backTo} label={backLabel} />
-                <span>{title}</span>
-              </h1>
-              {badge && <span className={`type-label-md ${styles.badge}`}>{badge}</span>}
-            </div>
+            <h1 className={`type-display-lg ${styles.heading}`}>
+              <PortalBackLink to={backTo} label={backLabel} />
+              <span>{title}</span>
+            </h1>
             <p className={`type-body-md ${styles.lead}`}>{description}</p>
           </div>
 

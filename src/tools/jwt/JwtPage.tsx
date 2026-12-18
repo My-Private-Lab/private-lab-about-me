@@ -197,29 +197,18 @@ export default function JwtPage() {
     />
   );
 
-  const aside = (
-    <>
-      {result?.ok && <Verify token={trimmedToken} alg={alg} labels={labels} />}
-      <div className={`${styles.privacyBlock}${result?.ok ? ` ${styles.privacySeparated}` : ''}`}>
-        <h2 className={`type-label-lg ${toolStyles.sectionLabel}`}>{labels.privacyHeading}</h2>
-        <p className={`type-body-sm ${toolStyles.muted}`}>{labels.privacyNote}</p>
-      </div>
-    </>
-  );
-
   return (
     <ToolWorkspace
       className={styles.jwtPage}
       title={labels.title}
       description={labels.description}
-      badge={labels.localBadge}
       backLabel={t.backToUtils}
       controls={controls}
       controlsLabel={labels.inputLabel}
       output={output}
       outputLabel={labels.outputRegionLabel}
-      aside={aside}
-      asideLabel={labels.asideRegionLabel}
+      aside={result?.ok ? <Verify token={trimmedToken} alg={alg} labels={labels} /> : null}
+      asideLabel={labels.verifyHeading}
     />
   );
 }

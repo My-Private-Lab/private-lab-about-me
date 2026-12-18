@@ -348,7 +348,6 @@ export default function Cron() {
     <ToolWorkspace
       title={labels.title}
       description={labels.description}
-      badge={labels.localBadge}
       backLabel={t.backToUtils}
       headerActions={
         <ToolCopyButton

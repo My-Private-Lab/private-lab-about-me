@@ -64,7 +64,7 @@ export const ru: Messages = {
   utils: {
     title: 'Утилиты',
     description:
-      'Небольшие инструменты для повседневной разработки. Все вычисления происходят локально в браузере.',
+      'Небольшие инструменты для повседневной разработки.',
   },
 
   projects: {
@@ -121,7 +121,7 @@ export const ru: Messages = {
   data: {
     jwt: {
       title: 'Декодер JWT',
-      description: 'Декодирует и проверяет JSON Web Token прямо в браузере: данные не покидают страницу.',
+      description: 'Декодирует и проверяет JSON Web Token.',
     },
     cron: {
       title: 'Cron-выражения',

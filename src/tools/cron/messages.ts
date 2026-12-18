@@ -1,8 +1,7 @@
 const en = {
   title: 'Cron Expression Tool',
-  localBadge: 'Local in browser',
   description:
-    'Paste a cron string to see what it means and when it runs next, or build one field by field. Everything happens in your browser. Nothing is sent anywhere.',
+    'Paste a cron string to see what it means and when it runs next, or build one field by field.',
   inputLabel: 'Cron expression',
   copyExpression: 'Copy expression',
   copyUrl: 'Copy link',
@@ -63,9 +62,8 @@ const en = {
 
 const ru: typeof en = {
   title: 'Cron-выражения',
-  localBadge: 'Локально в браузере',
   description:
-    'Вставьте cron-строку, чтобы узнать, что она означает и когда сработает, или соберите её по полям. Всё работает в браузере. Данные никуда не отправляются.',
+    'Вставьте cron-строку, чтобы узнать, что она означает и когда сработает, или соберите её по полям.',
   inputLabel: 'Cron-выражение',
   copyExpression: 'Копировать выражение',
   copyUrl: 'Копировать ссылку',

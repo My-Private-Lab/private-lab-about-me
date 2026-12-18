@@ -66,7 +66,7 @@ export const en = {
 
   utils: {
     title: 'Utils',
-    description: 'Small tools for everyday development. All calculations run locally in your browser.',
+    description: 'Small tools for everyday development.',
   },
 
   projects: {
@@ -123,7 +123,7 @@ export const en = {
   data: {
     jwt: {
       title: 'JWT Decoder',
-      description: 'Decode & verify JSON Web Tokens right in your browser: nothing leaves the page.',
+      description: 'Decode & verify JSON Web Tokens.',
     },
     cron: {
       title: 'Cron Expression Tool',

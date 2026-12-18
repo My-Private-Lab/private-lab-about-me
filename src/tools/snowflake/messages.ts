@@ -2,9 +2,8 @@ import type { PluralForms } from '../../i18n';
 
 const en = {
   title: 'Snowflake ID Decoder',
-  localBadge: 'Local in browser',
   description:
-    'Split a 64-bit Snowflake ID into timestamp, nodeId and counter with an adjustable bit layout. Everything happens in your browser. Nothing is sent anywhere.',
+    'Split a 64-bit Snowflake ID into timestamp, nodeId and counter with an adjustable bit layout.',
   inputLabel: 'Snowflake ID',
   placeholder: 'Snowflake ID, e.g. 4038663563538082816',
   save: 'Save',
@@ -58,9 +57,8 @@ const en = {
 
 const ru: typeof en = {
   title: 'Декодер Snowflake ID',
-  localBadge: 'Локально в браузере',
   description:
-    'Разбирает 64-битный Snowflake ID на timestamp, nodeId и counter с настраиваемой раскладкой битов. Всё работает в браузере. Данные никуда не отправляются.',
+    'Разбирает 64-битный Snowflake ID на timestamp, nodeId и counter с настраиваемой раскладкой битов.',
   inputLabel: 'Snowflake ID',
   placeholder: 'Snowflake ID, например 4038663563538082816',
   save: 'Сохранить',

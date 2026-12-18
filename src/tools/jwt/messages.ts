@@ -1,14 +1,12 @@
 const en = {
   title: 'JWT Decoder',
-  localBadge: 'Local in browser',
   description:
-    'Paste a JSON Web Token to inspect its header, payload and claims, and verify an HMAC signature. Everything happens in your browser. Nothing is sent anywhere.',
+    'Paste a JSON Web Token to inspect its header, payload and claims, and verify an HMAC signature.',
   inputLabel: 'Encoded token',
-  inputPlaceholder: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
+  inputPlaceholder: 'eyJhbG...VCJ9...',
   sampleToken: 'Sample token',
   clearToken: 'Clear JWT token',
   outputRegionLabel: 'Decoded token and claims',
-  asideRegionLabel: 'Signature verification and privacy',
   emptyTitle: 'Paste a JWT',
   emptyHint:
     'Paste an encoded token to inspect its header, payload, registered claims and expiry, or load the sample token.',
@@ -62,22 +60,17 @@ const en = {
   mismatch: 'Signature does not match this secret',
   malformed: 'Token is malformed',
   verifyFailed: 'Verification failed',
-  privacyHeading: 'Privacy',
-  privacyNote:
-    'Decoding and HMAC verification run locally via Web Crypto API. Tokens and secrets stay in memory only and are never written to the URL, localStorage or network.',
 };
 
 const ru: typeof en = {
   title: 'Декодер JWT',
-  localBadge: 'Локально в браузере',
   description:
-    'Вставьте JSON Web Token, чтобы увидеть его header, payload и claims и проверить HMAC-подпись. Всё работает в браузере. Данные никуда не отправляются.',
+    'Вставьте JSON Web Token, чтобы увидеть его header, payload и claims и проверить HMAC-подпись.',
   inputLabel: 'Закодированный токен',
-  inputPlaceholder: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
+  inputPlaceholder: 'eyJhbG...VCJ9...',
   sampleToken: 'Пример токена',
   clearToken: 'Очистить JWT-токен',
   outputRegionLabel: 'Декодированный токен и claims',
-  asideRegionLabel: 'Проверка подписи и приватность',
   emptyTitle: 'Вставьте JWT',
   emptyHint:
     'Вставьте закодированный токен, чтобы увидеть его header, payload, зарегистрированные claims и срок действия, или загрузите пример.',
@@ -130,9 +123,6 @@ const ru: typeof en = {
   mismatch: 'Подпись не совпадает с этим секретом',
   malformed: 'Токен повреждён',
   verifyFailed: 'Не удалось проверить подпись',
-  privacyHeading: 'Приватность',
-  privacyNote:
-    'Декодирование и проверка HMAC выполняются локально через Web Crypto API. Токены и секреты хранятся только в памяти вкладки и никогда не попадают в URL, localStorage или сеть.',
 };
 
 export type JwtMessages = typeof en;

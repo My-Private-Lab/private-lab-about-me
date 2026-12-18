@@ -653,7 +653,6 @@ export default function SnowflakePage() {
       className={styles.snowflakePage}
       title={labels.title}
       description={labels.description}
-      badge={labels.localBadge}
       backLabel={t.backToUtils}
       headerActions={
         <ToolCopyButton
