@@ -124,6 +124,8 @@ export interface KafkaMessages {
     bottleneckGroup2: (r2: number, r1: number, w: number) => string;
     bottleneckBothGroups: (r: number, w: number) => string;
     targetStream: string;
+    peakPerPartition: string;
+    targetPerPartition: string;
     writePartitions: string;
     group1Partitions: string;
     group2Partitions: string;
@@ -286,8 +288,8 @@ export const messages: Record<Lang, KafkaMessages> = {
     fields: {
       peak: 'Пиковый поток',
       incomingRate: 'Входящий поток (λ)',
-      writeRate: 'Запись на 1 партицию',
-      consumerRate: 'Чтение 1 потребителя на партицию',
+      writeRate: 'Предел записи на партицию',
+      consumerRate: 'Скорость одного потребителя',
       derivedConsumerRate: 'Расчётная скорость из батча',
       reservePct: 'Запас по потоку',
       reserveShortcutsLabel: 'Быстрый выбор запаса',
@@ -302,7 +304,7 @@ export const messages: Record<Lang, KafkaMessages> = {
       batchSize: 'Размер батча',
       batchMs: 'Время обработки батча',
       batchParallelism: 'Параллелизм батча',
-      rateBasis: 'Основание скорости',
+      rateBasis: 'Источник данных о скорости',
       rateBases: {
         estimate: 'Оценка',
         measured: 'Замер',
@@ -389,6 +391,8 @@ export const messages: Record<Lang, KafkaMessages> = {
       bottleneckGroup2: (r2, r1, w) => `Узкое место: чтение группы 2 (R2 = ${r2}, R1 = ${r1}, W = ${w}).`,
       bottleneckBothGroups: (r, w) => `Узкое место: обе группы чтения (R1 = R2 = ${r} > W = ${w}).`,
       targetStream: 'Целевой поток с запасом (T)',
+      peakPerPartition: 'На партицию в пике (в среднем)',
+      targetPerPartition: 'На партицию с запасом (в среднем)',
       writePartitions: 'Партиции по записи (W)',
       group1Partitions: 'Партиции по чтению, группа 1 (R1)',
       group2Partitions: 'Партиции по чтению, группа 2 (R2)',
@@ -575,7 +579,7 @@ export const messages: Record<Lang, KafkaMessages> = {
     fields: {
       peak: 'Peak throughput',
       incomingRate: 'Incoming rate (λ)',
-      writeRate: 'Producer write per partition',
+      writeRate: 'Write capacity per partition',
       consumerRate: 'Consumer rate per partition',
       derivedConsumerRate: 'Derived rate from batch',
       reservePct: 'Throughput reserve',
@@ -672,6 +676,8 @@ export const messages: Record<Lang, KafkaMessages> = {
       bottleneckGroup2: (r2, r1, w) => `Bottleneck: consumer group 2 read rate (R2 = ${r2}, R1 = ${r1}, W = ${w}).`,
       bottleneckBothGroups: (r, w) => `Bottleneck: both consumer groups (R1 = R2 = ${r} > W = ${w}).`,
       targetStream: 'Target stream with reserve (T)',
+      peakPerPartition: 'Average per partition at peak',
+      targetPerPartition: 'Average per partition with reserve',
       writePartitions: 'Write partitions (W)',
       group1Partitions: 'Read partitions, group 1 (R1)',
       group2Partitions: 'Read partitions, group 2 (R2)',

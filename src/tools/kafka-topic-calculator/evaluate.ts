@@ -510,6 +510,14 @@ export function evaluateScenario(
         label: copy.sizing.recommendedWithReserve(formatNum(reservePct, lang, 2)),
         value: headline,
       },
+      {
+        label: copy.sizing.peakPerPartition,
+        value: formatRate(peak / sizing.recommended, lang, copy),
+      },
+      {
+        label: copy.sizing.targetPerPartition,
+        value: formatRate(sizing.target / sizing.recommended, lang, copy),
+      },
     );
 
     const minEffectiveRate = rate2 !== null ? Math.min(rate1, rate2) : rate1;

@@ -106,7 +106,13 @@
   min-width: 0;
 }
 
-.fieldLabel {
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.labelRow, .fieldLabel {
   color: var(--color-on-surface-variant);
 }
 

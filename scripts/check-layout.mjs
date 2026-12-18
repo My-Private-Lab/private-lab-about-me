@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { chromium, devices } from 'playwright';
 import { preview } from 'vite';
 
@@ -72,6 +73,36 @@ function assertLayout(label, m, ref, checkH1) {
   }
 }
 
+async function checkFieldHelp(page, mobile) {
+  const trigger = page.locator('label[for="kafka-write-rate"] + button[aria-haspopup="dialog"]');
+  assert.equal(await trigger.count(), 1, 'Write capacity must have its own help button');
+  const dialog = page.locator('main dialog[open]');
+  const input = page.locator('#kafka-write-rate');
+  const value = await input.inputValue();
+  await trigger.focus();
+  await page.keyboard.press('Enter');
+  await dialog.waitFor();
+  assert.equal(await dialog.evaluate(el => el.matches(':modal')), mobile);
+  assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
+  assert.match(await dialog.innerText(), /acks/);
+  assert(await dialog.evaluate(el => {
+    const r = el.getBoundingClientRect();
+    return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight;
+  }));
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  assert(await trigger.evaluate(el => el === document.activeElement));
+  await trigger.click();
+  await dialog.waitFor();
+  if (mobile) await page.touchscreen.tap(10, 10);
+  else await trigger.click();
+  await dialog.waitFor({ state: 'hidden' });
+  assert.equal(await input.inputValue(), value);
+  const text = (await page.locator('main').innerText()).replace(/[\s,]/g, '');
+  assert.match(text, /Averageperpartitionatpeak1200|Напартициювпике\(всреднем\)1200/);
+  assert.match(text, /Averageperpartitionwithreserve1500|Напартициюсзапасом\(всреднем\)1500/);
+}
+
 let server, browser;
 try {
   server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } });
@@ -104,6 +135,7 @@ try {
         const m = await measure(page);
         if (!ref) ref = m;
         assertLayout(`${vp.name} ${route}`, m, ref === m ? null : ref, route !== '/');
+        if (route === '/utils/kafka-topic-calculator') await checkFieldHelp(page, Boolean(vp.options.isMobile));
       }
     } finally {
       await context.close();

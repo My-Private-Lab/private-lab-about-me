@@ -13,6 +13,12 @@ stitch_design_system: "assets/canvas_node_node_11313574310301012171"
 
 Do not use en or em dashes (U+2013 or U+2014) in either language. Prefer short sentences, commas or colons. Use ASCII hyphens for ranges.
 
+## Field help
+
+Use `src/shared/ui/FieldHelp.tsx` beside a label, never inside it. Pass a localized `title`, short paragraphs as children and an optional `note` for an example or caveat. Keep domain text in the tool. Explain what to enter, how to measure it and what to do without a measurement. Validation stays visible outside help.
+
+The 18px question mark has a 44px touch target. Activate with click, tap, Enter or Space. A non-modal desktop dialog sits beside the trigger and tracks it on scroll. Small screens and coarse pointers use a modal bottom sheet with a scrim and safe-area padding. Dismiss via close, Escape or outside activation. Restore keyboard focus without moving the form. Use the themed surface, outline, primary and overlay shadow tokens.
+
 ## Wordmark
 
 The header brand link is a pure typographic wordmark: `isavin.dev` (no icon or badge).

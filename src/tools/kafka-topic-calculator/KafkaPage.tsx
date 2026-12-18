@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { useLang } from '../../i18n';
+import { FieldHelp } from '../../shared/ui/FieldHelp';
+import { fieldHelp, type HelpField } from './fieldHelp';
 import { ExternalLinkIcon } from '../../icons';
 import {
   ToolCopyButton,
@@ -75,9 +77,24 @@ function LinkIcon() {
   );
 }
 
+function FieldLabel({ field, id }: { field: HelpField; id?: string }) {
+  const { lang } = useLang();
+  const title = messages[lang].fields[field];
+  const [meaning, method, example] = fieldHelp[lang][field];
+  return (
+    <div className={styles.labelRow}>
+      {id ? <label className="type-label-md" htmlFor={id}>{title}</label> : <span className="type-label-md">{title}</span>}
+      <FieldHelp title={title} note={example}>
+        <p>{meaning}</p>
+        <p><strong>{lang === 'ru' ? 'Как определить. ' : 'How to decide. '}</strong>{method}</p>
+      </FieldHelp>
+    </div>
+  );
+}
+
 interface NumericFieldProps {
   id: string;
-  label: string;
+  field: HelpField;
   value: string;
   onChange: (next: string) => void;
   unit?: string;
@@ -90,7 +107,7 @@ interface NumericFieldProps {
 
 function NumericField({
   id,
-  label,
+  field,
   value,
   onChange,
   unit,
@@ -106,9 +123,7 @@ function NumericField({
 
   return (
     <div className={styles.fieldGroup}>
-      <label htmlFor={id} className={`type-label-md ${styles.fieldLabel}`}>
-        {label}
-      </label>
+      <FieldLabel id={id} field={field} />
       <div className={styles.inputWrap}>
         <input
           id={id}
@@ -243,7 +258,7 @@ export default function KafkaPage() {
     <div className={styles.fieldWithChips}>
       <NumericField
         id="kafka-reserve"
-        label={copy.fields.reservePct}
+        field="reservePct"
         value={scenario.reservePct}
         onChange={(v) => setField('reservePct', v)}
         unit={copy.units.pct}
@@ -273,7 +288,7 @@ export default function KafkaPage() {
     scenario.rateInput === 'direct' ? (
       <NumericField
         id="kafka-consumer-rate"
-        label={copy.fields.consumerRate}
+        field="consumerRate"
         value={scenario.consumerRate}
         onChange={(v) => setField('consumerRate', v)}
         unit={copy.units.msgPerSec}
@@ -319,7 +334,7 @@ export default function KafkaPage() {
 
       <div className={styles.disclosureBody}>
         <div className={styles.fieldGroup}>
-          <span className={`type-label-md ${styles.fieldLabel}`}>{copy.fields.rateInput}</span>
+          <FieldLabel field="rateInput" />
           <div className={styles.subSegment} role="group" aria-label={copy.fields.rateInput}>
             {RATE_INPUT_MODES.map((rm) => {
               const active = scenario.rateInput === rm;
@@ -342,7 +357,7 @@ export default function KafkaPage() {
           <div className={styles.batchGrid}>
             <NumericField
               id="kafka-batch-size"
-              label={copy.fields.batchSize}
+              field="batchSize"
               value={scenario.batchSize}
               onChange={(v) => setField('batchSize', v)}
               unit={copy.units.msg}
@@ -352,7 +367,7 @@ export default function KafkaPage() {
             />
             <NumericField
               id="kafka-batch-ms"
-              label={copy.fields.batchMs}
+              field="batchMs"
               value={scenario.batchMs}
               onChange={(v) => setField('batchMs', v)}
               unit={copy.units.ms}
@@ -362,7 +377,7 @@ export default function KafkaPage() {
             />
             <NumericField
               id="kafka-batch-parallelism"
-              label={copy.fields.batchParallelism}
+              field="batchParallelism"
               value={scenario.batchParallelism}
               onChange={(v) => setField('batchParallelism', v)}
               integer
@@ -373,7 +388,7 @@ export default function KafkaPage() {
         )}
 
         <div className={styles.fieldGroup}>
-          <span className={`type-label-md ${styles.fieldLabel}`}>{copy.fields.rateBasis}</span>
+          <FieldLabel field="rateBasis" />
           <div className={styles.subSegment} role="group" aria-label={copy.fields.rateBasis}>
             {RATE_BASES.map((rb) => {
               const active = scenario.rateBasis === rb;
@@ -396,7 +411,7 @@ export default function KafkaPage() {
           <>
             <NumericField
               id="kafka-second-group"
-              label={copy.fields.secondGroupRate}
+              field="secondGroupRate"
               value={scenario.secondGroupRate}
               onChange={(v) => setField('secondGroupRate', v)}
               unit={copy.units.msgPerSec}
@@ -407,7 +422,7 @@ export default function KafkaPage() {
             />
             <NumericField
               id="kafka-partitions"
-              label={copy.fields.comparisonPartitions}
+              field="comparisonPartitions"
               value={scenario.partitions}
               onChange={(v) => setField('partitions', v)}
               integer
@@ -482,7 +497,7 @@ export default function KafkaPage() {
         <div className={styles.fieldsStack}>
           <NumericField
             id="kafka-peak"
-            label={copy.fields.peak}
+            field="peak"
             value={scenario.peak}
             onChange={(v) => setField('peak', v)}
             unit={copy.units.msgPerSec}
@@ -491,7 +506,7 @@ export default function KafkaPage() {
           />
           <NumericField
             id="kafka-write-rate"
-            label={copy.fields.writeRate}
+            field="writeRate"
             value={scenario.writeRate}
             onChange={(v) => setField('writeRate', v)}
             unit={copy.units.msgPerSec}
@@ -508,7 +523,7 @@ export default function KafkaPage() {
           <div className={styles.twoColGrid}>
             <NumericField
               id="kafka-partitions"
-              label={copy.fields.partitions}
+              field="partitions"
               value={scenario.partitions}
               onChange={(v) => setField('partitions', v)}
               integer
@@ -517,7 +532,7 @@ export default function KafkaPage() {
             />
             <NumericField
               id="kafka-consumers"
-              label={copy.fields.consumers}
+              field="consumers"
               value={scenario.consumers}
               onChange={(v) => setField('consumers', v)}
               integer
@@ -527,7 +542,7 @@ export default function KafkaPage() {
           </div>
           <NumericField
             id="kafka-peak"
-            label={copy.fields.peak}
+            field="peak"
             value={scenario.peak}
             onChange={(v) => setField('peak', v)}
             unit={copy.units.msgPerSec}
@@ -536,7 +551,7 @@ export default function KafkaPage() {
           />
           <NumericField
             id="kafka-write-rate"
-            label={copy.fields.writeRate}
+            field="writeRate"
             value={scenario.writeRate}
             onChange={(v) => setField('writeRate', v)}
             unit={copy.units.msgPerSec}
@@ -552,7 +567,7 @@ export default function KafkaPage() {
         <div className={styles.fieldsStack}>
           <NumericField
             id="kafka-avg-rate"
-            label={copy.fields.avgRate}
+            field="avgRate"
             value={scenario.avgRate}
             onChange={(v) => setField('avgRate', v)}
             unit={copy.units.msgPerSec}
@@ -563,16 +578,14 @@ export default function KafkaPage() {
           <div className={styles.sizeRow}>
             <NumericField
               id="kafka-message-size"
-              label={copy.fields.messageSize}
+              field="messageSize"
               value={scenario.messageSize}
               onChange={(v) => setField('messageSize', v)}
               errorKey={evaluation.errors.messageSize}
               errorsCopy={copy.errors}
             />
             <div className={styles.fieldGroup}>
-              <label htmlFor="kafka-size-unit" className={`type-label-md ${styles.fieldLabel}`}>
-                {copy.fields.sizeUnit}
-              </label>
+              <FieldLabel id="kafka-size-unit" field="sizeUnit" />
               <select
                 id="kafka-size-unit"
                 className={`${toolStyles.input} ${styles.unitSelect}`}
@@ -591,7 +604,7 @@ export default function KafkaPage() {
 
           <NumericField
             id="kafka-retention-days"
-            label={copy.fields.retentionDays}
+            field="retentionDays"
             value={scenario.retentionDays}
             onChange={(v) => setField('retentionDays', v)}
             unit={copy.units.days}
@@ -602,7 +615,7 @@ export default function KafkaPage() {
           <div className={styles.fieldWithChips}>
             <NumericField
               id="kafka-compression"
-              label={copy.fields.compressionPct}
+              field="compressionPct"
               value={scenario.compressionPct}
               onChange={(v) => setField('compressionPct', v)}
               unit={copy.units.pct}
@@ -635,7 +648,7 @@ export default function KafkaPage() {
           <div className={styles.twoColGrid}>
             <NumericField
               id="kafka-rf"
-              label={copy.fields.rf}
+              field="rf"
               value={scenario.rf}
               onChange={(v) => setField('rf', v)}
               integer
@@ -644,7 +657,7 @@ export default function KafkaPage() {
             />
             <NumericField
               id="kafka-brokers"
-              label={copy.fields.brokers}
+              field="brokers"
               value={scenario.brokers}
               onChange={(v) => setField('brokers', v)}
               integer
@@ -660,7 +673,7 @@ export default function KafkaPage() {
           <div className={styles.twoColGrid}>
             <NumericField
               id="kafka-partitions"
-              label={copy.fields.partitions}
+              field="partitions"
               value={scenario.partitions}
               onChange={(v) => setField('partitions', v)}
               integer
@@ -669,7 +682,7 @@ export default function KafkaPage() {
             />
             <NumericField
               id="kafka-consumers"
-              label={copy.fields.consumers}
+              field="consumers"
               value={scenario.consumers}
               onChange={(v) => setField('consumers', v)}
               integer
@@ -680,7 +693,7 @@ export default function KafkaPage() {
 
           <NumericField
             id="kafka-incoming-rate"
-            label={copy.fields.incomingRate}
+            field="incomingRate"
             value={scenario.peak}
             onChange={(v) => setField('peak', v)}
             unit={copy.units.msgPerSec}
@@ -690,7 +703,7 @@ export default function KafkaPage() {
 
           <NumericField
             id="kafka-write-rate"
-            label={copy.fields.writeRate}
+            field="writeRate"
             value={scenario.writeRate}
             onChange={(v) => setField('writeRate', v)}
             unit={copy.units.msgPerSec}
@@ -701,7 +714,7 @@ export default function KafkaPage() {
           {consumerMainSlot}
 
           <div className={styles.fieldGroup}>
-            <span className={`type-label-md ${styles.fieldLabel}`}>{copy.fields.lagInput}</span>
+            <FieldLabel field="lagInput" />
             <div className={styles.subSegment} role="group" aria-label={copy.fields.lagInput}>
               {LAG_INPUT_MODES.map((lm) => {
                 const active = scenario.lagInput === lm;
@@ -723,7 +736,7 @@ export default function KafkaPage() {
           {scenario.lagInput === 'outage' ? (
             <NumericField
               id="kafka-outage-seconds"
-              label={copy.fields.outageSeconds}
+              field="outageSeconds"
               value={scenario.outageSeconds}
               onChange={(v) => setField('outageSeconds', v)}
               unit={copy.units.sec}
@@ -733,7 +746,7 @@ export default function KafkaPage() {
           ) : (
             <NumericField
               id="kafka-lag-messages"
-              label={copy.fields.lagMessages}
+              field="lagMessages"
               value={scenario.lagMessages}
               onChange={(v) => setField('lagMessages', v)}
               unit={copy.units.msg}

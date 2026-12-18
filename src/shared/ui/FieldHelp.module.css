@@ -1,0 +1,76 @@
+.trigger, .close {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  background: transparent;
+  border: none;
+  color: var(--color-primary);
+  padding: 0;
+  cursor: pointer;
+  border-radius: var(--radius-full);
+}
+.trigger {
+  width: 28px;
+  height: 28px;
+  margin: -4px 0;
+}
+.trigger span {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid currentColor;
+  border-radius: inherit;
+  font: 600 13px/1 var(--font-body);
+}
+.trigger[aria-expanded='true'] span, .trigger:active span {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+.close {
+  width: 44px;
+  height: 44px;
+  margin: -10px -12px -10px 0;
+  font: 400 24px/1 var(--font-body);
+}
+.trigger:focus-visible, .close:focus-visible { outline: 2px solid var(--color-primary); }
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover, .close:hover { background: var(--color-surface-container); }
+}
+.panel {
+  position: fixed;
+  z-index: 100;
+  inset: auto;
+  margin: 0;
+  width: min(400px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 18px 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  text-align: left;
+  background: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-overlay);
+  font: 400 15px/1.48 var(--font-body);
+}
+.heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; font-size: 17px; }
+.panel p { margin: 10px 0 0; }
+.panel .note { border-top: 1px solid var(--color-outline-variant); padding-top: 12px; color: var(--color-primary); }
+.panel::backdrop { background: var(--color-scrim); }
+html:has(.panel:modal) { overflow: hidden; }
+@media (max-width: 639px), (pointer: coarse) {
+  .trigger { width: 44px; height: 44px; margin: -12px -8px -5px 0; }
+  .panel {
+    inset: auto 0 0;
+    margin-inline: auto;
+    width: 100%;
+    max-width: 560px;
+    max-height: min(85dvh, calc(100dvh - env(safe-area-inset-top) - 12px));
+    border-radius: 20px 20px 0 0;
+    padding: 24px calc(var(--gutter, 20px) + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(var(--gutter, 20px) + env(safe-area-inset-left));
+  }
+}
