@@ -127,10 +127,7 @@ export default function Home() {
 
             <article className={styles.featuredCard}>
               <div className={styles.featuredTop}>
-                <div className={styles.featuredTitleGroup}>
-                  <h3 className="type-title-lg">{courtCountProject.name}</h3>
-                  <span className={`type-label-md ${styles.tag}`}>{courtCountProject.badge}</span>
-                </div>
+                <h3 className="type-title-lg">{courtCountProject.name}</h3>
                 <a
                   href={courtCountProject.url}
                   target="_blank"

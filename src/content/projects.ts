@@ -3,7 +3,6 @@ export type CourtCountStageId = 'brackets' | 'schedule' | 'scoring';
 export const courtCountProject = {
   id: 'courtcount',
   name: 'CourtCount',
-  badge: 'CTO',
   url: 'https://courtcount.ru',
   domain: 'courtcount.ru',
   casePath: '/projects#courtcount',

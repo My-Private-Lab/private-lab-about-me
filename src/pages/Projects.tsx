@@ -57,12 +57,9 @@ export default function Projects() {
           aria-labelledby="project-courtcount-title"
         >
           <aside className={styles.rail}>
-            <div className={styles.titleGroup}>
-              <h2 id="project-courtcount-title" className="type-headline-lg">
-                {courtCountProject.name}
-              </h2>
-              <span className={`type-label-md ${styles.tag}`}>{courtCountProject.badge}</span>
-            </div>
+            <h2 id="project-courtcount-title" className="type-headline-lg">
+              {courtCountProject.name}
+            </h2>
             <p className={`type-body-sm ${styles.railSubtitle}`}>{courtcount.subtitle}</p>
 
             <dl className={styles.facts}>
