@@ -1,0 +1,237 @@
+.intro {
+  margin-bottom: var(--space-8);
+}
+
+.intro p.lead {
+  max-width: 72ch;
+  margin-top: var(--space-4);
+}
+
+.reading {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
+  column-gap: 8.5%;
+}
+
+.story {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.story > section {
+  scroll-margin-top: var(--space-6);
+}
+
+.story > section:focus-visible {
+  outline: none;
+}
+
+.story > section:focus-visible > h2 {
+  text-decoration: underline var(--color-primary);
+  text-underline-offset: 0.18em;
+}
+
+.story > section + section {
+  margin-top: var(--space-10);
+}
+
+.story h2 {
+  margin-bottom: var(--space-3);
+  text-wrap: pretty;
+}
+
+.story > section > figure {
+  margin: var(--space-6) 0;
+}
+
+.story p {
+  max-width: 74ch;
+  text-wrap: pretty;
+}
+
+.story code {
+  font: 500 0.9em/1.35 var(--font-code);
+  overflow-wrap: anywhere;
+}
+
+.story .prose > * + * {
+  margin-top: var(--space-4);
+}
+
+.prose ul {
+  padding-inline-start: var(--space-6);
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.conclusion {
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.contents {
+  grid-area: 1 / 2;
+  align-self: start;
+  position: sticky;
+  top: var(--space-6);
+  max-height: calc(100dvh - var(--space-12));
+  overflow-y: auto;
+  padding: var(--space-1);
+  margin: calc(-1 * var(--space-1));
+}
+
+.contents h2 {
+  margin: var(--space-1) 0 var(--space-3);
+}
+
+.contents ol, .references ul {
+  padding: 0;
+  list-style: none;
+}
+
+.contents a {
+  display: grid;
+  grid-template-columns: var(--space-8) minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: var(--space-2);
+  color: var(--color-on-surface-variant);
+  font: 400 15px/22px var(--font-body);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contents a span {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.contents a[aria-current] {
+  color: var(--color-primary);
+  font-weight: 650;
+}
+
+.narrow {
+  display: none;
+}
+
+.narrow summary, .references summary {
+  cursor: pointer;
+  min-height: 44px;
+  color: var(--color-primary);
+}
+
+.references {
+  margin-top: var(--space-2);
+}
+
+.references summary {
+  width: fit-content;
+  padding: var(--space-3) 0;
+}
+
+.references a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-primary);
+  min-height: 44px;
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contents a:hover, .narrow summary:hover, .references summary:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+}
+
+@media (pointer: coarse) {
+  .contents a {
+    min-height: 44px;
+  }
+
+  .narrow summary:active, .references summary:active {
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 980px) {
+  .reading {
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: var(--space-8);
+  }
+}
+
+@media (max-width: 767px) {
+  .intro {
+    margin-bottom: var(--space-6);
+  }
+
+  .reading {
+    display: block;
+  }
+
+  .reading .story {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .reading .story h2 {
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: -0.15px;
+    margin-bottom: var(--space-2);
+  }
+
+  .story > section > figure {
+    margin-block: var(--space-4);
+  }
+
+  .story > section + section {
+    margin-top: var(--space-6);
+  }
+
+  .contents {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    margin-bottom: var(--space-3);
+  }
+
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: block;
+    border-block: 1px solid var(--color-outline-variant);
+  }
+
+  .narrow summary {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  .narrow summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .narrow summary span {
+    margin-left: auto;
+    color: var(--color-on-surface-variant);
+  }
+
+  .narrow summary svg {
+    width: 18px;
+    height: 18px;
+    transform: rotate(-90deg);
+  }
+
+  .narrow[open] summary svg {
+    transform: rotate(90deg);
+  }
+}

@@ -1,0 +1,305 @@
+.experiment {
+  container-type: inline-size;
+  padding-block: var(--space-3) var(--space-5);
+  color: var(--color-on-surface);
+  background: var(--color-surface-container-low);
+}
+
+.experiment > * {
+  margin-inline: var(--space-6);
+}
+
+.experiment figcaption,
+.simulation,
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.experiment figcaption {
+  justify-content: space-between;
+}
+
+.simulation {
+  flex-shrink: 0;
+}
+
+.simulation,
+.outcome strong {
+  color: var(--color-primary);
+}
+
+.simulation svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.25;
+}
+
+.toggle {
+  gap: var(--space-3);
+  min-height: 44px;
+  text-align: end;
+  text-wrap: balance;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: color var(--transition-state);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.toggle:active {
+  opacity: 0.7;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toggle:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: var(--space-1);
+  }
+}
+
+.toggle span {
+  display: flex;
+  align-items: center;
+  flex: 0 0 36px;
+  height: 22px;
+  padding: 3px;
+  border-radius: var(--radius-full);
+  background: var(--color-outline);
+  transition: background-color var(--transition-state);
+}
+
+.toggle span::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  transition: transform var(--transition-state);
+}
+
+.toggle[aria-checked='true'] span {
+  background: var(--color-primary);
+}
+
+.toggle[aria-checked='true'] span::before {
+  transform: translateX(14px);
+  background: var(--color-on-primary);
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr 1.35fr 1fr;
+  align-items: center;
+  text-align: center;
+  overflow-wrap: normal;
+  gap: var(--space-3);
+  margin-block: var(--space-5) var(--space-8);
+}
+
+.actor {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.actor svg {
+  width: 32px;
+  height: 32px;
+  color: var(--color-primary);
+  stroke-width: 1.8;
+}
+
+.actor[data-offline='true'],
+.actor[data-offline='true'] svg,
+.link {
+  color: var(--color-on-surface-variant);
+}
+
+.link {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  align-self: stretch;
+  gap: var(--space-2);
+}
+
+.link span:first-child {
+  align-self: end;
+}
+
+.link span:last-child {
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.wires {
+  display: grid;
+  align-content: center;
+  gap: var(--space-3);
+  min-height: 14px;
+  color: var(--color-primary);
+}
+
+.wires i {
+  position: relative;
+  border-top: 1.5px solid;
+}
+
+.wires i::after {
+  content: '';
+  position: absolute;
+  top: -4.5px;
+  right: 1px;
+  width: 7px;
+  height: 7px;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+  transform: rotate(45deg);
+}
+
+.reverse {
+  transform: rotate(180deg);
+}
+
+.stop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.stop::before,
+.stop::after {
+  content: '';
+  flex: 1;
+  border-top: 1px dashed var(--color-outline);
+}
+
+.stop svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.5;
+}
+
+.outcome {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  border-top: 1px solid var(--color-outline-variant);
+  padding-top: var(--space-4);
+}
+
+.outcome strong {
+  flex: none;
+}
+
+.outcome span {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.outcome code {
+  font: 500 0.9em/1.3 var(--font-code);
+  white-space: normal;
+}
+
+@container (max-width: 660px) {
+  .experiment > * {
+    margin-inline: var(--space-4);
+  }
+}
+
+@media (max-width: 767px) {
+  .experiment {
+    padding-block: var(--space-2) var(--space-4);
+  }
+}
+
+@container (max-width: 520px) {
+  .toggle {
+    gap: var(--space-2);
+  }
+
+  .simulation {
+    gap: var(--space-1);
+  }
+
+  .flow {
+    grid-template-columns: 0.8fr 1.3fr 1fr 1.55fr 0.9fr;
+    margin-block: var(--space-3) var(--space-5);
+    gap: var(--space-1);
+  }
+
+  .flow .actor {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .actor svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .outcome {
+    display: grid;
+    gap: var(--space-1);
+    padding-top: var(--space-3);
+  }
+}
+
+/* На узкой схеме подписи участников занимают отдельную строку под стрелками. */
+@container (max-width: 349px) {
+  .flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 0;
+  }
+
+  .flow > :nth-child(-n + 2) { --column: 1; }
+  .flow > :nth-child(n + 3) { --column: 2; }
+  .flow > :last-child { --column: 3; }
+
+  .actor {
+    display: contents;
+  }
+
+  .actor > *,
+  .link {
+    grid-column: var(--column);
+    grid-row: 1;
+  }
+
+  .actor > * {
+    justify-self: center;
+  }
+
+  .actor span {
+    grid-row: 2;
+  }
+
+  .link {
+    transform: translateX(50%);
+    padding-inline: var(--space-1);
+  }
+
+  .wires,
+  .stop {
+    margin-inline: var(--space-4);
+  }
+}
+
+@container (max-width: 319px) {
+  .experiment > * {
+    margin-inline: var(--space-2);
+  }
+
+  .simulation svg {
+    display: none;
+  }
+}

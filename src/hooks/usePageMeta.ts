@@ -1,28 +1,32 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { useLang } from '../i18n';
 
 interface PageMeta {
   title: string;
   description?: string;
+  article?: boolean;
 }
 
-/** Keeps the document title and optional meta description in sync with the active route. */
-export function usePageMeta({ title, description }: PageMeta): void {
-  useEffect(() => {
-    document.title = title;
-  }, [title]);
+/** Replace the initial document metadata on client-side navigation, including exits from articles. */
+export function usePageMeta({ title, description, article = false }: PageMeta): void {
+  const { pathname } = useLocation();
+  const { t } = useLang();
+  const summary = description ?? t.home.metaDescription;
 
   useEffect(() => {
-    if (!description) return;
-    const meta = document.querySelector('meta[name="description"]');
-    if (!meta) return;
-    const previous = meta.getAttribute('content');
-    meta.setAttribute('content', description);
-    return () => {
-      if (previous === null) {
-        meta.removeAttribute('content');
-      } else {
-        meta.setAttribute('content', previous);
-      }
+    document.title = title;
+    const url = `https://isavin.dev${pathname}`;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+    const set = (key: string, value: string) => {
+      document.querySelector(`meta[name="${key}"], meta[property="${key}"]`)?.setAttribute('content', value);
     };
-  }, [description]);
+    set('description', summary);
+    set('og:url', url);
+    set('og:type', article ? 'article' : 'website');
+    for (const prefix of ['og', 'twitter']) {
+      set(`${prefix}:title`, title);
+      set(`${prefix}:description`, summary);
+    }
+  }, [title, summary, pathname, article]);
 }

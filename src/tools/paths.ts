@@ -14,7 +14,7 @@ export function toolPath(id: ToolId): `/utils/${ToolId}` {
 
 export const TOOL_PATHS = TOOL_IDS.map(toolPath);
 
-export const LAB_IDS = ['kafka-streams'] as const;
+export const LAB_IDS = ['ai-agents', 'kafka-streams'] as const;
 
 export type LabId = (typeof LAB_IDS)[number];
 

@@ -4,7 +4,7 @@ import { preview } from 'vite';
 
 const EPS = 0.5;
 const ROUTES = [
-  '/lab', '/lab/kafka-streams', '/', '/projects',
+  '/lab', '/lab/ai-agents', '/lab/kafka-streams', '/', '/projects',
   '/utils', '/utils/jwt', '/utils/cron', '/utils/snowflake', '/utils/kafka-topic-calculator',
 ];
 const { defaultBrowserType: _, ...iphone13 } = devices['iPhone 13'];
@@ -73,6 +73,66 @@ function assertLayout(label, m, ref, checkH1) {
   }
 }
 
+async function checkAgentArticle(page) {
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://isavin.dev/lab/ai-agents');
+  assert.equal(await page.locator('meta[property="og:type"]').getAttribute('content'), 'article');
+  const paragraphs = page.locator('article section p + p');
+  assert(await paragraphs.evaluateAll(nodes => nodes.length > 0 && nodes.every(p => parseFloat(getComputedStyle(p).marginTop) > 0)),
+    'Article paragraphs must remain separated despite the portal reset');
+  const experiments = page.locator('article figure');
+  assert.equal(await experiments.count(), 8, 'One experiment per chapter');
+  const switches = experiments.getByRole('switch');
+  assert.equal(await switches.count(), 8);
+  const initial = await switches.evaluateAll(els => els.map(el => el.getAttribute('aria-checked')));
+  for (let i = 0; i < initial.length; i++) {
+    const control = switches.nth(i);
+    const output = experiments.nth(i).locator('[aria-live="polite"]');
+    const before = await output.innerText();
+    const name = (await control.innerText()).trim();
+    const byName = experiments.nth(i).getByRole('switch', { name, exact: true });
+    assert.equal(await byName.count(), 1, `Visible and accessible switch labels differ in chapter ${i + 1}`);
+    await control.focus();
+    await page.keyboard.press('Space');
+    assert.notEqual(await output.innerText(), before, `Chapter ${i + 1} must change its outcome`);
+    assert.equal(await control.getAttribute('aria-checked'), String(initial[i] !== 'true'));
+    assert.equal((await control.innerText()).trim(), name);
+    assert.equal(await byName.count(), 1);
+    assert.equal((await measure(page)).overflow, 0);
+    await control.click();
+    assert.equal(await output.innerText(), before);
+  }
+  assert.deepEqual(await switches.evaluateAll(els => els.map(el => el.getAttribute('aria-checked'))), initial);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const mobileContents = page.locator('main nav details summary');
+  if (await mobileContents.isVisible()) await mobileContents.click();
+  await page.locator('main nav a[href$="#harness"]:visible').press('Enter');
+  await page.waitForFunction(() => location.hash === '#harness' && document.activeElement?.id === 'harness'
+    && document.querySelector('main nav a[aria-current]')?.hash === '#harness');
+  assert(await page.locator('article #harness').evaluate(el => el.getBoundingClientRect().top < 64));
+  await page.goBack();
+  await page.waitForURL(url => !url.hash && url.pathname === '/lab/ai-agents');
+  await page.waitForFunction(() => document.activeElement?.closest('main nav'));
+  await page.keyboard.press('Tab');
+  assert(await page.evaluate(() => !document.activeElement?.closest('#harness')),
+    'Back followed by Tab must not return to the previously focused chapter');
+
+  // On mobile, reopening the contents changes the browser's saved scroll position.
+  if (await mobileContents.isVisible()) {
+    for (const id of ['harness', 'service', 'rag']) {
+      await mobileContents.click();
+      await page.locator(`main nav details a[href$="#${id}"]`).click();
+      await page.waitForFunction(target => document.activeElement?.id === target, id);
+    }
+    for (const id of ['service', 'harness']) {
+      await page.goBack();
+      await page.waitForFunction(target => document.activeElement?.id === target, id);
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const top = await page.locator(`article #${id}`).evaluate(el => el.getBoundingClientRect().top);
+      assert(top >= 0 && top < 64, `Expected ${id} in view after Back, got ${top}px`);
+    }
+  }
+}
+
 async function checkFieldHelp(page, mobile) {
   const trigger = page.locator('label[for="kafka-write-rate"] + button[aria-haspopup="dialog"]');
   assert.equal(await trigger.count(), 1, 'Write capacity must have its own help button');
@@ -122,6 +182,13 @@ try {
         await waitReady(page, '/lab', 'main a[href="/lab/kafka-streams"]');
         ref = await measure(page);
         assertLayout(`${vp.name} flow /lab`, ref, null, true);
+        const story = page.locator('main a[href="/lab/ai-agents"]');
+        assert.equal(await story.count(), 1, 'The Lab catalog must link to the AI article');
+        await story.click();
+        await waitReady(page, '/lab/ai-agents', 'main h1 a[href="/lab"]');
+        assertLayout(`${vp.name} flow /lab -> /lab/ai-agents`, await measure(page), ref, true);
+        await page.locator('main h1 a[href="/lab"]').click();
+        await waitReady(page, '/lab', 'main a[href="/lab/kafka-streams"]');
         await page.locator('main a[href="/lab/kafka-streams"]').first().click();
         await waitReady(page, '/lab/kafka-streams', 'main h1 a[href="/lab"]');
         assertLayout(`${vp.name} flow /lab -> /lab/kafka-streams`, await measure(page), ref, true);
@@ -135,6 +202,7 @@ try {
         const m = await measure(page);
         if (!ref) ref = m;
         assertLayout(`${vp.name} ${route}`, m, ref === m ? null : ref, route !== '/');
+        if (route === '/lab/ai-agents') await checkAgentArticle(page);
         if (route === '/utils/kafka-topic-calculator') await checkFieldHelp(page, Boolean(vp.options.isMobile));
       }
     } finally {

@@ -71,7 +71,7 @@ const ruCopy: LabCopy = {
   backToLab: 'В лабораторию',
   catalog: {
     title: 'Лаборатория',
-    lead: 'Короткие интерактивные задачи по распределённым системам и потоковой обработке данных.',
+    lead: 'Интерактивные статьи и задачи для инженеров. Меняйте условия и смотрите, как ведёт себя система.',
     topic: 'Kafka Streams',
     itemTitle: 'Окно и grace period в Kafka Streams',
     summary:
@@ -152,7 +152,7 @@ const enCopy: LabCopy = {
   backToLab: 'Back to Lab',
   catalog: {
     title: 'Lab',
-    lead: 'Short interactive drills on distributed systems and stream processing.',
+    lead: 'Interactive articles and exercises for engineers. Change the inputs and see how a system behaves.',
     topic: 'Kafka Streams',
     itemTitle: 'Tumbling window and grace period in Kafka Streams',
     summary:
