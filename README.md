@@ -22,13 +22,15 @@ Live at [isavin.dev](https://isavin.dev).
 | `/utils/snowflake` | Snowflake ID Decoder | -          |
 | `/utils/kafka-topic-calculator` | Kafka Topic Calculator | - |
 | `/lab`        | Lab                  | -               |
-| `/lab/ai-agents` | How an AI agent works | -             |
+| `/lab/ai-agents` | From chat to autonomous agents | - |
 | `/lab/kafka-streams` | Kafka Streams Window & Grace | - |
 
-`/lab/ai-agents` is a bilingual interactive article about a fictional CI failure.
-Eight independent simulations run locally with prepared responses, not a live
-LLM or CI service. Each chapter has a stable anchor such as `#harness`.
-The article and its references live in `src/lab/ai-agents/` and load on demand.
+`/lab/ai-agents` is a bilingual technical article tracing the path from a single
+chat turn to context assembly, RAG, tool calling, MCP, agent harnesses,
+orchestration and autonomous services. Eight responsive architectural and
+sequence SVG diagrams accompany the chapters, with optional scroll emphasis and
+no scenario controls. Each chapter has a stable anchor such as `#harness`. The
+article and its references live in `src/lab/ai-agents/` and load on demand.
 
 `/utils/cron` is a self-contained cron helper: it explains an expression in
 plain English, breaks it down field by field, lists the next runs in the

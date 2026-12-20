@@ -7,7 +7,7 @@ import { PageDescription } from '../../shared/ui/PageDescription';
 import { PageHeading } from '../../shared/ui/PageHeading';
 import { PageLayout } from '../../shared/ui/PageLayout';
 import { articles, chapterIds, type ChapterId } from './article';
-import { Experiment } from './Experiment';
+import { Diagram } from './Diagram';
 import { overview } from './overview';
 import { sources } from './sources';
 import styles from './AgentArticlePage.module.css';
@@ -16,12 +16,10 @@ const labels = {
   ru: {
     back: 'В лабораторию', contents: 'Оглавление', sources: 'Источники',
     counter: (n: number) => `Глава ${n} из ${chapterIds.length}`,
-    conclusion: 'Так почему упала сборка #184?',
   },
   en: {
     back: 'Back to Lab', contents: 'Contents', sources: 'Sources',
     counter: (n: number) => `Chapter ${n} of ${chapterIds.length}`,
-    conclusion: 'So why did build #184 fail?',
   },
 };
 
@@ -107,7 +105,7 @@ export default function AgentArticlePage() {
   const { hash, key } = useLocation();
   const previousChapter = useRef<ChapterId>();
   const story = overview[lang];
-  const { chapters, conclusion } = articles[lang];
+  const { opening, chapters, conclusionTitle, conclusion } = articles[lang];
   usePageMeta({ title: t.pageTitle(story.title), description: story.lead, article: true });
 
   // On direct entry the lazy article and its fonts may arrive after the initial hash scroll.
@@ -149,20 +147,21 @@ export default function AgentArticlePage() {
       <div className={styles.reading}>
         <Contents lang={lang} />
         <article className={`type-body-lg ${styles.story}`}>
+          <div className={`${styles.prose} ${styles.opening}`}>{opening}</div>
           {chapterIds.map((id, index) => {
             const chapter = chapters[id];
             return (
               <section key={id} id={id} aria-labelledby={`${id}-title`} tabIndex={-1}>
                 <h2 id={`${id}-title`} className="type-headline-md">{index + 1}. {chapter.title}</h2>
                 <p>{chapter.intro}</p>
-                <Experiment id={id} lang={lang} />
+                <Diagram id={id} lang={lang} />
                 <div className={styles.prose}>{chapter.body}</div>
                 <References ids={chapter.refs} lang={lang} />
               </section>
             );
           })}
           <section className={styles.conclusion}>
-            <h2 className="type-headline-md">{labels[lang].conclusion}</h2>
+            <h2 className="type-headline-md">{conclusionTitle}</h2>
             <div className={styles.prose}>{conclusion}</div>
           </section>
         </article>

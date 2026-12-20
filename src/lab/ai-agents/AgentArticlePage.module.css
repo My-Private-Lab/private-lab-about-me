@@ -32,6 +32,10 @@
   text-underline-offset: 0.18em;
 }
 
+.opening {
+  margin-bottom: var(--space-10);
+}
+
 .story > section + section {
   margin-top: var(--space-10);
 }
@@ -188,6 +192,10 @@
 
   .story > section > figure {
     margin-block: var(--space-4);
+  }
+
+  .opening {
+    margin-bottom: var(--space-6);
   }
 
   .story > section + section {

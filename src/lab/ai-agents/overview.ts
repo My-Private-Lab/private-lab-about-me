@@ -1,27 +1,27 @@
 // Keep the catalog and link preview independent of the full article chunk.
 export const overview = {
   ru: {
-    title: 'Как устроен ИИ-агент',
-    kind: 'Интерактивная статья',
-    lead: '«Почему упала сборка #184?» Начнём с вопроса в чате и соберём службу, которая сама замечает сбой, проверяет гипотезу и пишет отчёт.',
-    summary: 'Почему упала сборка #184? Пройдите путь от вопроса в чате до агентов, которые сами разбирают сбои и пишут отчёты.',
-    action: 'Читать и пробовать',
+    title: 'От чата до автономных агентов',
+    kind: 'Статья',
+    lead: 'Как меняется работа с ИИ, когда вместо ответа в чате нужны изменения в коде или сервис, который запускается без человека.',
+    summary: 'Что происходит между сообщением в чате и действием во внешней системе. Как устроены RAG, вызовы инструментов и работа нескольких агентов.',
+    action: 'Читать статью',
     diagram: {
-      label: 'Модель запрашивает проверку. Харнесс запускает тест и возвращает результат модели.',
-      model: 'Модель', harness: 'Харнесс', test: 'Тест',
-      request: 'Запрос на проверку', result: 'Результат теста',
+      label: 'Модель запрашивает действие. Харнесс вызывает инструмент и возвращает результат модели.',
+      model: 'Модель', harness: 'Харнесс', test: 'Инструмент',
+      request: 'Запрос действия', result: 'Результат',
     },
   },
   en: {
-    title: 'How an AI agent works',
-    kind: 'Interactive article',
-    lead: '“Why did build #184 fail?” Start with a question in a chat and build a service that spots failures, tests a hypothesis and writes a report on its own.',
-    summary: 'Why did build #184 fail? Follow a single question from a chat to a team of agents investigating and reporting failures on their own.',
-    action: 'Read and experiment',
+    title: 'From chat to autonomous agents',
+    kind: 'Article',
+    lead: 'How working with AI changes when a chat answer is no longer enough and you need code changes or a service that runs on its own.',
+    summary: 'What happens between a chat message and an action in an external system. How RAG, tool calling and multi-agent setups work.',
+    action: 'Read article',
     diagram: {
-      label: 'The model requests a check. The harness runs the test and returns its result to the model.',
-      model: 'Model', harness: 'Harness', test: 'Test',
-      request: 'Test request', result: 'Test result',
+      label: 'The model requests an action. The harness runs the tool and returns the result to the model.',
+      model: 'Model', harness: 'Harness', test: 'Tool',
+      request: 'Action request', result: 'Tool result',
     },
   },
 };
