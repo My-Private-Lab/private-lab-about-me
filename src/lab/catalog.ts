@@ -1,6 +1,5 @@
 import type { Lang } from '../i18n';
 import { labPath, type LabId } from '../tools/paths';
-import { overview } from './ai-agents/overview';
 
 export interface LabCatalogItem {
   id: LabId;
@@ -15,7 +14,7 @@ export interface LabCatalogData {
   title: string;
   lead: string;
   kafkaPreviewAriaLabel: string;
-  items: readonly [LabCatalogItem, LabCatalogItem];
+  items: readonly [LabCatalogItem];
 }
 
 const catalogByLang: Record<Lang, LabCatalogData> = {
@@ -25,14 +24,6 @@ const catalogByLang: Record<Lang, LabCatalogData> = {
     kafkaPreviewAriaLabel:
       'Мини-график окна [10:00, 10:05), зоны grace 2 минуты и пяти событий',
     items: [
-      {
-        id: 'ai-agents',
-        href: labPath('ai-agents'),
-        title: overview.ru.title,
-        topic: overview.ru.kind,
-        summary: overview.ru.summary,
-        action: overview.ru.action,
-      },
       {
         id: 'kafka-streams',
         href: labPath('kafka-streams'),
@@ -50,14 +41,6 @@ const catalogByLang: Record<Lang, LabCatalogData> = {
     kafkaPreviewAriaLabel:
       'Mini timeline preview of [10:00, 10:05) window, 2 min grace region, and five events',
     items: [
-      {
-        id: 'ai-agents',
-        href: labPath('ai-agents'),
-        title: overview.en.title,
-        topic: overview.en.kind,
-        summary: overview.en.summary,
-        action: overview.en.action,
-      },
       {
         id: 'kafka-streams',
         href: labPath('kafka-streams'),

@@ -5,11 +5,10 @@ import { useLang } from '../i18n';
 interface PageMeta {
   title: string;
   description?: string;
-  article?: boolean;
 }
 
-/** Replace the initial document metadata on client-side navigation, including exits from articles. */
-export function usePageMeta({ title, description, article = false }: PageMeta): void {
+/** Replace the initial document metadata on client-side navigation. */
+export function usePageMeta({ title, description }: PageMeta): void {
   const { pathname } = useLocation();
   const { t } = useLang();
   const summary = description ?? t.home.metaDescription;
@@ -23,10 +22,10 @@ export function usePageMeta({ title, description, article = false }: PageMeta): 
     };
     set('description', summary);
     set('og:url', url);
-    set('og:type', article ? 'article' : 'website');
+    set('og:type', 'website');
     for (const prefix of ['og', 'twitter']) {
       set(`${prefix}:title`, title);
       set(`${prefix}:description`, summary);
     }
-  }, [title, summary, pathname, article]);
+  }, [title, summary, pathname]);
 }

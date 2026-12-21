@@ -6,7 +6,6 @@ import { ArrowRightIcon } from '../icons';
 import { PageDescription } from '../shared/ui/PageDescription';
 import { PageHeading } from '../shared/ui/PageHeading';
 import { PageLayout } from '../shared/ui/PageLayout';
-import { AgentPreview } from './ai-agents/AgentPreview';
 import { getLabCatalog, type LabCatalogItem } from './catalog';
 import { getLabCopy } from './copy';
 import { TimelineGraphic } from './TimelineGraphic';
@@ -65,15 +64,11 @@ export default function LabCatalog() {
             summary={item.summary}
             action={item.action}
           >
-            {item.id === 'ai-agents' ? (
-              <AgentPreview lang={lang} />
-            ) : (
-              <TimelineGraphic
-                mode="preview"
-                copy={copy.kafka.svg}
-                ariaLabel={catalog.kafkaPreviewAriaLabel}
-              />
-            )}
+            <TimelineGraphic
+              mode="preview"
+              copy={copy.kafka.svg}
+              ariaLabel={catalog.kafkaPreviewAriaLabel}
+            />
           </CatalogItem>
         ))}
       </section>

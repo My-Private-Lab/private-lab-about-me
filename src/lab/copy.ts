@@ -69,7 +69,7 @@ export interface LabCopy {
 }
 
 const ruCatalog = getLabCatalog('ru');
-const ruKafkaCatalog = ruCatalog.items[1];
+const [ruKafkaCatalog] = ruCatalog.items;
 
 const ruCopy: LabCopy = {
   backToLab: 'В лабораторию',
@@ -152,7 +152,7 @@ const ruCopy: LabCopy = {
 };
 
 const enCatalog = getLabCatalog('en');
-const enKafkaCatalog = enCatalog.items[1];
+const [enKafkaCatalog] = enCatalog.items;
 
 const enCopy: LabCopy = {
   backToLab: 'Back to Lab',

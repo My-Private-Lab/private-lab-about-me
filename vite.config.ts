@@ -1,23 +1,6 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import { overview } from './src/lab/ai-agents/overview';
-import { labPath, STATIC_HTML_OUTPUTS } from './src/tools/paths';
-
-const articlePath = labPath('ai-agents');
-
-// Link unfurlers read the initial HTML without running the language provider.
-function articleHtml(html: string): string {
-  const url = `https://isavin.dev${articlePath}`;
-  const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-  const title = escape(`${overview.ru.title} | Игорь Савин`);
-  const description = escape(overview.ru.lead);
-  return html
-    .replace(/<title>[^<]*<\/title>/, () => `<title>${title}</title>`)
-    .replace(/(rel="canonical" href="|property="og:url" content=")[^"]*/g, (_, prefix) => prefix + url)
-    .replace('property="og:type" content="website"', 'property="og:type" content="article"')
-    .replace(/((?:name|property)="(?:og:|twitter:)?(title|description)"\s+content=")[^"]*/g,
-      (_, prefix, key) => prefix + (key === 'title' ? title : description));
-}
+import { STATIC_HTML_OUTPUTS } from './src/tools/paths';
 
 /**
  * Emit copies of the transformed `index.html` for every known clean route and
@@ -41,9 +24,7 @@ function staticRouteHtmlPlugin(): Plugin {
           this.emitFile({
             type: 'asset',
             fileName,
-            source: fileName === `${articlePath.slice(1)}/index.html`
-              ? articleHtml(typeof entry.source === 'string' ? entry.source : new TextDecoder().decode(entry.source))
-              : entry.source,
+            source: entry.source,
           });
         }
       },

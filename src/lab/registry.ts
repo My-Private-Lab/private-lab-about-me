@@ -7,7 +7,6 @@ export const loadLabCatalog: LabLoader = () => import('./LabCatalog');
 export const LabCatalogPage = lazy(loadLabCatalog);
 
 const labLoaders: Record<LabId, LabLoader> = {
-  'ai-agents': () => import('./ai-agents/AgentArticlePage'),
   'kafka-streams': () => import('./LabKafkaStreams'),
 };
 
