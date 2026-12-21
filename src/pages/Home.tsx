@@ -75,16 +75,6 @@ export default function Home() {
               <p className="type-body-lg">{t.home.introLead}</p>
               <p className="type-body-lg">{t.home.introBody}</p>
             </div>
-            <dl className={styles.pillars}>
-              <div className={styles.pillar}>
-                <dt className={`type-label-md ${styles.pillarLabel}`}>{t.home.roles.primaryLabel}</dt>
-                <dd className={`type-title-md ${styles.pillarValue}`}>{t.home.roles.primaryValue}</dd>
-              </div>
-              <div className={styles.pillar}>
-                <dt className={`type-label-md ${styles.pillarLabel}`}>{t.home.roles.productLabel}</dt>
-                <dd className={`type-title-md ${styles.pillarValue}`}>{t.home.roles.productValue}</dd>
-              </div>
-            </dl>
           </section>
 
           <nav

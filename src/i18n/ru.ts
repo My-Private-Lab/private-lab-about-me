@@ -28,12 +28,6 @@ export const ru: Messages = {
       'Я работаю техническим лидером в финтехе. В CourtCount я CTO и отвечаю за технологии платформы для теннисных турниров.',
     introBody:
       'Обе роли объединяет программная инженерия. Здесь я рассказываю о своих проектах и делюсь инструментами для разработки.',
-    roles: {
-      primaryLabel: 'Основная работа',
-      primaryValue: 'Tech Lead в финтехе',
-      productLabel: 'Отдельный продукт',
-      productValue: 'CTO в CourtCount',
-    },
     contactsHeading: 'Контакты',
     email: 'Email',
     allProjects: 'Все проекты',

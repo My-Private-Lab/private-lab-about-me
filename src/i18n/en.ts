@@ -31,12 +31,6 @@ export const en = {
       'I work as a Tech Lead in fintech. At CourtCount, I serve as CTO and lead the technology behind a platform for tennis tournaments.',
     introBody:
       'Software engineering connects both roles. Here I share the products I build and small tools for everyday development.',
-    roles: {
-      primaryLabel: 'Main role',
-      primaryValue: 'Tech Lead in fintech',
-      productLabel: 'Separate product',
-      productValue: 'CTO at CourtCount',
-    },
     contactsHeading: 'Contacts',
     email: 'Email',
     allProjects: 'All projects',
