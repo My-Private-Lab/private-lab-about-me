@@ -13,6 +13,7 @@ import {
   TelegramIcon,
 } from '../icons';
 import { PageLayout } from '../shared/ui/PageLayout';
+import { getLabCatalog } from '../lab/catalog';
 import { tools } from '../tools/registry';
 import styles from './Home.module.css';
 
@@ -30,7 +31,8 @@ function ContactIcon({ id }: { id: ContactId }) {
 }
 
 export default function Home() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
+  const labCatalog = getLabCatalog(lang);
   const location = useLocation();
   const contactsRef = useRef<HTMLElement>(null);
 
@@ -185,6 +187,31 @@ export default function Home() {
                   </li>
                 );
               })}
+            </ul>
+          </section>
+
+          <section className={styles.lab} aria-labelledby="home-lab-title">
+            <div className={styles.sectionHead}>
+              <h2 id="home-lab-title" className="type-headline-md">
+                {labCatalog.title}
+              </h2>
+              <Link to="/lab" className={`type-label-lg ${styles.actionLink}`}>
+                <span>{t.home.allLab}</span>
+                <ArrowRightIcon />
+              </Link>
+            </div>
+            <ul className={styles.toolList}>
+              {labCatalog.items.map(({ id, href, title, summary }) => (
+                <li key={id}>
+                  <Link to={href} className={styles.toolRow}>
+                    <span className={`type-title-md ${styles.toolTitle}`}>{title}</span>
+                    <span className={`type-body-sm ${styles.toolDesc}`}>{summary}</span>
+                    <span className={styles.toolArrow} aria-hidden="true">
+                      <ArrowRightIcon />
+                    </span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </section>
       </div>

@@ -41,27 +41,27 @@
 }
 
 /* ===========================================================
-   Catalog (Simulation card with mini chart preview)
+   Catalog (Flat transparent rows with inline preview)
    =========================================================== */
 
 .simCatalogList {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  border-top: 1px solid var(--color-outline-variant);
 }
 
 :global(.portal) .simCatalogCard {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.95fr);
-  gap: var(--space-8);
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: var(--space-10);
   align-items: center;
-  padding: var(--space-8);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-container-low);
-  border: 1px solid var(--color-outline-variant);
+  padding: var(--space-10) 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-outline-variant);
+  border-radius: 0;
+  background: transparent;
   text-decoration: none;
   color: inherit;
-  transition: border-color var(--transition-state);
 }
 
 .simCatalogInfo {
@@ -73,12 +73,7 @@
 }
 
 .topicTag {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 9px;
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-container);
-  color: var(--color-primary);
+  color: var(--color-on-surface-variant);
 }
 
 .simCatalogTitle {
@@ -87,24 +82,7 @@
 }
 
 .simCatalogSummary {
-  max-width: 50ch;
-  color: var(--color-on-surface-variant);
-}
-
-.specChips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  list-style: none;
-  margin: var(--space-1) 0 0;
-  padding: 0;
-}
-
-.specChip {
-  padding: 3px 8px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-outline-variant);
-  background: var(--color-surface);
+  max-width: 52ch;
   color: var(--color-on-surface-variant);
 }
 
@@ -125,11 +103,17 @@
 }
 
 .simCatalogPreview {
-  padding: var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--lab-canvas);
-  border: 1px solid var(--color-outline-variant);
   min-width: 0;
+}
+
+.simCatalogPreview svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+:global(.portal) .simCatalogCard:active .simCatalogTitle {
+  color: var(--color-primary);
 }
 
 /* ===========================================================
@@ -759,10 +743,6 @@
    =========================================================== */
 
 @media (hover: hover) and (pointer: fine) {
-  :global(.portal) .simCatalogCard:hover {
-    border-color: var(--color-primary);
-  }
-
   :global(.portal) .simCatalogCard:hover .simCatalogTitle {
     color: var(--color-primary);
   }
@@ -796,17 +776,17 @@
   .simExplanationGrid {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  :global(.portal) .simCatalogCard {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6);
-    padding: var(--space-6);
-  }
 }
 
 @media (max-width: 767px) {
   .intro {
     margin-bottom: var(--space-8);
+  }
+
+  :global(.portal) .simCatalogCard {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-6) 0;
   }
 
   .taskHeader {
@@ -842,14 +822,6 @@
 @media (max-width: 400px) {
   .choiceGroup {
     gap: var(--space-1);
-  }
-
-  :global(.portal) .simCatalogCard {
-    padding: var(--space-4);
-  }
-
-  .simCatalogPreview {
-    padding: var(--space-3);
   }
 
   .stepPill {

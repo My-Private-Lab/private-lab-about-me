@@ -37,6 +37,7 @@ export const en = {
     openCase: 'Open case',
     howItWorks: 'How it works',
     allUtils: 'All utils',
+    allLab: 'All materials',
   },
 
   nav: {

@@ -1,4 +1,5 @@
 import type { Lang } from '../i18n';
+import { getLabCatalog } from './catalog';
 import type { AnswerChoice, EventOutcome } from './kafkaStreamsModel';
 
 export interface LabCopy {
@@ -67,18 +68,20 @@ export interface LabCopy {
   };
 }
 
+const ruCatalog = getLabCatalog('ru');
+const ruKafkaCatalog = ruCatalog.items[1];
+
 const ruCopy: LabCopy = {
   backToLab: 'В лабораторию',
   catalog: {
-    title: 'Лаборатория',
-    lead: 'Статьи, эксперименты и практические задачи для инженеров.',
-    topic: 'Kafka Streams',
-    itemTitle: 'Окно и grace period в Kafka Streams',
-    summary:
-      'Проследите за движением stream time по пяти событиям и проверьте, какие опоздавшие покупки примет окно [10:00, 10:05).',
+    title: ruCatalog.title,
+    lead: ruCatalog.lead,
+    topic: ruKafkaCatalog.topic,
+    itemTitle: ruKafkaCatalog.title,
+    summary: ruKafkaCatalog.summary,
     meta: ['1 партиция', '1 state store', 'окно 5 мин', 'grace 2 мин'],
-    action: 'Открыть симуляцию',
-    previewAriaLabel: 'Мини-график окна [10:00, 10:05), зоны grace 2 минуты и пяти событий',
+    action: ruKafkaCatalog.action,
+    previewAriaLabel: ruCatalog.kafkaPreviewAriaLabel,
   },
   kafka: {
     pageTitle: 'Окно и grace period в Kafka Streams',
@@ -148,18 +151,20 @@ const ruCopy: LabCopy = {
   },
 };
 
+const enCatalog = getLabCatalog('en');
+const enKafkaCatalog = enCatalog.items[1];
+
 const enCopy: LabCopy = {
   backToLab: 'Back to Lab',
   catalog: {
-    title: 'Lab',
-    lead: 'Articles, experiments and practical exercises for engineers.',
-    topic: 'Kafka Streams',
-    itemTitle: 'Tumbling window and grace period in Kafka Streams',
-    summary:
-      'Step through partition stream time across five events and check which late purchases [10:00, 10:05) accepts.',
+    title: enCatalog.title,
+    lead: enCatalog.lead,
+    topic: enKafkaCatalog.topic,
+    itemTitle: enKafkaCatalog.title,
+    summary: enKafkaCatalog.summary,
     meta: ['1 partition', '1 state store', '5 min window', '2 min grace'],
-    action: 'Open simulation',
-    previewAriaLabel: 'Mini timeline preview of [10:00, 10:05) window, 2 min grace region, and five events',
+    action: enKafkaCatalog.action,
+    previewAriaLabel: enCatalog.kafkaPreviewAriaLabel,
   },
   kafka: {
     pageTitle: 'Tumbling window and grace period in Kafka Streams',

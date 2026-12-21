@@ -34,6 +34,7 @@ export const ru: Messages = {
     openCase: 'Открыть кейс',
     howItWorks: 'Как устроено',
     allUtils: 'Все утилиты',
+    allLab: 'Все материалы',
   },
 
   nav: {
