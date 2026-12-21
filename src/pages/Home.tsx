@@ -14,8 +14,10 @@ import {
 } from '../icons';
 import { PageLayout } from '../shared/ui/PageLayout';
 import { getLabCatalog } from '../lab/catalog';
-import { tools } from '../tools/registry';
+import { toolPath } from '../tools/paths';
 import styles from './Home.module.css';
+
+const homeToolIds = ['kafka-topic-calculator', 'snowflake'] as const;
 
 function ContactIcon({ id }: { id: ContactId }) {
   switch (id) {
@@ -171,14 +173,13 @@ export default function Home() {
               </Link>
             </div>
             <ul className={styles.toolList}>
-              {tools.map(({ id, href }) => {
+              {homeToolIds.map((id) => {
                 const texts = t.data[id];
-                const title = 'title' in texts ? texts.title : id;
 
                 return (
                   <li key={id}>
-                    <Link to={href} className={styles.toolRow}>
-                      <span className={`type-title-md ${styles.toolTitle}`}>{title}</span>
+                    <Link to={toolPath(id)} className={styles.toolRow}>
+                      <span className={`type-title-md ${styles.toolTitle}`}>{texts.title}</span>
                       <span className={`type-body-sm ${styles.toolDesc}`}>{texts.description}</span>
                       <span className={styles.toolArrow} aria-hidden="true">
                         <ArrowRightIcon />
